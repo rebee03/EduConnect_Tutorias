@@ -141,3 +141,78 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# ==========================================
+# 1. Dependencias y Builds (Frontend React/Vite & Backend Node)
+# ==========================================
+node_modules/
+dist/
+dist-ssr/
+build/
+*.local
+
+# Logs de gestores de paquetes
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Archivos de caché
+.npm/
+.eslintcache
+.stylelintcache
+.vite/
+
+# ==========================================
+# 2. Archivos de Entorno y Variables Sensibles
+# ==========================================
+# ¡NUNCA subir claves de API o secretos!
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# ==========================================
+# 3. Docker y Datos de Contenedores
+# ==========================================
+# Logs y volúmenes montados localmente
+logs/
+*.log
+docker-compose.override.yml
+.docker/
+
+# ==========================================
+# 4. Archivos Temporales de Sistema Operativo
+# ==========================================
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehcurrent.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux / macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+*~
+.directory
+
+# ==========================================
+# 5. Configuración de IDEs y Editores
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
