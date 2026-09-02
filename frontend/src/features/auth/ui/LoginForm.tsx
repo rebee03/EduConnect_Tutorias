@@ -1,12 +1,22 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import { Input } from '../../../shared/ui/Input';
 import { Button } from '../../../shared/ui/Button';
 import { authService } from '../api/authService';
 import { setCredentials, setTempToken } from '../../../entities/session/model/sessionSlice';
+
+const loginSchema = z.object({
+  correo: z.string().email({ message: "Debe ser un correo electrónico válido" }),
+  contrasena: z.string().min(1, { message: "La contraseña es obligatoria" }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 interface LoginFormProps {
   onRequire2FA: (tempToken: string) => void;
@@ -15,30 +25,27 @@ interface LoginFormProps {
 export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  const [correo, setCorreo] = useState('');
-  const [contrasena, setContrasena] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      correo: '',
+      contrasena: '',
+    },
+  });
+
+  const onSubmit = async (data: LoginFormValues) => {
     setErrorMsg(null);
-
-    if (!correo.trim() || !contrasena) {
-      const msg = 'Por favor ingresa tu correo y contraseña.';
-      setErrorMsg(msg);
-      toast.error(msg);
-      return;
-    }
-
     setIsLoading(true);
 
     try {
-      const response = await authService.login({
-        correo: correo.trim(),
-        contrasena,
-      });
+      const response = await authService.login(data);
 
       if (response.requires2FA) {
         dispatch(setTempToken(response.tempToken));
@@ -53,8 +60,10 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
 
       if (response.usuario.rol === 'administrador') {
         navigate('/admin');
+      } else if (response.usuario.rol === 'tutor') {
+        navigate('/tutor');
       } else {
-        navigate('/');
+        navigate('/estudiante');
       }
     } catch (err) {
       let message = 'Ocurrió un error inesperado al iniciar sesión.';
@@ -69,7 +78,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
       {errorMsg && (
         <div className="p-3 text-sm text-red-700 bg-red-100 border border-red-300 rounded-md">
           {errorMsg}
@@ -80,20 +89,18 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
         label="Correo Electrónico"
         type="email"
         placeholder="ejemplo@correo.com"
-        value={correo}
-        onChange={(e) => setCorreo(e.target.value)}
         disabled={isLoading}
-        required
+        error={errors.correo?.message}
+        {...register('correo')}
       />
 
       <Input
         label="Contraseña"
         type="password"
         placeholder="••••••••"
-        value={contrasena}
-        onChange={(e) => setContrasena(e.target.value)}
         disabled={isLoading}
-        required
+        error={errors.contrasena?.message}
+        {...register('contrasena')}
       />
 
       <Button type="submit" isLoading={isLoading} className="mt-2">
@@ -103,9 +110,9 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
       <div className="text-center pt-3 border-t border-gray-100 mt-2">
         <p className="text-sm text-gray-600">
           ¿No tienes cuenta?{' '}
-          <a href="/register" className="text-blue-600 font-medium hover:underline">
+          <Link to="/register" className="text-blue-600 font-medium hover:underline">
             Regístrate aquí
-          </a>
+          </Link>
         </p>
       </div>
     </form>
