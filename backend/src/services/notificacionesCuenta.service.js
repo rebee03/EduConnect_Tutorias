@@ -1,5 +1,9 @@
 const { enviarCorreo } = require('./email.service');
-const { correoAprobacion, correoRechazo } = require('../utils/templates/cuenta.templates');
+const {
+  correoAprobacion,
+  correoRechazo,
+  correoBaja,
+} = require('../utils/templates/cuenta.templates');
 
 // =====================================================================
 // Notificaciones por correo de las decisiones del administrador sobre
@@ -21,4 +25,15 @@ const enviarCorreoRechazo = (usuario, motivo) =>
     html: correoRechazo(usuario, motivo),
   });
 
-module.exports = { enviarCorreoAprobacion, enviarCorreoRechazo };
+const enviarCorreoBaja = (usuario, motivo) =>
+  enviarCorreo({
+    para: usuario.correo,
+    asunto: 'EduConnect — Tu cuenta ha sido desactivada',
+    html: correoBaja(usuario, motivo),
+  });
+
+module.exports = {
+  enviarCorreoAprobacion,
+  enviarCorreoRechazo,
+  enviarCorreoBaja,
+};

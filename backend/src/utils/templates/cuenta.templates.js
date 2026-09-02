@@ -2,7 +2,8 @@ const { baseTemplate } = require('./base.template');
 
 // =====================================================================
 // Plantillas de correo para las decisiones del administrador sobre una
-// cuenta: aprobación y rechazo de solicitudes de registro.
+// cuenta: aprobación y rechazo de solicitudes de registro, y baja de
+// una cuenta activa.
 // =====================================================================
 
 const formatearFecha = (fecha = new Date()) =>
@@ -32,4 +33,17 @@ const correoRechazo = (usuario, motivo) =>
     `,
   });
 
-module.exports = { correoAprobacion, correoRechazo, formatearFecha };
+const correoBaja = (usuario, motivo) =>
+  baseTemplate({
+    titulo: 'Tu cuenta ha sido desactivada',
+    cuerpo: `
+      <p>Hola <strong>${usuario.nombre} ${usuario.apellido}</strong>,</p>
+      <p>Te informamos que tu cuenta de <strong>${usuario.rol}</strong> en EduConnect fue
+         <strong>dada de baja</strong> por el administrador el ${formatearFecha()} y ya no
+         tiene acceso a la plataforma.</p>
+      ${motivo ? `<p><strong>Motivo:</strong> ${motivo}</p>` : ''}
+      <p>Si necesitas más información, comunícate con la administración de EduConnect.</p>
+    `,
+  });
+
+module.exports = { correoAprobacion, correoRechazo, correoBaja, formatearFecha };
