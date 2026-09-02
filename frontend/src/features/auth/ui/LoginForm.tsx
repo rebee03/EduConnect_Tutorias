@@ -99,6 +99,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
       <Button type="submit" isLoading={isLoading} className="mt-2">
         Iniciar Sesión
       </Button>
+
+      <div className="text-center pt-3 border-t border-gray-100 mt-2">
+        <p className="text-sm text-gray-600">
+          ¿No tienes cuenta?{' '}
+          <a href="/register" className="text-blue-600 font-medium hover:underline">
+            Regístrate aquí
+          </a>
+        </p>
+      </div>
     </form>
   );
 };

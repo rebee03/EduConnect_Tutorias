@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { ProtectedRoute } from '../../../shared/ui/ProtectedRoute';
 import { LoginPage } from '../../../pages/login/ui/LoginPage';
+import { RegisterPage } from '../../../pages/register/ui/RegisterPage';
 import { HomePage } from '../../../pages/home/ui/HomePage';
 
 export const AppRouter = () => {
@@ -8,7 +9,7 @@ export const AppRouter = () => {
     <Routes>
       {/* Rutas Públicas */}
       <Route path="/login" element={<LoginPage />} />
-      {/* Añadir aquí la ruta de registro cuando se cree la página: <Route path="/register" element={<RegisterPage />} /> */}
+      <Route path="/register" element={<RegisterPage />} />
       
       {/* Rutas Privadas Comunes */}
       <Route element={<ProtectedRoute />}>

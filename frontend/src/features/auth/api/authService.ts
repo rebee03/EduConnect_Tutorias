@@ -35,4 +35,22 @@ export const authService = {
     });
     return response.data;
   },
+
+  registerEstudiante: async (formData: FormData): Promise<{ message: string; user: User }> => {
+    const response = await apiClient.post<{ message: string; user: User }>('/auth/register/estudiante', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+
+  registerTutor: async (formData: FormData): Promise<{ message: string; usuario_id: number }> => {
+    const response = await apiClient.post<{ message: string; usuario_id: number }>('/auth/register/tutor', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
 };
