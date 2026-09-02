@@ -21,6 +21,16 @@ services:
       timeout: 5s
       retries: 5
 
+  # Servidor de correo de desarrollo (Mailhog)
+  # SMTP en el puerto 1025 · interfaz web para revisar los correos en http://localhost:8025
+  mailhog:
+    image: mailhog/mailhog:latest
+    container_name: educonnect_mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
   # Servidor Backend (Node.js/Express)
   backend:
     build: ./backend
@@ -35,9 +45,15 @@ services:
       - DB_PASSWORD=educonnect_pass
       - DB_NAME=educonnect_db
       - PORT=4000
+      - SMTP_HOST=mailhog
+      - SMTP_PORT=1025
+      - SMTP_SECURE=false
+      - MAIL_FROM=EduConnect <no-reply@educonnect.edu>
     depends_on:
       postgres:
         condition: service_healthy
+      mailhog:
+        condition: service_started
 
 volumes:
   postgres_data:

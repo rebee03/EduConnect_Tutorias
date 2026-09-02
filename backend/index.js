@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const authRoutes = require('./src/routes/auth.routes');
 const userRoutes = require('./src/routes/user.routes');
+const adminRoutes = require('./src/routes/admin.routes');
 
 const app = express();
 
@@ -19,6 +20,12 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // Enrutamiento de la API
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
+
+// Rutas de apoyo para desarrollo/QA (servicio de correo)
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api/dev', require('./src/routes/dev.routes'));
+}
 
 // Ruta de comprobación de estado (Health Check)
 app.get('/api/health', (req, res) => {
