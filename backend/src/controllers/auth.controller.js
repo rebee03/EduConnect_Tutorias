@@ -189,7 +189,7 @@ const login = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Error en login:', error);
+    console.error(">>> ERROR REAL EN LOGIN:", error);
     return res.status(500).json({ error: 'Error interno del servidor en inicio de sesión.' });
   }
 };
