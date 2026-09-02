@@ -1,12 +1,14 @@
+
 services:
+  # Base de datos PostgreSQL
   postgres:
     image: postgres:16-alpine
     container_name: educonnect_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${DB_USER}
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
-      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: educonnect_user
+      POSTGRES_PASSWORD: educonnect_pass
+      POSTGRES_DB: educonnect_db
     ports:
       - "5432:5432"
     volumes:
@@ -14,10 +16,28 @@ services:
       - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
       - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/seed.sql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-educonnect_user} -d ${DB_NAME:-educonnect_db}"]
+      test: ["CMD-SHELL", "pg_isready -U educonnect_user -d educonnect_db"]
       interval: 5s
       timeout: 5s
       retries: 5
+
+  # Servidor Backend (Node.js/Express)
+  backend:
+    build: ./backend
+    container_name: educonnect_backend
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=educonnect_user
+      - DB_PASSWORD=educonnect_pass
+      - DB_NAME=educonnect_db
+      - PORT=4000
+    depends_on:
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres_data:

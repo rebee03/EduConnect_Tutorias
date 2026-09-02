@@ -1,12 +1,33 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
+require('dotenv').config();
+
+const authRoutes = require('./src/routes/auth.routes');
+const userRoutes = require('./src/routes/user.routes');
 
 const app = express();
+
+// Middlewares globales
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
+// Servir archivos estáticos (fotografías de perfil subidas)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
+// Enrutamiento de la API
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+
+// Ruta de comprobación de estado (Health Check)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'EduConnect Backend Running' });
+});
+
+// Manejo de rutas no encontradas (404)
+app.use((req, res) => {
+  res.status(404).json({ error: 'Ruta no encontrada.' });
 });
 
 const PORT = process.env.PORT || 4000;

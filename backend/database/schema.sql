@@ -33,7 +33,7 @@ CREATE TABLE usuarios (
     CONSTRAINT chk_usuarios_rol
         CHECK (rol IN ('estudiante', 'tutor', 'administrador')),
     CONSTRAINT chk_usuarios_estado_aprobacion
-        CHECK (estado_aprobacion IN ('pendiente', 'aprobado', 'rechazado'))
+    CHECK (estado_aprobacion IN ('pendiente', 'aprobado', 'rechazado', 'inactivo'))
 );
 
 -- =====================================================================
