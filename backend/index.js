@@ -20,6 +20,11 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 
+// Rutas de apoyo para desarrollo/QA (servicio de correo)
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/api/dev', require('./src/routes/dev.routes'));
+}
+
 // Ruta de comprobación de estado (Health Check)
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'EduConnect Backend Running' });
