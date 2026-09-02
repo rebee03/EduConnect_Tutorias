@@ -10,11 +10,12 @@ const getProfile = async (req, res) => {
     const userId = req.user.id;
 
     const query = `
-      SELECT id, nombre, apellido, carnet_id, correo, telefono, direccion, 
+      SELECT id, nombre, apellido, carnet_id, correo, telefono, direccion,
              fecha_nacimiento, genero, foto_url, rol, estado_aprobacion, fecha_registro
-      FROM usuarios 
+      FROM usuarios
       WHERE id = $1
     `;
+
     const result = await db.query(query, [userId]);
 
     if (result.rows.length === 0) {
@@ -23,13 +24,14 @@ const getProfile = async (req, res) => {
 
     const usuario = result.rows[0];
 
-    // Si es tutor, adjuntar datos adicionales
     if (usuario.rol === 'tutor') {
       const tutorQuery = `
-        SELECT numero_identificacion_tutor, especialidad, direccion_tutoria, 
+        SELECT numero_identificacion_tutor, especialidad, direccion_tutoria,
                anio_inicio_tutorias, universidad_graduacion
-        FROM tutores WHERE usuario_id = $1
+        FROM tutores
+        WHERE usuario_id = $1
       `;
+
       const tutorResult = await db.query(tutorQuery, [userId]);
       usuario.datos_tutor = tutorResult.rows[0] || null;
     }
@@ -38,7 +40,55 @@ const getProfile = async (req, res) => {
 
   } catch (error) {
     console.error('Error en getProfile:', error);
-    return res.status(500).json({ error: 'Error interno al obtener la información del perfil.' });
+    return res.status(500).json({
+      error: 'Error interno al obtener la información del perfil.'
+    });
+  }
+};
+
+// =====================================================================
+// GET /api/users/tutores — Obtener lista de tutores
+// =====================================================================
+const getTutors = async (req, res) => {
+  try {
+    const query = `
+      SELECT
+        u.id,
+        u.nombre,
+        u.apellido,
+        u.carnet_id,
+        u.correo,
+        u.telefono,
+        u.direccion,
+        u.fecha_nacimiento,
+        u.genero,
+        u.foto_url,
+        u.rol,
+        u.estado_aprobacion,
+        u.fecha_registro,
+        t.numero_identificacion_tutor,
+        t.especialidad,
+        t.direccion_tutoria,
+        t.anio_inicio_tutorias,
+        t.universidad_graduacion
+      FROM usuarios AS u
+      INNER JOIN tutores AS t
+        ON t.usuario_id = u.id
+      WHERE u.rol = 'tutor'
+      ORDER BY u.nombre, u.apellido
+    `;
+
+    const result = await db.query(query);
+
+    return res.status(200).json({
+      tutores: result.rows
+    });
+
+  } catch (error) {
+    console.error('Error en getTutors:', error);
+    return res.status(500).json({
+      error: 'Error interno al obtener los tutores.'
+    });
   }
 };
 
@@ -48,34 +98,48 @@ const getProfile = async (req, res) => {
 const updateProfile = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { nombre, apellido, telefono, direccion, fecha_nacimiento, genero, contrasena, correo } = req.body;
+    const {
+      nombre,
+      apellido,
+      telefono,
+      direccion,
+      fecha_nacimiento,
+      genero,
+      contrasena,
+      correo
+    } = req.body;
 
-    // REGLA DE NEGOCIO: El correo no debe ser modificable
     if (correo) {
-      return res.status(400).json({ error: 'El correo electrónico no se puede editar desde la actualización de perfil.' });
+      return res.status(400).json({
+        error: 'El correo electrónico no se puede editar desde la actualización de perfil.'
+      });
     }
 
-    // Validar teléfono si viene en la petición
     if (telefono && !isValidPhone(telefono)) {
-      return res.status(400).json({ error: 'Formato de teléfono inválido.' });
+      return res.status(400).json({
+        error: 'Formato de teléfono inválido.'
+      });
     }
 
-    // Obtener foto actual por si sube una nueva
-    let fotoUrl = req.file ? req.file.path : null;
+    const fotoUrl = req.file ? req.file.path : null;
 
-    // Si viene cambio de contraseña, se valida complejidad y re-encripta
     let newPasswordHash = null;
+
     if (contrasena) {
       if (!isValidPassword(contrasena)) {
-        return res.status(400).json({ 
-          error: 'La nueva contraseña debe tener mínimo 8 caracteres, al menos una mayúscula, una minúscula y un número.' 
+        return res.status(400).json({
+          error: 'La nueva contraseña debe tener mínimo 8 caracteres, al menos una mayúscula, una minúscula y un número.'
         });
       }
+
       newPasswordHash = await hashPassword(contrasena);
     }
 
-    // Construcción de actualización dinámica
-    const currentQuery = await db.query('SELECT contrasena_hash, foto_url FROM usuarios WHERE id = $1', [userId]);
+    const currentQuery = await db.query(
+      'SELECT contrasena_hash, foto_url FROM usuarios WHERE id = $1',
+      [userId]
+    );
+
     if (currentQuery.rows.length === 0) {
       return res.status(404).json({ error: 'Usuario no encontrado.' });
     }
@@ -85,7 +149,7 @@ const updateProfile = async (req, res) => {
     const finalFotoUrl = fotoUrl || currentData.foto_url;
 
     const updateQuery = `
-      UPDATE usuarios 
+      UPDATE usuarios
       SET nombre = COALESCE($1, nombre),
           apellido = COALESCE($2, apellido),
           telefono = COALESCE($3, telefono),
@@ -95,12 +159,20 @@ const updateProfile = async (req, res) => {
           contrasena_hash = $7,
           foto_url = $8
       WHERE id = $9
-      RETURNING id, nombre, apellido, carnet_id, correo, telefono, direccion, fecha_nacimiento, genero, foto_url, rol
+      RETURNING id, nombre, apellido, carnet_id, correo, telefono,
+                direccion, fecha_nacimiento, genero, foto_url, rol
     `;
 
     const result = await db.query(updateQuery, [
-      nombre, apellido, telefono, direccion, fecha_nacimiento, genero,
-      finalPasswordHash, finalFotoUrl, userId
+      nombre,
+      apellido,
+      telefono,
+      direccion,
+      fecha_nacimiento,
+      genero,
+      finalPasswordHash,
+      finalFotoUrl,
+      userId
     ]);
 
     return res.status(200).json({
@@ -110,11 +182,14 @@ const updateProfile = async (req, res) => {
 
   } catch (error) {
     console.error('Error en updateProfile:', error);
-    return res.status(500).json({ error: 'Error interno al actualizar el perfil.' });
+    return res.status(500).json({
+      error: 'Error interno al actualizar el perfil.'
+    });
   }
 };
 
 module.exports = {
   getProfile,
+  getTutors,
   updateProfile
 };
