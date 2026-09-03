@@ -1,13 +1,16 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import type { RootState } from '../../store/store';
 import { ProtectedRoute } from '../../../shared/ui/ProtectedRoute';
 import { LoginPage } from '../../../pages/login/ui/LoginPage';
 import { RegisterPage } from '../../../pages/register/ui/RegisterPage';
 import { StudentHomePage } from '../../../pages/student-home/ui/StudentHomePage';
 import { TutorHomePage } from '../../../pages/tutor-home/ui/TutorHomePage';
+import { AdminHomePage } from '../../../pages/admin-home';
+import { NotFoundPage } from '../../../pages/not-found';
 
 const RootRedirect = () => {
-  const { isAuthenticated, user } = useSelector((state: any) => state.session);
+  const { isAuthenticated, user } = useSelector((state: RootState) => state.session);
 
   if (!isAuthenticated || !user) {
     return <Navigate to="/login" replace />;
@@ -39,8 +42,11 @@ export const AppRouter = () => {
 
       {/* Rutas Privadas Exclusivas de Administrador */}
       <Route element={<ProtectedRoute allowedRoles={['administrador']} />}>
-        <Route path="/admin" element={<div>Dashboard Admin Placeholder</div>} />
+        <Route path="/admin" element={<AdminHomePage />} />
       </Route>
+
+      {/* Ruta Comodín 404 - No Encontrada */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 };

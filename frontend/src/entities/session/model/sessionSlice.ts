@@ -15,11 +15,23 @@ interface SessionState {
   isAuthenticated: boolean;
 }
 
+const getInitialUser = (): User | null => {
+  try {
+    const rawUser = localStorage.getItem('user');
+    return rawUser ? JSON.parse(rawUser) : null;
+  } catch {
+    return null;
+  }
+};
+
+const storedToken = localStorage.getItem('token');
+const initialUser = getInitialUser();
+
 const initialState: SessionState = {
-  user: null,
-  token: localStorage.getItem('token'),
+  user: initialUser,
+  token: storedToken,
   tempToken: null,
-  isAuthenticated: !!localStorage.getItem('token'),
+  isAuthenticated: !!storedToken && !!initialUser,
 };
 
 export const sessionSlice = createSlice({
@@ -35,6 +47,7 @@ export const sessionSlice = createSlice({
       state.isAuthenticated = true;
       state.tempToken = null;
       localStorage.setItem('token', action.payload.token);
+      localStorage.setItem('user', JSON.stringify(action.payload.user));
     },
     setTempToken: (state, action: PayloadAction<string>) => {
       state.tempToken = action.payload;
@@ -45,6 +58,7 @@ export const sessionSlice = createSlice({
       state.tempToken = null;
       state.isAuthenticated = false;
       localStorage.removeItem('token');
+      localStorage.removeItem('user');
     },
   },
 });

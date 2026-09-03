@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
@@ -8,6 +8,7 @@ import * as z from 'zod';
 import { Input } from '../../../shared/ui/Input';
 import { Button } from '../../../shared/ui/Button';
 import { Select } from '../../../shared/ui/Select';
+import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { ImageUpload } from '../../../shared/ui/ImageUpload';
 import { authService } from '../api/authService';
 
@@ -44,10 +45,10 @@ export const TutorRegisterForm = () => {
     register,
     handleSubmit,
     control,
-    watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<TutorRegisterValues>({
     resolver: zodResolver(tutorRegisterSchema),
+    mode: 'onChange',
     defaultValues: {
       nombre: '',
       apellido: '',
@@ -65,16 +66,6 @@ export const TutorRegisterForm = () => {
       universidad_graduacion: '',
     },
   });
-
-  const watchContrasena = watch('contrasena', '');
-
-  const passwordCriteria = {
-    length: watchContrasena.length >= 8,
-    upper: /[A-Z]/.test(watchContrasena),
-    lower: /[a-z]/.test(watchContrasena),
-    number: /[0-9]/.test(watchContrasena),
-  };
-  const isPasswordValid = watchContrasena ? Object.values(passwordCriteria).every(Boolean) : false;
 
   const onSubmit = async (data: TutorRegisterValues) => {
     setIsLoading(true);
@@ -110,77 +101,68 @@ export const TutorRegisterForm = () => {
       <div>
         <h3 className="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Datos Personales</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input 
-            label="Nombre" 
+          <Input
+            label="Nombre"
             disabled={isLoading}
             error={errors.nombre?.message}
             {...register('nombre')}
           />
-          <Input 
-            label="Apellido" 
+          <Input
+            label="Apellido"
             disabled={isLoading}
             error={errors.apellido?.message}
             {...register('apellido')}
           />
-          <Input 
-            label="Carnet / ID" 
+          <Input
+            label="Carnet / ID"
             disabled={isLoading}
             error={errors.carnet_id?.message}
             {...register('carnet_id')}
           />
-          <Input 
-            label="Correo Electrónico" 
-            type="email" 
+          <Input
+            label="Correo Electrónico"
+            type="email"
             disabled={isLoading}
             error={errors.correo?.message}
             {...register('correo')}
           />
         </div>
 
-        <div className="bg-gray-50 border border-gray-200 p-4 rounded-md mt-4">
-          <Input 
-            label="Contraseña" 
-            type="password" 
-            disabled={isLoading}
-            error={errors.contrasena?.message}
-            {...register('contrasena')}
-          />
-          <div className="mt-2 text-xs grid grid-cols-2 gap-1">
-            <span className={passwordCriteria.length ? 'text-green-600' : 'text-gray-500'}>✓ Mínimo 8 caracteres</span>
-            <span className={passwordCriteria.upper ? 'text-green-600' : 'text-gray-500'}>✓ Al menos una mayúscula</span>
-            <span className={passwordCriteria.lower ? 'text-green-600' : 'text-gray-500'}>✓ Al menos una minúscula</span>
-            <span className={passwordCriteria.number ? 'text-green-600' : 'text-gray-500'}>✓ Al menos un número</span>
-          </div>
-        </div>
+        <PasswordInput
+          label="Contraseña"
+          disabled={isLoading}
+          error={errors.contrasena?.message}
+          {...register('contrasena')}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-          <Input 
-            label="Teléfono" 
-            type="tel" 
-            disabled={isLoading} 
+          <Input
+            label="Teléfono"
+            type="tel"
+            disabled={isLoading}
             helperText="Opcional"
             error={errors.telefono?.message}
             {...register('telefono')}
           />
-          <Input 
-            label="Fecha de Nacimiento" 
-            type="date" 
-            disabled={isLoading} 
+          <Input
+            label="Fecha de Nacimiento"
+            type="date"
+            disabled={isLoading}
             helperText="Opcional"
             error={errors.fecha_nacimiento?.message}
             {...register('fecha_nacimiento')}
           />
-          <Input 
-            label="Dirección" 
-            disabled={isLoading} 
-            className="sm:col-span-2" 
+          <Input
+            label="Dirección"
+            disabled={isLoading}
+            className="sm:col-span-2"
             helperText="Opcional"
             error={errors.direccion?.message}
             {...register('direccion')}
           />
-          <Select 
-            label="Género" 
-            disabled={isLoading} 
+          <Select
+            label="Género"
+            disabled={isLoading}
             className="sm:col-span-2"
             helperText="Opcional"
             error={errors.genero?.message}
@@ -198,40 +180,40 @@ export const TutorRegisterForm = () => {
       <div>
         <h3 className="text-lg font-semibold text-gray-800 border-b pb-2 mb-4">Datos Profesionales (Tutor)</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input 
-            label="Número de Identificación de Tutor" 
+          <Input
+            label="Número de Identificación de Tutor"
             disabled={isLoading}
             error={errors.numero_identificacion_tutor?.message}
             {...register('numero_identificacion_tutor')}
           />
-          <Input 
-            label="Especialidad" 
-            disabled={isLoading} 
-            placeholder="Ej. Matemáticas"
+          <Input
+            label="Especialidad"
+            disabled={isLoading}
+            placeholder="Matemáticas"
             error={errors.especialidad?.message}
             {...register('especialidad')}
           />
-          <Input 
-            label="Dirección de Tutoría" 
-            disabled={isLoading} 
-            className="sm:col-span-2" 
+          <Input
+            label="Dirección de Tutoría"
+            disabled={isLoading}
+            className="sm:col-span-2"
             placeholder="Presencial / Online"
             error={errors.direccion_tutoria?.message}
             {...register('direccion_tutoria')}
           />
-          <Input 
-            label="Año de Inicio" 
-            type="number" 
-            min="1950" 
-            max={new Date().getFullYear()} 
-            disabled={isLoading} 
+          <Input
+            label="Año de Inicio"
+            type="number"
+            min="1950"
+            max={new Date().getFullYear()}
+            disabled={isLoading}
             helperText="Opcional"
             error={errors.anio_inicio_tutorias?.message}
             {...register('anio_inicio_tutorias')}
           />
-          <Input 
-            label="Universidad de Graduación" 
-            disabled={isLoading} 
+          <Input
+            label="Universidad de Graduación"
+            disabled={isLoading}
             helperText="Opcional"
             error={errors.universidad_graduacion?.message}
             {...register('universidad_graduacion')}
@@ -243,8 +225,8 @@ export const TutorRegisterForm = () => {
         name="foto"
         control={control}
         render={({ field: { onChange } }) => (
-          <ImageUpload 
-            label="Fotografía de Perfil" 
+          <ImageUpload
+            label="Fotografía de Perfil"
             onChange={onChange}
             required
             helperText="Requerido. Debe ser una foto clara de tu rostro."
@@ -253,7 +235,7 @@ export const TutorRegisterForm = () => {
         )}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isPasswordValid}>
+      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isValid}>
         Registrarse como Tutor
       </Button>
     </form>

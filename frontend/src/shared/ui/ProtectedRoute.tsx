@@ -14,7 +14,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) 
     return <Navigate to="/login" replace />;
   }
 
-  if (allowedRoles && user && !allowedRoles.includes(user.rol)) {
+  if (allowedRoles && (!user || !allowedRoles.includes(user.rol))) {
     // Si no tiene el rol permitido, enviarlo al inicio o mostrar unauthorized
     return <Navigate to="/" replace />;
   }

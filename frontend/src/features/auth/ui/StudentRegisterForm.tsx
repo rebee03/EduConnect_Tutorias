@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
@@ -8,6 +8,7 @@ import * as z from 'zod';
 import { Input } from '../../../shared/ui/Input';
 import { Button } from '../../../shared/ui/Button';
 import { Select } from '../../../shared/ui/Select';
+import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { ImageUpload } from '../../../shared/ui/ImageUpload';
 import { authService } from '../api/authService';
 
@@ -39,10 +40,10 @@ export const StudentRegisterForm = () => {
     register,
     handleSubmit,
     control,
-    watch,
-    formState: { errors },
+    formState: { errors, isValid },
   } = useForm<StudentRegisterValues>({
     resolver: zodResolver(studentRegisterSchema),
+    mode: 'onChange',
     defaultValues: {
       nombre: '',
       apellido: '',
@@ -56,16 +57,6 @@ export const StudentRegisterForm = () => {
       foto: null,
     },
   });
-
-  const watchContrasena = watch('contrasena', '');
-
-  const passwordCriteria = {
-    length: watchContrasena.length >= 8,
-    upper: /[A-Z]/.test(watchContrasena),
-    lower: /[a-z]/.test(watchContrasena),
-    number: /[0-9]/.test(watchContrasena),
-  };
-  const isPasswordValid = watchContrasena ? Object.values(passwordCriteria).every(Boolean) : false;
 
   const onSubmit = async (data: StudentRegisterValues) => {
     setIsLoading(true);
@@ -125,21 +116,12 @@ export const StudentRegisterForm = () => {
         />
       </div>
 
-      <div className="bg-gray-50 border border-gray-200 p-4 rounded-md">
-        <Input 
-          label="Contraseña" 
-          type="password" 
-          disabled={isLoading}
-          error={errors.contrasena?.message}
-          {...register('contrasena')}
-        />
-        <div className="mt-2 text-xs grid grid-cols-2 gap-1">
-          <span className={passwordCriteria.length ? 'text-green-600' : 'text-gray-500'}>✓ Mínimo 8 caracteres</span>
-          <span className={passwordCriteria.upper ? 'text-green-600' : 'text-gray-500'}>✓ Al menos una mayúscula</span>
-          <span className={passwordCriteria.lower ? 'text-green-600' : 'text-gray-500'}>✓ Al menos una minúscula</span>
-          <span className={passwordCriteria.number ? 'text-green-600' : 'text-gray-500'}>✓ Al menos un número</span>
-        </div>
-      </div>
+      <PasswordInput 
+        label="Contraseña" 
+        disabled={isLoading}
+        error={errors.contrasena?.message}
+        {...register('contrasena')}
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input 
@@ -194,7 +176,7 @@ export const StudentRegisterForm = () => {
         )}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isPasswordValid}>
+      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isValid}>
         Registrarse como Estudiante
       </Button>
     </form>

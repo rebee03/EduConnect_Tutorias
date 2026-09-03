@@ -1,4 +1,4 @@
-import { apiClient } from '../../../shared/api/axios';
+import { apiClient } from '../../../shared/api';
 import type { User } from '../../../entities/session/model/sessionSlice';
 
 export interface LoginCredentials {

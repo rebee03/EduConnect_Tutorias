@@ -1,4 +1,5 @@
-import React, { forwardRef, type InputHTMLAttributes } from 'react';
+import { forwardRef, useState, type InputHTMLAttributes } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -7,8 +8,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, id, className = '', ...props }, ref) => {
+  ({ label, error, helperText, id, className = '', type, ...props }, ref) => {
     const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+    const [showPassword, setShowPassword] = useState(false);
+
+    const isPassword = type === 'password';
+    const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
 
     return (
       <div className="w-full flex flex-col gap-1 text-left">
@@ -20,19 +25,32 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {label}
           </label>
         )}
-        <input
-          ref={ref}
-          id={inputId}
-          className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors
-            ${
-              error
+        <div className="relative">
+          <input
+            ref={ref}
+            id={inputId}
+            type={inputType}
+            className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors
+              ${error
                 ? 'border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-500 bg-red-50/20'
                 : 'border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white'
-            }
-            disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed
-            ${className}`}
-          {...props}
-        />
+              }
+              disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed
+              ${isPassword ? 'pr-10' : ''}
+              ${className}`}
+            {...props}
+          />
+          {isPassword && (
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+              tabIndex={-1}
+            >
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+            </button>
+          )}
+        </div>
         {error && <p className="text-xs text-red-600">{error}</p>}
         {!error && helperText && (
           <p className="text-xs text-gray-500 dark:text-gray-400">{helperText}</p>
