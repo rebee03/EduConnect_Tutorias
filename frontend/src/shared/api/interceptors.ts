@@ -36,6 +36,7 @@ export const setupInterceptors = (axiosInstance: AxiosInstance): AxiosInstance =
       if (status === 401) {
         // Manejo de token expirado o no autorizado (ej. limpiar almacenamiento local o disparar redirección)
         localStorage.removeItem('token');
+        localStorage.removeItem('user');
         console.warn('Sesión expirada o no autorizada (401). Redirigiendo o limpiando estado...');
       } else if (status === 403) {
         console.warn('Acceso denegado (403): Permisos insuficientes.');
