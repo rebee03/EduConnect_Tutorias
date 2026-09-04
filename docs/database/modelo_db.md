@@ -107,6 +107,18 @@ usuarios (1, como estudiante) ───< sesiones (N)
 tutores  (1) ───< sesiones (N)
 ```
 
+## Diagrama Entidad-Relación
+
+Diagrama UML de Entidad-Relación (DER) que representa las tablas y relaciones de la base de datos EduConnect.
+
+![](./img/DER_UML.png)
+
+Diagrama de Entidad-Relacion realizado con Oracle SQL Developer Data Modeler y exportado en formato PNG. Se muestran las llaves primarias (PK), llaves foráneas (FK) y los tipos de relaciones (1 a 1, 1 a N).
+
+![](./img/DER.png)
+
+
+
 ## Notas de normalización (3FN)
 - No hay atributos repetidos ni grupos multivaluados: `horarios_tutor` es una
   tabla aparte precisamente para permitir múltiples días/horarios por tutor.
@@ -116,6 +128,64 @@ tutores  (1) ───< sesiones (N)
 - Todo atributo depende únicamente de la llave primaria de su tabla (no hay
   dependencias transitivas: ej. `especialidad` depende de `tutores.id`, no de
   `usuarios.id` directamente).
+
+### Validación de Normalización — 3FN
+`[HU-023]` Diseño e implementación de la Base de Datos — EduConnect
+
+Este documento analiza las 5 tablas del esquema contra la Primera (1FN),
+Segunda (2FN) y Tercera (3FN) Forma Normal.
+
+---
+
+#### 1. usuarios
+
+| Forma Normal | ¿Cumple? | Justificación |
+| :--- | :--- | :--- |
+| 1FN | Si | Todos los atributos son atómicos (un solo valor por celda). No hay campos repetidos ni listas dentro de una columna (ej. no se guarda "correo1, correo2" en una sola celda). Existe una llave primaria (`id`). |
+| 2FN | Si | La llave primaria es simple (`id`, no compuesta), por lo que no puede existir dependencia parcial. Todos los atributos (nombre, correo, rol, etc.) dependen completamente de `id`. |
+| 3FN | Si | No hay dependencias transitivas: ningún atributo no clave depende de otro atributo no clave. `rol` y `estado_aprobacion` describen directamente al usuario, no a otro atributo. |
+
+---
+
+#### 2. tutores
+
+| Forma Normal | ¿Cumple? | Justificación |
+| :--- | :--- | :--- |
+| 1FN | Si | Atributos atómicos, llave primaria `id` definida. |
+| 2FN | Si | Llave simple; todos los campos (`especialidad`, `direccion_tutoria`, etc.) dependen completamente de `id`, no de una parte de una llave compuesta. |
+| 3FN | Si | `especialidad` y `direccion_tutoria` describen al tutor directamente, no a `usuario_id` de forma indirecta. No hay dependencia transitiva. Separar esta tabla de `usuarios` es justamente lo que evita que estos campos existan (como NULL) para Estudiantes y Administradores, mejorando la normalización general del esquema. |
+
+---
+
+#### 3. administradores
+
+| Forma Normal | ¿Cumple? | Justificación |
+| :--- | :--- | :--- |
+| 1FN | Si | Atributos atómicos, llave primaria `id`. |
+| 2FN | Si | Llave simple; `password_2fa_hash` depende completamente de `id`. |
+| 3FN | Si | No hay atributos no clave adicionales que puedan generar dependencia transitiva; es la tabla más simple del esquema. |
+
+---
+
+#### 4. horarios_tutor
+
+| Forma Normal | ¿Cumple? | Justificación |
+| :--- | :--- | :--- |
+| 1FN | Si | Cada fila representa un único bloque de horario (un día, una hora de inicio, una hora de fin). Esto es justamente lo que evita la violación de 1FN que existiría si se guardaran varios días/horarios en una sola celda de `tutores` (ej. "Lunes 8-10, Miércoles 14-16"). |
+| 2FN | Si | Llave simple (`id`); `dia_semana`, `hora_inicio` y `hora_fin` dependen completamente de la llave, no de `tutor_id` únicamente en un sentido parcial. |
+| 3FN | Si | No hay dependencias transitivas: el horario no depende de ningún otro atributo no clave, solo de la fila misma. |
+
+---
+
+#### 5. sesiones
+
+| Forma Normal | ¿Cumple? | Justificación |
+| :--- | :--- | :--- |
+| 1FN | Si | Atributos atómicos; `materia` y `motivo` son campos de texto simples (no listas). Llave primaria `id`. |
+| 2FN | Si | Llave simple; todos los atributos (`fecha`, `hora`, `estado`, `resumen`, etc.) dependen completamente de `id`, no de una combinación parcial de llaves. |
+| 3FN | Si | No hay dependencia transitiva entre atributos no clave: `estado` y `resumen` describen a la sesión directamente. `estudiante_id` y `tutor_id` son llaves foráneas, no generan redundancia porque no se repiten datos del estudiante/tutor (nombre, correo, etc.) dentro de `sesiones`. |
+
+
 
 # Funcionamiento del sistema (resumen)
 
@@ -152,8 +222,8 @@ Esta es la tabla donde ocurre el negocio de EduConnect. Cuando un estudiante qui
 
 ### 5. Reglas de Integridad (La protección de tus datos)
 
-Tu base de datos está programada para protegerse sola ante errores humanos:
+La base de datos está programada para protegerse sola ante errores humanos:
 
 * **Borrado en Cascada (`CASCADE`):** Si un administrador elimina a un usuario problemático de la base de datos, automáticamente se borrará su perfil de tutor, de administrador y sus horarios. No quedarán "datos fantasma".
-* **Protección del Historial (`RESTRICT`):** Por el contrario, en la tabla `sesiones` usaste `ON DELETE RESTRICT`. Esto significa que **nadie puede borrar a un estudiante o a un tutor si ya han tenido sesiones**. Esto es vital para el historial académico y financiero; el sistema te obligará a desactivarlos en lugar de borrarlos, preservando el registro de las tutorías pasadas.
-* **Velocidad (Índices):** Al final del script agregaste índices (`INDEX`). Esto asegura que cuando tu aplicación busque "todas las sesiones pendientes de un tutor", la base de datos entregue la información en milisegundos, sin importar si tienes 10 o 100,000 registros.
+* **Protección del Historial (`RESTRICT`):** Por el contrario, en la tabla `sesiones` se usó `ON DELETE RESTRICT`. Esto significa que **nadie puede borrar a un estudiante o a un tutor si ya han tenido sesiones**. Esto es vital para el historial académico y financiero; el sistema te obligará a desactivarlos en lugar de borrarlos, preservando el registro de las tutorías pasadas.
+* **Velocidad (Índices):** Al final del script se agregaron índices (`INDEX`). Esto asegura que cuando la aplicación busque "todas las sesiones pendientes de un tutor", la base de datos entregue la información en milisegundos, sin importar si se tiene 10 o 100,000 registros.
