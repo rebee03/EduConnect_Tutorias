@@ -6,6 +6,7 @@ require('dotenv').config();
 const authRoutes = require('./src/routes/auth.routes');
 const userRoutes = require('./src/routes/user.routes');
 const adminRoutes = require('./src/routes/admin.routes');
+const tutorRoutes = require('./src/routes/tutor.routes');
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/tutor', tutorRoutes);
 
 // Rutas de apoyo para desarrollo/QA (servicio de correo)
 if (process.env.NODE_ENV !== 'production') {
