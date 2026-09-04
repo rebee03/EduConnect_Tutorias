@@ -7,6 +7,7 @@ const authRoutes = require('./src/routes/auth.routes');
 const userRoutes = require('./src/routes/user.routes');
 const adminRoutes = require('./src/routes/admin.routes');
 const tutorRoutes = require('./src/routes/tutor.routes');
+const studentRoutes = require('./src/routes/student.routes');
 
 const app = express();
 
@@ -23,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/tutor', tutorRoutes);
+app.use('/api/student', studentRoutes);
 
 // Rutas de apoyo para desarrollo/QA (servicio de correo)
 if (process.env.NODE_ENV !== 'production') {
