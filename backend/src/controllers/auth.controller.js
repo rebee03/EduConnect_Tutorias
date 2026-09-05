@@ -165,7 +165,7 @@ const login = async (req, res) => {
       );
       return res.status(200).json({
         requires2FA: true,
-        message: 'Fase 1 superada. Sube el archivo auth2-ayd1.txt para completar la autenticación 2FA.',
+        message: 'Fase 1 superada. Sube el archivo auth2-ayd1 para completar la autenticación 2FA.',
         tempToken
       });
     }
@@ -195,14 +195,21 @@ const login = async (req, res) => {
 };
 
 // =====================================================================
-// AUTENTICACIÓN ADMINISTRADOR - FASE 2FA (Lectura de auth2-ayd1.txt)
+// AUTENTICACIÓN ADMINISTRADOR - FASE 2FA (Lectura física en disco)
 // =====================================================================
 const verifyAdmin2FA = async (req, res) => {
-  try {
-    if (!req.file) {
-      return res.status(400).json({ error: 'Se requiere adjuntar el archivo auth2-ayd1.txt para la segunda fase.' });
-    }
+  console.log('=== DEBUGGING MULTER 2FA ===');
+  console.log('req.file:', req.file);
+  console.log('req.body:', req.body);
+  console.log('============================');
 
+  if (!req.file) {
+    return res.status(400).json({ 
+      error: 'Multer no recibió el archivo. Revisa que el campo se llame "auth2-ayd1" y que el archivo sea .txt' 
+    });
+  } 
+
+  try {
     const { usuario_id } = req.body;
     if (!usuario_id) {
       return res.status(400).json({ error: 'Falta el ID de usuario administrador.' });
@@ -222,10 +229,8 @@ const verifyAdmin2FA = async (req, res) => {
 
     const adminData = adminQuery.rows[0];
 
-    const filePath = req.file.path;
-    const fileContent = fs.readFileSync(filePath, 'utf8').trim();
-
-    fs.unlinkSync(filePath);
+    // Leer el contenido directamente del archivo persistido por Multer
+    const fileContent = fs.readFileSync(req.file.path, 'utf8').trim();
 
     if (!fileContent) {
       return res.status(400).json({ error: 'El archivo 2FA se encuentra vacío.' });
@@ -233,7 +238,7 @@ const verifyAdmin2FA = async (req, res) => {
 
     const isMatch2FA = await comparePassword(fileContent, adminData.password_2fa_hash);
     if (!isMatch2FA) {
-      return res.status(401).json({ error: 'La clave del archivo auth2-ayd1.txt no es válida para la autenticación 2FA.' });
+      return res.status(401).json({ error: 'La clave del archivo auth2-ayd1 no es válida para la autenticación 2FA.' });
     }
 
     const token = jwt.sign(
@@ -256,7 +261,7 @@ const verifyAdmin2FA = async (req, res) => {
 
   } catch (error) {
     console.error('Error en verifyAdmin2FA:', error);
-    return res.status(500).json({ error: 'Error interno del servidor al validar 2FA.' });
+    return res.status(500).json({ error: 'Error al validar el archivo 2FA.' });
   }
 };
 
