@@ -5,7 +5,7 @@
 --
 -- Contraseña de prueba para TODOS los estudiantes y tutores: Test1234!
 -- Contraseña de prueba para el administrador (1er factor):    Admin1234!
--- Contraseña de prueba del 2do factor (archivo auth2-ayd1.txt): Segundo2024!
+-- Contraseña de prueba del 2do factor (archivo auth2-ayd1): Segundo2024!
 -- (Hashes generados con bcrypt, costo 10 — funcionan con bcrypt.compare real)
 -- =====================================================================
 

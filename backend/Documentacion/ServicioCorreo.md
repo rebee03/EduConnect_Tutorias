@@ -126,4 +126,4 @@ es de otra tarjeta del backlog.
 - `karla.lopez@estudiante.edu` — estudiante `pendiente` (probar aprobar / rechazar)
 - `diego.morales@tutor.edu` — tutor `pendiente`
 - `ana.martinez@estudiante.edu` — estudiante `aprobado` (probar baja)
-- Admin: `admin@educonnect.edu` / `Admin1234!` / 2FA `Segundo2024!` (archivo `auth2-ayd1.txt`)
+- Admin: `admin@educonnect.edu` / `Admin1234!` / 2FA `Segundo2024!` (archivo `auth2-ayd1`)

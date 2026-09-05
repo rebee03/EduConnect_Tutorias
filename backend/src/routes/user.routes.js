@@ -1,11 +1,8 @@
 const express = require('express');
-
 const router = express.Router();
 
 const { verifyToken } = require('../middlewares/auth.middleware');
-
-const upload = require('../middlewares/upload.middleware');
-
+const { uploadFoto } = require('../middlewares/upload.middleware');
 const {
   getProfile,
   updateProfile,
@@ -14,7 +11,7 @@ const {
 
 router.get('/profile', verifyToken, getProfile);
 
-router.put('/profile', verifyToken, upload.single('foto'), updateProfile);
+router.put('/profile', verifyToken, uploadFoto.single('foto'), updateProfile);
 
 router.get('/tutores', verifyToken, getTutors);
 
