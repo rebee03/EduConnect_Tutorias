@@ -1,11 +1,33 @@
 # Codigo PlantUML
-PlantUML es un lenguaje de marcado que permite crear diagramas a partir de texto. En este caso, el presente archivo es para los codigos de los diagramas de casos de uso, que se encuentran en el archivo `docs/casos_uso/casos_uso.md`.
+PlantUML es un lenguaje de marcado que permite crear diagramas a partir de texto. En este caso, el presente archivo es para los codigos de los diagramas de casos de uso, que se encuentran en esta misma carpeta `docs/casos_uso/`.
 
 
-## 1. CUN Core
+## 0.1 Core del Negocio
 
 ```
-@startuml CUN_Core
+@startuml Core_Negocio
+left to right direction
+skinparam usecase {
+  BackgroundColor White
+  BorderColor Black
+}
+
+actor Estudiante
+actor Tutor
+actor Administrador
+
+usecase "Sistema de Gestión de\nTutorías Académicas\n(EduConnect)" as CORE
+
+Estudiante --> CORE
+Tutor --> CORE
+Administrador --> CORE
+@enduml
+```
+
+## 0.2 Primera Descomposición
+
+```
+@startuml Primera_Descomposicion
 left to right direction
 skinparam packageStyle rectangle
 
@@ -65,9 +87,9 @@ Administrador --> UC16
 @enduml
 ```
 
-## 2. Primera Descomposición
+## 0.3 CUN Expandidos
 
-### 2.1 Descomposición de "Registrarse"
+### 0.3.1 Descomposición de "Registrarse"
 
 ```
 @startuml Descomposicion_Registro
@@ -95,7 +117,7 @@ Tutor --> UC1
 @enduml
 ```
 
-### 2.2 Descomposición de "Iniciar Sesión"
+### 0.3.2 Descomposición de "Iniciar Sesión"
 
 ```
 @startuml Descomposicion_Login
@@ -122,7 +144,7 @@ Administrador --> UC2_3
 @enduml
 ```
 
-### 2.3 Descomposición de "Programar Sesión"
+### 0.3.3 Descomposición de "Programar Sesión"
 
 ```
 @startuml Descomposicion_ProgramarSesion
@@ -144,6 +166,3 @@ UC5 ..> UC5_2 : <<include>>
 Estudiante --> UC5
 @enduml
 ```
-
-
-
