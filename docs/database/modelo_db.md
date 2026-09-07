@@ -1,4 +1,4 @@
-# Diseño de Entidades — Base de Datos EduConnect
+# Base de Datos EduConnect
 `[HU-023]` Diseño e implementación de la Base de Datos
 
 Motor: PostgreSQL
