@@ -3,6 +3,8 @@
 // =====================================================================
 
 const { validarProgramacionSesion, crearSesion, cancelarSesion } = require('../services/student.session.service');
+// [HU-016] Integrante 4 — notificación por correo cuando el tutor cancela.
+const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const db = require('../config/db');
 
 /**
@@ -112,11 +114,51 @@ const cancelarSesionEstudiante = async (req, res) => {
       return res.status(500).json({ error: cancelResult.error });
     }
 
+    // [HU-016] Si canceló el TUTOR, se avisa al estudiante por correo.
+    // El envío es tolerante a fallos: la cancelación ya se completó, así que
+    // un correo fallido nunca tumba la respuesta (regla de rúbrica).
+    // `motivo` es opcional en el body; mientras el modal del tutor (Int 5) no
+    // lo envíe, se usa un texto de respaldo.
+    let correoEnviado = null;
+    if (quien_cancela === 'tutor') {
+      try {
+        const motivo = (req.body.motivo || '').trim() || 'El tutor no especificó un motivo.';
+
+        const datosResult = await db.query(
+          `SELECT s.fecha, s.hora, s.materia,
+                  est.nombre AS est_nombre, est.apellido AS est_apellido, est.correo AS est_correo,
+                  tut.nombre AS tut_nombre, tut.apellido AS tut_apellido
+             FROM sesiones s
+             JOIN usuarios est ON est.id = s.estudiante_id
+             JOIN tutores  t   ON t.id = s.tutor_id
+             JOIN usuarios tut ON tut.id = t.usuario_id
+            WHERE s.id = $1`,
+          [sesion_id]
+        );
+
+        if (datosResult.rows.length > 0) {
+          const d = datosResult.rows[0];
+          const envio = await enviarCorreoCancelacionTutor({
+            estudiante: { nombre: d.est_nombre, apellido: d.est_apellido, correo: d.est_correo },
+            tutor: { nombre: d.tut_nombre, apellido: d.tut_apellido },
+            sesion: { fecha: d.fecha, hora: d.hora, materia: d.materia },
+            motivo
+          });
+          correoEnviado = envio.ok;
+        }
+      } catch (errCorreo) {
+        // La cancelación ya se completó; un fallo aquí no debe tumbar la respuesta.
+        console.error('[student.controller] Error al notificar la cancelación por tutor:', errCorreo);
+        correoEnviado = false;
+      }
+    }
+
     return res.status(200).json({
       message: 'Sesión cancelada exitosamente.',
       sesion_id: sesion_id,
       estado: cancelResult.data.estado,
-      cancelada_por: quien_cancela
+      cancelada_por: quien_cancela,
+      ...(correoEnviado !== null && { correo_enviado: correoEnviado })
     });
 
   } catch (error) {

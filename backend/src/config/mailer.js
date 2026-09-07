@@ -23,6 +23,12 @@ const transporter = nodemailer.createTransport({
   secure: SMTP_SECURE === 'true',
   // Solo se envía autenticación cuando hay usuario configurado (Mailhog no la requiere)
   auth: SMTP_USER ? { user: SMTP_USER, pass: SMTP_PASS } : undefined,
+  // Timeouts: un SMTP lento o caído debe FALLAR rápido, nunca colgar la
+  // petición HTTP que está esperando el correo (regla de rúbrica: el envío
+  // nunca interrumpe el flujo de negocio).
+  connectionTimeout: 8000,
+  greetingTimeout: 8000,
+  socketTimeout: 12000,
 });
 
 module.exports = { transporter, MAIL_FROM };
