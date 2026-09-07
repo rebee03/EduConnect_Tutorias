@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import type { RootState } from '../../store/store';
 import { ProtectedRoute } from '../../../shared/ui/ProtectedRoute';
+import { PublicRoute } from '../../../shared/ui/PublicRoute';
 import { LoginPage } from '../../../pages/login/ui/LoginPage';
 import { RegisterPage } from '../../../pages/register/ui/RegisterPage';
 import { StudentHomePage } from '../../../pages/student-home/ui/StudentHomePage';
@@ -27,10 +28,12 @@ export const AppRouter = () => {
       {/* Redirección raíz */}
       <Route path="/" element={<RootRedirect />} />
 
-      {/* Rutas Públicas */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      
+      {/* Rutas Públicas protegidas para logueados */}
+      <Route element={<PublicRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
       {/* Rutas Privadas por Rol */}
       <Route element={<ProtectedRoute allowedRoles={['estudiante']} />}>
         <Route path="/estudiante" element={<StudentHomePage />} />
@@ -45,7 +48,7 @@ export const AppRouter = () => {
         <Route path="/admin" element={<AdminHomePage />} />
       </Route>
 
-      {/* Ruta Comodín 404 - No Encontrada */}
+      {/* Ruta NotFound 404 - No Encontrada */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
