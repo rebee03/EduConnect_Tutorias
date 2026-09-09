@@ -4,10 +4,18 @@ import { toast } from 'sonner';
 import { logout } from '../../../entities/session/model/sessionSlice';
 import { Button } from '../../../shared/ui/Button';
 import { AdminUsersManager } from '../AdminUsersManager';
+import { AdminMetrics } from './AdminMetrics';
+
+import { useState } from 'react';
 
 export const AdminHomePage = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const handleUserUpdate = () => {
+    setRefreshKey(prev => prev + 1);
+  };
 
   const handleLogout = () => {
     dispatch(logout());
@@ -27,7 +35,8 @@ export const AdminHomePage = () => {
 
       {/* Módulo de gestión de cuentas */}
       <main className="max-w-6xl mx-auto">
-        <AdminUsersManager />
+        <AdminMetrics refreshKey={refreshKey} />
+        <AdminUsersManager onUpdate={handleUserUpdate} />
       </main>
     </div>
   );
