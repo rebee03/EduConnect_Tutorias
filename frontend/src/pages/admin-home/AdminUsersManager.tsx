@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { UsuarioAdmin } from '../../shared/api/admin.api';
 
-export const AdminUsersManager: React.FC = () => {
+interface AdminUsersManagerProps {
+  onUpdate?: () => void;
+}
+
+export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }) => {
   const [tab, setTab] = useState<'pendiente' | 'aprobado' | 'inactivo'>('pendiente');
   const [usuarios, setUsuarios] = useState<UsuarioAdmin[]>([]);
   const [loading, setLoading] = useState(false);
@@ -34,6 +38,7 @@ export const AdminUsersManager: React.FC = () => {
     try {
       await adminApi.aprobarUsuario(id);
       cargarUsuarios(tab);
+      if (onUpdate) onUpdate();
     } catch (err: any) {
       alert(err.message);
     }
@@ -61,6 +66,7 @@ export const AdminUsersManager: React.FC = () => {
       setSelectedUser(null);
       setActionType(null);
       cargarUsuarios(tab);
+      if (onUpdate) onUpdate();
     } catch (err: any) {
       alert(err.message);
     }

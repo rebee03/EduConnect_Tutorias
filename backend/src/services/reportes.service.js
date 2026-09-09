@@ -32,13 +32,15 @@ const metricasDashboard = async () => {
     const { rows } = await db.query(`
       SELECT
         (SELECT COUNT(*) FROM usuarios
-           WHERE rol = 'estudiante')                                AS total_estudiantes,
+           WHERE rol = 'estudiante' AND estado_aprobacion = 'aprobado') AS total_estudiantes,
         (SELECT COUNT(*) FROM usuarios
            WHERE rol = 'tutor' AND estado_aprobacion = 'aprobado')  AS total_tutores_aprobados,
         (SELECT COUNT(*) FROM sesiones
            WHERE estado = 'pendiente'
              AND date_trunc('month', fecha) = date_trunc('month', CURRENT_DATE))
-                                                                    AS sesiones_activas_mes
+                                                                    AS sesiones_activas_mes,
+        (SELECT COUNT(*) FROM usuarios
+           WHERE estado_aprobacion IN ('inactivo', 'rechazado'))    AS total_inactivos_rechazados
     `);
 
     const r = rows[0];
@@ -48,6 +50,7 @@ const metricasDashboard = async () => {
         total_estudiantes: nInt(r.total_estudiantes),
         total_tutores_aprobados: nInt(r.total_tutores_aprobados),
         sesiones_activas_mes: nInt(r.sesiones_activas_mes),
+        total_inactivos_rechazados: nInt(r.total_inactivos_rechazados),
       },
     };
   } catch (error) {
