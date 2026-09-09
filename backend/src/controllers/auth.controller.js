@@ -3,6 +3,7 @@ const jwt = require('jsonwebtoken');
 const db = require('../config/db');
 const { hashPassword, comparePassword } = require('../utils/hash');
 const { isValidPassword, isValidEmail, isValidPhone } = require('../utils/validators');
+const { enviarCorreoSolicitudRecibida } = require('../services/notificacionesCuenta.service');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'clave_secreta_educonnect_ayd1';
 
@@ -43,9 +44,16 @@ const registerEstudiante = async (req, res) => {
       [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl]
     );
 
+    const usuario = result.rows[0];
+
+    // Acuse de recibo (HU-001): avisa al estudiante que su solicitud quedó
+    // pendiente. Tolerante a fallos: el registro ya se completó.
+    const acuse = await enviarCorreoSolicitudRecibida(usuario);
+
     return res.status(201).json({
       message: 'Registro de estudiante exitoso. Tu cuenta está en espera de aprobación por el administrador.',
-      user: result.rows[0]
+      user: usuario,
+      correo_enviado: acuse.ok
     });
 
   } catch (error) {
@@ -97,11 +105,12 @@ const registerTutor = async (req, res) => {
       `INSERT INTO usuarios 
        (nombre, apellido, carnet_id, correo, contrasena_hash, telefono, direccion, fecha_nacimiento, genero, foto_url, rol, estado_aprobacion)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'tutor', 'pendiente')
-       RETURNING id`,
+       RETURNING id, nombre, apellido, correo, rol`,
       [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl]
     );
 
-    const usuarioId = userResult.rows[0].id;
+    const usuario = userResult.rows[0];
+    const usuarioId = usuario.id;
 
     await db.query(
       `INSERT INTO tutores 
@@ -112,9 +121,14 @@ const registerTutor = async (req, res) => {
 
     await db.query('COMMIT');
 
+    // Acuse de recibo (HU-001): avisa al tutor que su solicitud quedó
+    // pendiente. Tolerante a fallos: el registro ya se completó.
+    const acuse = await enviarCorreoSolicitudRecibida(usuario);
+
     return res.status(201).json({
       message: 'Registro de tutor exitoso. Tu cuenta se encuentra en estado pendiente de aprobación.',
-      usuario_id: usuarioId
+      usuario_id: usuarioId,
+      correo_enviado: acuse.ok
     });
 
   } catch (error) {

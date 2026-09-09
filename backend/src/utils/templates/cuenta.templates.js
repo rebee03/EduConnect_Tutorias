@@ -1,13 +1,26 @@
 const { baseTemplate } = require('./base.template');
 
 // =====================================================================
-// Plantillas de correo para las decisiones del administrador sobre una
-// cuenta: aprobación y rechazo de solicitudes de registro, y baja de
-// una cuenta activa.
+// Plantillas de correo para los eventos del ciclo de vida de una cuenta:
+// acuse de la solicitud de registro recibida, y las decisiones del
+// administrador (aprobación, rechazo y baja de una cuenta).
 // =====================================================================
 
 const formatearFecha = (fecha = new Date()) =>
   fecha.toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const correoSolicitudRecibida = (usuario) =>
+  baseTemplate({
+    titulo: `Recibimos tu solicitud de registro, ${usuario.nombre}`,
+    cuerpo: `
+      <p>Hola <strong>${usuario.nombre} ${usuario.apellido}</strong>,</p>
+      <p>Tu solicitud de registro como <strong>${usuario.rol}</strong> en EduConnect fue
+         recibida el ${formatearFecha()} y quedó en estado
+         <strong>pendiente de aprobación</strong>.</p>
+      <p>Un administrador revisará tus datos. Te avisaremos por este mismo medio cuando tu
+         cuenta sea aprobada o rechazada. Mientras tanto no podrás iniciar sesión.</p>
+    `,
+  });
 
 const correoAprobacion = (usuario) =>
   baseTemplate({
@@ -46,4 +59,10 @@ const correoBaja = (usuario, motivo) =>
     `,
   });
 
-module.exports = { correoAprobacion, correoRechazo, correoBaja, formatearFecha };
+module.exports = {
+  correoSolicitudRecibida,
+  correoAprobacion,
+  correoRechazo,
+  correoBaja,
+  formatearFecha,
+};
