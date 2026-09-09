@@ -6,6 +6,7 @@ require('dotenv').config();
 const authRoutes = require('./src/routes/auth.routes');
 const userRoutes = require('./src/routes/user.routes');
 const adminRoutes = require('./src/routes/admin.routes');
+const reportesRoutes = require('./src/routes/reportes.routes');
 const tutorRoutes = require('./src/routes/tutor.routes');
 const studentRoutes = require('./src/routes/student.routes');
 
@@ -23,6 +24,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/admin/reportes', reportesRoutes);
 app.use('/api/tutor', tutorRoutes);
 app.use('/api/student', studentRoutes);
 
