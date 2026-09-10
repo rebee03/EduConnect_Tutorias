@@ -127,6 +127,21 @@ const exportarListado = (generar) => async (req, res) => {
 const getExportExcel = exportarListado(escribirExcel);
 const getExportPdf = exportarListado(escribirPdf);
 
+// ---------------------------------------------------------------------
+// GET /api/admin/reportes/sesiones?desde=&hasta=
+// Previsualización del listado de sesiones en formato JSON.
+// ---------------------------------------------------------------------
+const getListadoSesiones = async (req, res) => {
+  const r = parseRango(req.query);
+  if (!r.ok) return res.status(400).json({ error: r.error });
+
+  const resultado = await listadoSesiones(r.rango);
+  if (!resultado.ok) {
+    return res.status(500).json({ error: resultado.error });
+  }
+  return res.status(200).json({ rango: r.rango, sesiones: resultado.data });
+};
+
 module.exports = {
   parseRango,
   getDashboard,
@@ -135,4 +150,5 @@ module.exports = {
   getRendimientoTutores,
   getExportExcel,
   getExportPdf,
+  getListadoSesiones,
 };

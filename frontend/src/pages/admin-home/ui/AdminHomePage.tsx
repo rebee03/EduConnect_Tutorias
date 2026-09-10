@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { logout } from '../../../entities/session/model/sessionSlice';
 import { Button } from '../../../shared/ui/Button';
 import { AdminUsersManager } from '../AdminUsersManager';
+import { AdminReports } from '../AdminReports';
 import { AdminMetrics } from './AdminMetrics';
 
 import { useState } from 'react';
@@ -37,6 +38,7 @@ export const AdminHomePage = () => {
       <main className="max-w-6xl mx-auto">
         <AdminMetrics refreshKey={refreshKey} />
         <AdminUsersManager onUpdate={handleUserUpdate} />
+        <AdminReports />
       </main>
     </div>
   );
