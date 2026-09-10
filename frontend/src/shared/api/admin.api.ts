@@ -16,6 +16,17 @@ export interface DashboardMetrics {
   total_inactivos_rechazados: number;
 }
 
+export interface SesionReporte {
+  id: number;
+  fecha: string;
+  hora: string;
+  materia: string;
+  estudiante: string;
+  tutor: string;
+  estado: string;
+  resumen: string;
+}
+
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
 
 const getAuthHeaders = () => ({
@@ -72,5 +83,45 @@ export const adminApi = {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Error al cargar métricas del dashboard');
     return data;
+  },
+
+  getReporteSesiones: async (desde?: string, hasta?: string): Promise<SesionReporte[]> => {
+    const queryParams = new URLSearchParams();
+    if (desde) queryParams.append('desde', desde);
+    if (hasta) queryParams.append('hasta', hasta);
+    
+    const url = `${API_URL}/admin/reportes/sesiones${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
+    const res = await fetch(url, { headers: getAuthHeaders() });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error al obtener reporte de sesiones');
+    return data.sesiones;
+  },
+
+  downloadReporte: async (formato: 'pdf' | 'xlsx', desde?: string, hasta?: string): Promise<void> => {
+    const queryParams = new URLSearchParams();
+    if (desde) queryParams.append('desde', desde);
+    if (hasta) queryParams.append('hasta', hasta);
+    
+    const url = `${API_URL}/admin/reportes/export.${formato}${queryParams.toString() ? `?${queryParams.toString()}` : ''}`;
+    const res = await fetch(url, { headers: getAuthHeaders() });
+    
+    if (!res.ok) {
+      const isJson = res.headers.get('content-type')?.includes('application/json');
+      if (isJson) {
+        const data = await res.json();
+        throw new Error(data.error || `Error al descargar reporte ${formato.toUpperCase()}`);
+      }
+      throw new Error(`Error al descargar reporte ${formato.toUpperCase()}`);
+    }
+    
+    const blob = await res.blob();
+    const downloadUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.download = `reporte_sesiones_${new Date().toISOString().split('T')[0]}.${formato}`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(downloadUrl);
   },
 };

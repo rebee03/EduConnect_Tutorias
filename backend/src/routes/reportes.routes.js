@@ -11,6 +11,7 @@ const {
   getRendimientoTutores,
   getExportExcel,
   getExportPdf,
+  getListadoSesiones,
 } = require('../controllers/reportes.controller');
 
 // =====================================================================
@@ -34,5 +35,8 @@ router.get('/rendimiento-tutores', getRendimientoTutores);
 // [HU-021 / RF-024] Exportación del listado de sesiones filtrado por rango.
 router.get('/export.xlsx', getExportExcel);
 router.get('/export.pdf', getExportPdf);
+
+// Previsualización JSON del listado de sesiones
+router.get('/sesiones', getListadoSesiones);
 
 module.exports = router;
