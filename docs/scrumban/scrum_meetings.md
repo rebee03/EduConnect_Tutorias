@@ -67,7 +67,7 @@ Las grabaciones completas de Sprint Planning y Sprint Retrospective se almacenan
 
 ## 2.1 Sprint Planning
 
-- Fecha: `31/08/2026`
+- Fecha: `04/09/2026`
 - **Sprint Goal:** Completar las funcionalidades de búsqueda avanzada, programación de sesiones con validación anti-traslapes, atención y cancelación de sesiones con notificaciones automáticas, reportes analíticos del administrador, aplicación de principios de usabilidad de Nielsen, y cerrar el proyecto con la documentación técnica y de usuario.
 - Historias seleccionadas: [18] a [32] (ver `sprint_backlog.md`)
 - Enlace (Drive):[Link a la grabacion](https://drive.google.com/file/d/14b71WiOBaJ3I0pkni23uQQU-J1HWFQD7/view?usp=sharing)
@@ -75,41 +75,39 @@ Las grabaciones completas de Sprint Planning y Sprint Retrospective se almacenan
 ## 2.2 Daily Scrum
 
 #### Daily 7
-- Fecha: `02/09/2026`
+- Fecha: `05/09/2026`
 - Duración: `9:06 minutos`
 - Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1fU_yFRtJdXTAKFduzK6qy1gY4sxBAfKO/view?usp=sharing)
 
 #### Daily 8
-- Fecha: `04/09/2026`
-- Duración: `_(minutos)_`
-- Enlace/Evidencia: [Link a la grabacion](Aun sin grabar)
-
-#### Daily 9
 - Fecha: `06/09/2026`
-- Duración: `_(minutos)_`
-- Enlace/Evidencia: [Link a la grabacion](Aun sin grabar)
+- Duración: `7:46 minutos`
+- Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1l7rCabZaVcMnc7uppCYxUdxz08NNuIZJ/view?usp=sharing)
+#### Daily 9
+- Fecha: `07/09/2026`
+- Duración: `8:31 minutos`
+- Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1KDHRH4zXRuMptpOSjAxL0vM1vxdMuZEH/view?usp=sharing)
 
 #### Daily 10
 - Fecha: `08/09/2026`
-- Duración: `_(minutos)_`
-- Enlace/Evidencia: [Link a la grabacion](Aun sin grabar)
+- Duración: `8:54 minutos`
+- Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1gG2sAcr1PPcL2EeX3BKEyFCfRAlK2_zi/view?usp=sharing)
 
 #### Daily 11
-- Fecha: `10/09/2026`
-- Duración: `_(minutos)_`
-- Enlace/Evidencia: [Link a la grabacion](Aun sin grabar)
+- Fecha: `09/09/2026`
+- Duración: `5:27 minutos`
+- Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1_38w8yN4Ui_B-r3liQLtOIx20KVFD2vU/view?usp=sharing)
 #### Daily 12
-- Fecha: `12/09/2026`
-- Duración: `_(minutos)_`
-- Enlace/Evidencia: [Link a la grabacion](Aun sin grabar)
+- Fecha: `10/09/2026`
+- Duración: `4:05 minutos`
+- Enlace/Evidencia: [Link a la grabacion](https://drive.google.com/file/d/1ZJcC1Xd5CU3m2qHFP1vAyRsYInErsxuF/view?usp=sharing)
 
 ## 2.3 Sprint Retrospective
 
-- Fecha: `14/09/2026`
-- Duración Aproximada: `_(por completar)_`
+- Fecha: `10/09/2026`
+- Duración Aproximada: `9:41 minutos`
 - Formato: Start / Stop / Continue
-- Evidencia del tablero al cierre: `imgs_kanban/TRELLO6-1.jpg`
-- Enlace (Drive):
+- Enlace (Drive): [Link a la grabacion](https://drive.google.com/file/d/1OEC_cC-CWKzyvSD3L5QTjdB5RvoMyyqp/view?usp=sharing)
 
 ---
 

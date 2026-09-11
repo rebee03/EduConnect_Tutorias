@@ -31,8 +31,6 @@ Se utilizó la herramienta Trello para implementar el tablero, organizando las t
 
 ### Miembros del Equipo
 
-![Miembros del equipo]()
-
 | Integrante | Rol en el tablero |
 | :--- | :--- |
 | Kevin Andrés Alvarez Herrera | Scrum Master + Dev (Backend / Auth) |
@@ -73,9 +71,11 @@ En este sprint se abordaron todas las historias y tareas técnicas de **priorida
 
 ### Estado del Tablero
 
+[Sprint Planning 1 - Tablero Inicial](pdf/AYD1_2S_G5%20_%20Trello-Planning1.pdf)
+
 #### Estado Inicial
 
-[Sprint 1 - Tablero Inicial (Parte 1)](pdf/AYD1_2S_G5%20_%20Trello-%20INICIO.pdf)
+[Sprint 1 - Tablero Inicial (Parte 1)](pdf/AYD1_2S_G5%20_%20TrelloDaily1.pdf.pdf)
 
 [Sprint 1 - Tablero Inicial (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily2.pdf)
 
@@ -120,20 +120,23 @@ En este sprint se completó la lógica central de programación de sesiones (**p
 
 ### Estado del Tablero
 
+[Sprint Planning 2 - Tablero Inicial](pdf/AYD1_2S_G5%20_%20Trello-Planning2.pdf)
+
 #### Estado Inicial
 
-[Sprint 2 - Tablero Inicial (Parte 1)](pdf/AYD1_2S_G5%20_%20Trello-Planning2.pdf)
-[Sprint 2 - Tablero Inicial (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily7.pdf)
+[Sprint 2 - Tablero Inicial (Parte 1)](pdf/AYD1_2S_G5%20_%20TrelloDaily7.pdf)
+[Sprint 2 - Tablero Inicial (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily8.pdf)
 
 #### Estado Intermedio
 
-[Sprint 2 - Mitad de Sprint (Parte 1)](pdf/AYD1_2S_G5%20_%20TrelloDaily8.pdf)
-[Sprint 2 - Mitad de Sprint (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily9.pdf)
+
+[Sprint 2 - Mitad de Sprint (Parte 1)](img/Daily9.png)
+[Sprint 2 - Mitad de Sprint (Parte 2)](img/Daily10.png)
 
 #### Estado Final
 
-[Sprint 2 - Final de Sprint (Parte 1)](pdf/AYD1_2S_G5%20_%20TrelloDaily10.pdf)
-[Sprint 2 - Final de Sprint (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily11.pdf)
+[Sprint 2 - Final de Sprint (Parte 1)](pdf/AYD1_2S_G5%20_%20TrelloDaily11.pdf)
+[Sprint 2 - Final de Sprint (Parte 2)](pdf/AYD1_2S_G5%20_%20TrelloDaily12.pdf)
 
 ---
 
