@@ -20,7 +20,7 @@ export const RegisterPage = () => {
             type="button"
             className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
               activeTab === 'estudiante'
-                ? 'bg-white text-blue-700 shadow-sm'
+                ? 'bg-white text-[#1c4477] shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
             onClick={() => setActiveTab('estudiante')}
@@ -31,7 +31,7 @@ export const RegisterPage = () => {
             type="button"
             className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
               activeTab === 'tutor'
-                ? 'bg-white text-blue-700 shadow-sm'
+                ? 'bg-white text-[#1c4477] shadow-sm'
                 : 'text-gray-600 hover:text-gray-900'
             }`}
             onClick={() => setActiveTab('tutor')}
@@ -49,7 +49,7 @@ export const RegisterPage = () => {
         <div className="text-center pt-4 border-t border-gray-100">
           <p className="text-sm text-gray-600">
             ¿Ya tienes una cuenta?{' '}
-            <Link to="/login" className="text-blue-600 font-medium hover:underline">
+            <Link to="/login" className="text-[#2fa582] font-medium hover:text-[#217d62] hover:underline">
               Inicia sesión aquí
             </Link>
           </p>

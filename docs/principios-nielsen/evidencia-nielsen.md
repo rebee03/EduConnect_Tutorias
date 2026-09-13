@@ -55,25 +55,59 @@ Esta correspondencia con objetos del mundo real hace que la interfaz sea más in
 
 
 ## 3. Control y libertad del usuario
+**Justificación:**
+El sistema permite a los usuarios deshacer acciones. Esto provee una salida segura frente a clics accidentales.
+Por ejemplo, en la Gestión de Usuarios al dar de baja a un usuario se muestra una alerta con un **contador regresivo** que retrasa la eliminación real y un botón de **Deshacer**. Esto le da al administrador la libertad de cancelar la acción si la inició por error. Adicionalmente al cerrar sesión se presenta un modal de confirmación en lugar de cerrar la sesión de forma inmediata lo cual otorga control total al usuario sobre su permanencia en el sistema.
 
+**Evidencia:**
+
+![Modal de confirmación al cerrar sesión](./assets/tercer-principio/modal-cierre-sesion.png)
+
+*Modal solicitando confirmación al presionar "Cerrar Sesión".*
+
+
+![Alerta con contador regresivo y botón de Deshacer](./assets/tercer-principio/deshacer-baja-usuario.png)
+
+*Alerta con el contador regresivo y botón de Deshacer en la esquina inferior.*
 
 ## 4. Consistencia y estándares
+**Justificación:**
+El panel de administración sigue convenciones web. Los botones de acciones primarias o positivas (buscar, aprobar) utilizan colores como azul y verde; las acciones de (rechazar, cerrar sesión, descargar PDF) se asocian al color rojo y las acciones secundarias (cancelar, limpiar filtros) usan tonalidades grises.
+Esta estandarización reduce la curva de aprendizaje asegurando que el usuario no tenga que adivinar el significado de la paleta de colores o la iconografía, ya que es la misma en toda la plataforma.
 
+**Evidencia:**
+
+![Uso de colores consistentes en Reportes y Usuarios](./assets/cuarto-principio/colores-estandar.png)
+
+*Los botones de acciones primarias utilizan colores azules y verdes; las acciones destructivas se asocian al color rojo; y las acciones secundarias utilizan tonalidades grises.*  
 
 ## 5. Prevención de errores
+**Justificación:**
+El diseño del sistema busca evitar que ocurran errores en lugar de solo reaccionar a ellos.
+En la Gestión de Usuarios, antes de ejecutar acciones críticas que cambian el estado del usuario (Aprobar, Rechazar, Dar de baja) el sistema despliega un modal de confirmación preguntando explícitamente "¿Estás seguro de que deseas hacer tal cosa?" e incluye un botón de "Salir" para abortar la acción. Esto previene clics erróneos que podrían afectar el acceso de un usuario.
+Adicionalmente, en la vista de Reportes, el campo "Desde" tiene un límite dinámico (`max`) basado en el valor del campo "Hasta", impidiendo físicamente seleccionar días incoherentes. El botón "Buscar" se deshabilita si detecta fechas inválidas, previniendo peticiones erróneas a la base de datos.
+
+**Evidencia:**
+
+![Modal pidiendo confirmación antes de aprobar a un estudiante](./assets/quinto-principio/confirmacion-aprobar.png)
+
+*Modal pidiendo confirmación antes de aprobar a un estudiante, previniendo acciones accidentales.*
+
+![Modal pidiendo confirmación antes de dar de baja a un usuario](./assets/quinto-principio/confirmacion-baja.png)
+
+*Modal de confirmación antes de dar de baja a un usuario, con un claro botón de salir.*
 
 
-## 6. Reconocimiento antes que memorización
+![Botón "Buscar" visualmente apagado por datos erróneos](./assets/quinto-principio/boton-buscar-disabled.png)
 
-
-## 7. Flexibilidad y eficiencia
-
+*Botón "Buscar" deshabilitado automáticamente al detectar un rango de fechas inválido.*
 
 ## 8. Diseño estético y minimalista
+**Justificación:**
+Las vistas de administración se diseñaron eliminando el ruido visual para enfocar al usuario de mejor manera.
+Un ejemplo claro es la vista de Reportes: cuando no hay datos en el rango de fechas seleccionado, la tabla desaparece presentando solo un icono central con un texto de ayuda. Esto mejora la legibilidad comunica el estado de forma amigable y mantiene la interfaz despejada.
 
+**Evidencia:**
+![Interfaz limpia mostrando "No hay sesiones" de forma minimalista](./assets/octavo-principio/empty-state-reportes.png)
 
-## 9. Ayuda al usuario a reconocer, diagnosticar y recuperarse de errores
-
-
-## 10. Ayuda y documentación accesible
 

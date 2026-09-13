@@ -134,7 +134,7 @@ export const Admin2FAForm: React.FC<Admin2FAFormProps> = ({ tempToken, onBack })
       </div>
 
       <div className="flex flex-col gap-2 mt-2">
-        <Button type="submit" isLoading={isLoading}>
+        <Button type="submit" isLoading={isLoading} className="!bg-[#1c4477] hover:!bg-[#132f53]">
           Verificar y Entrar al Panel
         </Button>
         <Button

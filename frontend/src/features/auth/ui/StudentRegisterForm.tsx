@@ -186,7 +186,7 @@ export const StudentRegisterForm = () => {
         )}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2" disabled={!isValid}>
+      <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]" disabled={!isValid}>
         <UserPlus className="w-5 h-5" />
         Registrarse como Estudiante
       </Button>

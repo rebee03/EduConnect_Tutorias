@@ -138,7 +138,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           <div className="text-center pointer-events-none">
             <Upload className={`mx-auto h-8 w-8 ${isDragging ? 'text-blue-500' : 'text-gray-400'}`} />
             <p className="mt-2 text-xs text-gray-500">
-              <span className="font-semibold text-blue-600">Haz clic para subir</span> o arrastra y suelta
+              <span className="font-semibold text-[#2fa582]">Haz clic para subir</span> o arrastra y suelta
             </p>
             <p className="text-xs text-gray-400 mt-1">PNG, JPG, WEBP (Max 5MB)</p>
           </div>
