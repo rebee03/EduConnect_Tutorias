@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Shield, Clock, UserCheck, Ban, CheckCircle, XCircle, UserMinus } from 'lucide-react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { UsuarioAdmin } from '../../shared/api/admin.api';
 
@@ -11,7 +12,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
   const [usuarios, setUsuarios] = useState<UsuarioAdmin[]>([]);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  
+
   // Modal State
   const [selectedUser, setSelectedUser] = useState<UsuarioAdmin | null>(null);
   const [actionType, setActionType] = useState<'rechazar' | 'baja' | null>(null);
@@ -74,32 +75,35 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
 
   return (
     <div className="p-6 max-w-6xl mx-auto bg-white rounded-lg shadow-md border border-gray-100">
-      <h2 className="text-2xl font-bold mb-6 text-gray-800">Gestión de Cuentas (Admin)</h2>
+      <h2 className="text-2xl font-bold mb-6 text-gray-800 flex items-center gap-2">
+        <Shield className="w-6 h-6 text-blue-600" />
+        Gestión de Cuentas
+      </h2>
 
       {/* Tabs */}
       <div className="flex border-b border-gray-200 mb-6 space-x-4">
         <button
           onClick={() => setTab('pendiente')}
-          className={`pb-2 px-4 font-semibold transition-colors ${
-            tab === 'pendiente' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'pendiente' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
+            }`}
         >
+          <Clock className="w-4 h-4" />
           Solicitudes Pendientes
         </button>
         <button
           onClick={() => setTab('aprobado')}
-          className={`pb-2 px-4 font-semibold transition-colors ${
-            tab === 'aprobado' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'aprobado' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
+            }`}
         >
+          <UserCheck className="w-4 h-4" />
           Usuarios Activos
         </button>
         <button
           onClick={() => setTab('inactivo')}
-          className={`pb-2 px-4 font-semibold transition-colors ${
-            tab === 'inactivo' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'inactivo' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
+            }`}
         >
+          <Ban className="w-4 h-4" />
           Inactivos / Rechazados
         </button>
       </div>
@@ -130,27 +134,28 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                   <td className="p-3 text-gray-600">{u.correo}</td>
                   <td className="p-3 capitalize text-gray-700">{u.rol}</td>
                   <td className="p-3 capitalize">
-                    <span className={`px-2 py-1 text-xs rounded font-medium ${
-                      u.estado_aprobacion === 'aprobado' ? 'bg-green-100 text-green-800' :
-                      u.estado_aprobacion === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
-                      'bg-red-100 text-red-800'
-                    }`}>
+                    <span className={`px-2 py-1 text-xs rounded font-medium ${u.estado_aprobacion === 'aprobado' ? 'bg-green-100 text-green-800' :
+                        u.estado_aprobacion === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-red-100 text-red-800'
+                      }`}>
                       {u.estado_aprobacion}
                     </span>
                   </td>
-                  <td className="p-3 text-right space-x-2">
+                  <td className="p-3 text-right space-x-2 flex justify-end gap-2">
                     {tab === 'pendiente' && (
                       <>
                         <button
                           onClick={() => handleAprobar(u.id)}
-                          className="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 text-sm font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 text-sm font-medium transition-colors"
                         >
+                          <CheckCircle className="w-4 h-4" />
                           Aprobar
                         </button>
                         <button
                           onClick={() => abrirModalMotivo(u, 'rechazar')}
-                          className="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 text-sm font-medium transition-colors"
+                          className="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 text-sm font-medium transition-colors"
                         >
+                          <XCircle className="w-4 h-4" />
                           Rechazar
                         </button>
                       </>
@@ -158,8 +163,9 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                     {tab === 'aprobado' && (
                       <button
                         onClick={() => abrirModalMotivo(u, 'baja')}
-                        className="bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700 text-sm font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700 text-sm font-medium transition-colors"
                       >
+                        <UserMinus className="w-4 h-4" />
                         Dar de Baja
                       </button>
                     )}

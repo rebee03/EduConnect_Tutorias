@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { User, Mail, Lock, IdCard, UserPlus, Phone, Calendar, MapPin, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
 import { useForm, Controller } from 'react-hook-form';
@@ -90,25 +91,29 @@ export const StudentRegisterForm = () => {
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5 text-left">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input 
-          label="Nombre" 
+          label="Nombre"
+          icon={<User className="w-4 h-4" />}
           disabled={isLoading}
           error={errors.nombre?.message}
           {...register('nombre')}
         />
         <Input 
-          label="Apellido" 
+          label="Apellido"
+          icon={<User className="w-4 h-4" />}
           disabled={isLoading}
           error={errors.apellido?.message}
           {...register('apellido')}
         />
         <Input 
-          label="Carnet / ID" 
+          label="Carnet / ID"
+          icon={<IdCard className="w-4 h-4" />}
           disabled={isLoading}
           error={errors.carnet_id?.message}
           {...register('carnet_id')}
         />
         <Input 
-          label="Correo Electrónico" 
+          label="Correo Electrónico"
+          icon={<Mail className="w-4 h-4" />}
           type="email" 
           disabled={isLoading}
           error={errors.correo?.message}
@@ -117,7 +122,8 @@ export const StudentRegisterForm = () => {
       </div>
 
       <PasswordInput 
-        label="Contraseña" 
+        label="Contraseña"
+        icon={<Lock className="w-4 h-4" />}
         disabled={isLoading}
         error={errors.contrasena?.message}
         {...register('contrasena')}
@@ -125,7 +131,8 @@ export const StudentRegisterForm = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Input 
-          label="Teléfono" 
+          label="Teléfono"
+          icon={<Phone className="w-4 h-4" />}
           type="tel" 
           disabled={isLoading} 
           helperText="Opcional"
@@ -133,7 +140,8 @@ export const StudentRegisterForm = () => {
           {...register('telefono')}
         />
         <Input 
-          label="Fecha de Nacimiento" 
+          label="Fecha de Nacimiento"
+          icon={<Calendar className="w-4 h-4" />}
           type="date" 
           disabled={isLoading} 
           helperText="Opcional"
@@ -141,7 +149,8 @@ export const StudentRegisterForm = () => {
           {...register('fecha_nacimiento')}
         />
         <Input 
-          label="Dirección" 
+          label="Dirección"
+          icon={<MapPin className="w-4 h-4" />}
           disabled={isLoading} 
           className="sm:col-span-2" 
           helperText="Opcional"
@@ -149,7 +158,8 @@ export const StudentRegisterForm = () => {
           {...register('direccion')}
         />
         <Select 
-          label="Género" 
+          label="Género"
+          icon={<Users className="w-4 h-4" />}
           disabled={isLoading} 
           className="sm:col-span-2"
           helperText="Opcional"
@@ -176,7 +186,8 @@ export const StudentRegisterForm = () => {
         )}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isValid}>
+      <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2" disabled={!isValid}>
+        <UserPlus className="w-5 h-5" />
         Registrarse como Estudiante
       </Button>
     </form>

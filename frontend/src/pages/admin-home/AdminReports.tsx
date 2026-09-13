@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Calendar, Search, Eraser, FileText, Sheet } from 'lucide-react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { SesionReporte } from '../../shared/api/admin.api';
 
@@ -57,7 +58,10 @@ export const AdminReports: React.FC = () => {
       {/* Formulario de Filtros */}
       <form onSubmit={handleSearch} className="mb-6 flex flex-wrap items-end gap-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Fecha Desde</label>
+          <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1">
+            <Calendar className="w-4 h-4" />
+            Fecha Desde
+          </label>
           <input
             type="date"
             value={desde}
@@ -66,7 +70,10 @@ export const AdminReports: React.FC = () => {
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Fecha Hasta</label>
+          <label className="flex items-center gap-1.5 text-sm font-medium text-gray-700 mb-1">
+            <Calendar className="w-4 h-4" />
+            Fecha Hasta
+          </label>
           <input
             type="date"
             value={hasta}
@@ -77,15 +84,17 @@ export const AdminReports: React.FC = () => {
         <div className="flex gap-2">
           <button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 font-medium transition-colors text-sm"
+            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 font-medium transition-colors text-sm flex items-center gap-2"
           >
+            <Search className="w-4 h-4" />
             Buscar
           </button>
           <button
             type="button"
             onClick={handleClear}
-            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 font-medium transition-colors text-sm"
+            className="bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300 font-medium transition-colors text-sm flex items-center gap-2"
           >
+            <Eraser className="w-4 h-4" />
             Limpiar
           </button>
         </div>
@@ -98,7 +107,7 @@ export const AdminReports: React.FC = () => {
           disabled={sesiones.length === 0}
           className="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 font-medium transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          <FileText className="w-4 h-4" />
           Descargar PDF
         </button>
         <button
@@ -106,7 +115,7 @@ export const AdminReports: React.FC = () => {
           disabled={sesiones.length === 0}
           className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 font-medium transition-colors text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          <Sheet className="w-4 h-4" />
           Descargar Excel
         </button>
       </div>
