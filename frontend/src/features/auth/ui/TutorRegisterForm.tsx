@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { User, Mail, Lock, IdCard, UserPlus, Phone, Calendar, MapPin, Users, Briefcase, GraduationCap, Building2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
 import { useForm, Controller } from 'react-hook-form';
@@ -103,24 +104,28 @@ export const TutorRegisterForm = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Nombre"
+            icon={<User className="w-4 h-4" />}
             disabled={isLoading}
             error={errors.nombre?.message}
             {...register('nombre')}
           />
           <Input
             label="Apellido"
+            icon={<User className="w-4 h-4" />}
             disabled={isLoading}
             error={errors.apellido?.message}
             {...register('apellido')}
           />
           <Input
             label="Carnet / ID"
+            icon={<IdCard className="w-4 h-4" />}
             disabled={isLoading}
             error={errors.carnet_id?.message}
             {...register('carnet_id')}
           />
           <Input
             label="Correo Electrónico"
+            icon={<Mail className="w-4 h-4" />}
             type="email"
             disabled={isLoading}
             error={errors.correo?.message}
@@ -130,6 +135,7 @@ export const TutorRegisterForm = () => {
 
         <PasswordInput
           label="Contraseña"
+          icon={<Lock className="w-4 h-4" />}
           disabled={isLoading}
           error={errors.contrasena?.message}
           {...register('contrasena')}
@@ -138,6 +144,7 @@ export const TutorRegisterForm = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
           <Input
             label="Teléfono"
+            icon={<Phone className="w-4 h-4" />}
             type="tel"
             disabled={isLoading}
             helperText="Opcional"
@@ -146,6 +153,7 @@ export const TutorRegisterForm = () => {
           />
           <Input
             label="Fecha de Nacimiento"
+            icon={<Calendar className="w-4 h-4" />}
             type="date"
             disabled={isLoading}
             helperText="Opcional"
@@ -154,6 +162,7 @@ export const TutorRegisterForm = () => {
           />
           <Input
             label="Dirección"
+            icon={<MapPin className="w-4 h-4" />}
             disabled={isLoading}
             className="sm:col-span-2"
             helperText="Opcional"
@@ -162,6 +171,7 @@ export const TutorRegisterForm = () => {
           />
           <Select
             label="Género"
+            icon={<Users className="w-4 h-4" />}
             disabled={isLoading}
             className="sm:col-span-2"
             helperText="Opcional"
@@ -182,12 +192,14 @@ export const TutorRegisterForm = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input
             label="Número de Identificación de Tutor"
+            icon={<IdCard className="w-4 h-4" />}
             disabled={isLoading}
             error={errors.numero_identificacion_tutor?.message}
             {...register('numero_identificacion_tutor')}
           />
           <Input
             label="Especialidad"
+            icon={<Briefcase className="w-4 h-4" />}
             disabled={isLoading}
             placeholder="Matemáticas"
             error={errors.especialidad?.message}
@@ -195,6 +207,7 @@ export const TutorRegisterForm = () => {
           />
           <Input
             label="Dirección de Tutoría"
+            icon={<Building2 className="w-4 h-4" />}
             disabled={isLoading}
             className="sm:col-span-2"
             placeholder="Presencial / Online"
@@ -203,6 +216,7 @@ export const TutorRegisterForm = () => {
           />
           <Input
             label="Año de Inicio"
+            icon={<Calendar className="w-4 h-4" />}
             type="number"
             min="1950"
             max={new Date().getFullYear()}
@@ -213,6 +227,7 @@ export const TutorRegisterForm = () => {
           />
           <Input
             label="Universidad de Graduación"
+            icon={<GraduationCap className="w-4 h-4" />}
             disabled={isLoading}
             helperText="Opcional"
             error={errors.universidad_graduacion?.message}
@@ -235,7 +250,8 @@ export const TutorRegisterForm = () => {
         )}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-4" disabled={!isValid}>
+      <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2" disabled={!isValid}>
+        <UserPlus className="w-5 h-5" />
         Registrarse como Tutor
       </Button>
     </form>

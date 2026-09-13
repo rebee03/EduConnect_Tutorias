@@ -2,14 +2,15 @@ import { forwardRef, useState, type InputHTMLAttributes } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
-  label?: string;
+  label?: React.ReactNode;
+  icon?: React.ReactNode;
   error?: string;
   helperText?: string;
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, error, helperText, id, className = '', type, ...props }, ref) => {
-    const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  ({ label, icon, error, helperText, id, className = '', type, ...props }, ref) => {
+    const inputId = id || (typeof label === 'string' ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
     const [showPassword, setShowPassword] = useState(false);
 
     const isPassword = type === 'password';
@@ -20,12 +21,17 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-700 dark:text-gray-200"
+            className="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1.5"
           >
             {label}
           </label>
         )}
         <div className="relative">
+          {icon && (
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none flex items-center justify-center">
+              {icon}
+            </div>
+          )}
           <input
             ref={ref}
             id={inputId}
@@ -37,6 +43,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               }
               disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed
               ${isPassword ? 'pr-10' : ''}
+              ${icon ? 'pl-10' : ''}
               ${className}`}
             {...props}
           />
