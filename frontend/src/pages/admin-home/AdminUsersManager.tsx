@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Shield, Clock, UserCheck, Ban, CheckCircle, XCircle, UserMinus } from 'lucide-react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { UsuarioAdmin } from '../../shared/api/admin.api';
@@ -13,9 +13,38 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
+  // Undo Toast State
+  const [undoToast, setUndoToast] = useState<{
+    user: UsuarioAdmin;
+    motivo: string;
+    countdown: number;
+  } | null>(null);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, []);
+
+  const ejecutarBajaFinal = async (userId: number, motivoBaja: string) => {
+    try {
+      await adminApi.darDeBajaUsuario(userId, motivoBaja);
+      cargarUsuarios(tab);
+      if (onUpdate) onUpdate();
+    } catch (err: any) {
+      alert(err.message);
+    }
+  };
+
+  const handleUndo = () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+    setUndoToast(null);
+  };
+
   // Modal State
   const [selectedUser, setSelectedUser] = useState<UsuarioAdmin | null>(null);
-  const [actionType, setActionType] = useState<'rechazar' | 'baja' | null>(null);
+  const [actionType, setActionType] = useState<'rechazar' | 'baja' | 'aprobar' | null>(null);
   const [motivo, setMotivo] = useState('');
 
   const cargarUsuarios = async (estado: string) => {
@@ -35,17 +64,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
     cargarUsuarios(tab);
   }, [tab]);
 
-  const handleAprobar = async (id: number) => {
-    try {
-      await adminApi.aprobarUsuario(id);
-      cargarUsuarios(tab);
-      if (onUpdate) onUpdate();
-    } catch (err: any) {
-      alert(err.message);
-    }
-  };
-
-  const abrirModalMotivo = (user: UsuarioAdmin, type: 'rechazar' | 'baja') => {
+  const abrirModalConfirmacion = (user: UsuarioAdmin, type: 'rechazar' | 'baja' | 'aprobar') => {
     setSelectedUser(user);
     setActionType(type);
     setMotivo('');
@@ -53,17 +72,51 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
 
   const ejecutarAccionModal = async () => {
     if (!selectedUser || !actionType) return;
+    
+    if (actionType === 'aprobar') {
+      try {
+        await adminApi.aprobarUsuario(selectedUser.id);
+        setSelectedUser(null);
+        setActionType(null);
+        cargarUsuarios(tab);
+        if (onUpdate) onUpdate();
+      } catch (err: any) {
+        alert(err.message);
+      }
+      return;
+    }
+
     if (actionType === 'rechazar' && !motivo.trim()) {
       alert('Debes ingresar un motivo de rechazo');
       return;
     }
 
+    if (actionType === 'baja') {
+      const user = selectedUser;
+      const currentMotivo = motivo;
+      setSelectedUser(null);
+      setActionType(null);
+      setUndoToast({ user, motivo: currentMotivo, countdown: 5 });
+      
+      timerRef.current = setInterval(() => {
+        setUndoToast((prev) => {
+          if (!prev) {
+            if (timerRef.current) clearInterval(timerRef.current);
+            return null;
+          }
+          if (prev.countdown <= 1) {
+            if (timerRef.current) clearInterval(timerRef.current);
+            ejecutarBajaFinal(prev.user.id, prev.motivo);
+            return null;
+          }
+          return { ...prev, countdown: prev.countdown - 1 };
+        });
+      }, 1000);
+      return;
+    }
+
     try {
-      if (actionType === 'rechazar') {
-        await adminApi.rechazarUsuario(selectedUser.id, motivo);
-      } else {
-        await adminApi.darDeBajaUsuario(selectedUser.id, motivo);
-      }
+      await adminApi.rechazarUsuario(selectedUser.id, motivo);
       setSelectedUser(null);
       setActionType(null);
       cargarUsuarios(tab);
@@ -145,14 +198,14 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                     {tab === 'pendiente' && (
                       <>
                         <button
-                          onClick={() => handleAprobar(u.id)}
+                          onClick={() => abrirModalConfirmacion(u, 'aprobar')}
                           className="inline-flex items-center gap-1.5 bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 text-sm font-medium transition-colors"
                         >
                           <CheckCircle className="w-4 h-4" />
                           Aprobar
                         </button>
                         <button
-                          onClick={() => abrirModalMotivo(u, 'rechazar')}
+                          onClick={() => abrirModalConfirmacion(u, 'rechazar')}
                           className="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 text-sm font-medium transition-colors"
                         >
                           <XCircle className="w-4 h-4" />
@@ -162,7 +215,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                     )}
                     {tab === 'aprobado' && (
                       <button
-                        onClick={() => abrirModalMotivo(u, 'baja')}
+                        onClick={() => abrirModalConfirmacion(u, 'baja')}
                         className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700 text-sm font-medium transition-colors"
                       >
                         <UserMinus className="w-4 h-4" />
@@ -182,36 +235,55 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
         <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg p-6 max-w-md w-full shadow-xl">
             <h3 className="text-lg font-bold mb-2 capitalize text-gray-900">
-              {actionType === 'rechazar' ? 'Rechazar Solicitud' : 'Dar de Baja Usuario'}
+              {actionType === 'rechazar' ? 'Confirmar Rechazo' : actionType === 'baja' ? 'Confirmar Baja' : 'Confirmar Aprobación'}
             </h3>
             <p className="text-sm text-gray-600 mb-4">
-              Usuario: <span className="font-semibold text-gray-800">{selectedUser.nombre} {selectedUser.apellido}</span>
+              ¿Estás seguro de que deseas {actionType === 'rechazar' ? 'rechazar' : actionType === 'baja' ? 'dar de baja' : 'aprobar'} al usuario <span className="font-semibold text-gray-800">{selectedUser.nombre} {selectedUser.apellido}</span>?
             </p>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
-              Motivo {actionType === 'rechazar' ? '(Obligatorio)' : '(Opcional)'}
-            </label>
-            <textarea
-              className="w-full border rounded p-2 text-sm mb-4 focus:ring-2 focus:ring-blue-500 focus:outline-none"
-              rows={3}
-              value={motivo}
-              onChange={(e) => setMotivo(e.target.value)}
-              placeholder="Ingresa la razón..."
-            />
+            {actionType !== 'aprobar' && (
+              <>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  Motivo {actionType === 'rechazar' ? '(Obligatorio)' : '(Opcional)'}
+                </label>
+                <textarea
+                  className="w-full border rounded p-2 text-sm mb-4 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                  rows={3}
+                  value={motivo}
+                  onChange={(e) => setMotivo(e.target.value)}
+                  placeholder="Ingresa la razón..."
+                />
+              </>
+            )}
             <div className="flex justify-end space-x-2">
               <button
                 onClick={() => setSelectedUser(null)}
                 className="px-4 py-2 text-gray-600 border rounded text-sm hover:bg-gray-100 transition-colors"
               >
-                Cancelar
+                Salir
               </button>
               <button
                 onClick={ejecutarAccionModal}
-                className="px-4 py-2 bg-red-600 text-white rounded text-sm hover:bg-red-700 font-medium transition-colors"
+                className={`px-4 py-2 text-white rounded text-sm font-medium transition-colors ${actionType === 'aprobar' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}`}
               >
                 Confirmar
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Toast de Deshacer (Principio 3: Control y Libertad) */}
+      {undoToast && (
+        <div className="fixed bottom-4 right-4 bg-gray-900 text-white px-4 py-3 rounded-lg shadow-xl flex items-center gap-4 z-50 transition-all">
+          <p className="text-sm">
+            Dando de baja a <span className="font-semibold">{undoToast.user.nombre}</span> en <span className="font-mono bg-gray-800 px-1 rounded">{undoToast.countdown}s</span>
+          </p>
+          <button
+            onClick={handleUndo}
+            className="text-sm bg-gray-700 hover:bg-gray-600 px-3 py-1.5 rounded text-blue-300 font-medium transition-colors"
+          >
+            Deshacer
+          </button>
         </div>
       )}
     </div>

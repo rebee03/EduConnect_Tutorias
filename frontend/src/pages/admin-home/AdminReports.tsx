@@ -64,6 +64,7 @@ export const AdminReports: React.FC = () => {
           </label>
           <input
             type="date"
+            max={hasta || undefined}
             value={desde}
             onChange={(e) => setDesde(e.target.value)}
             className="border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -76,6 +77,7 @@ export const AdminReports: React.FC = () => {
           </label>
           <input
             type="date"
+            min={desde || undefined}
             value={hasta}
             onChange={(e) => setHasta(e.target.value)}
             className="border border-gray-300 rounded-md p-2 text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
@@ -84,7 +86,8 @@ export const AdminReports: React.FC = () => {
         <div className="flex gap-2">
           <button
             type="submit"
-            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 font-medium transition-colors text-sm flex items-center gap-2"
+            disabled={!!(desde && hasta && desde > hasta)}
+            className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed font-medium transition-colors text-sm flex items-center gap-2"
           >
             <Search className="w-4 h-4" />
             Buscar
@@ -124,9 +127,16 @@ export const AdminReports: React.FC = () => {
 
       {/* Tabla de Previsualización */}
       {loading ? (
-        <p className="text-gray-500 py-4 text-center">Cargando reporte...</p>
+        <div className="flex flex-col items-center justify-center py-12 text-gray-500">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mb-4"></div>
+          <p>Cargando reporte...</p>
+        </div>
       ) : sesiones.length === 0 ? (
-        <p className="text-gray-500 py-4 text-center">No se encontraron sesiones en este rango de fechas.</p>
+        <div className="flex flex-col items-center justify-center py-16 text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+          <Calendar className="w-12 h-12 text-gray-400 mb-3" />
+          <p className="text-lg font-medium text-gray-600">No hay sesiones</p>
+          <p className="text-sm mt-1">Intenta ajustando el rango de fechas para encontrar resultados.</p>
+        </div>
       ) : (
         <div className="overflow-x-auto border border-gray-200 rounded-lg">
           <table className="w-full text-left border-collapse min-w-[800px]">
