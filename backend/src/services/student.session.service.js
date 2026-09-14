@@ -64,7 +64,7 @@ const validarProgramacionSesion = async (tutorId, estudianteId, fecha, horaInici
       `SELECT id, hora FROM sesiones 
        WHERE tutor_id = $1 
        AND fecha = $2 
-       AND estado IN ('pendiente', 'atendida')`,
+       AND estado = 'pendiente'`,
       [tutorId, fecha]
     );
 
@@ -88,7 +88,7 @@ const validarProgramacionSesion = async (tutorId, estudianteId, fecha, horaInici
       `SELECT id FROM sesiones 
        WHERE estudiante_id = $1 
        AND tutor_id = $2 
-       AND estado IN ('pendiente', 'atendida')`,
+       AND estado = 'pendiente'`,
       [estudianteId, tutorId]
     );
 
@@ -105,7 +105,7 @@ const validarProgramacionSesion = async (tutorId, estudianteId, fecha, horaInici
       `SELECT id, hora FROM sesiones 
        WHERE estudiante_id = $1 
        AND fecha = $2 
-       AND estado IN ('pendiente', 'atendida')`,
+       AND estado = 'pendiente'`,
       [estudianteId, fecha]
     );
 

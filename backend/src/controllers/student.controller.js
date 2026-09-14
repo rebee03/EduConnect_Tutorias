@@ -8,6 +8,45 @@ const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesi
 const db = require('../config/db');
 
 /**
+ * GET /api/student/tutores/:tutor_id/horarios
+ * Obtiene los horarios configurados y sesiones activas del tutor
+ */
+const obtenerDisponibilidadTutor = async (req, res) => {
+  try {
+    const { tutor_id } = req.params; // Este es el usuario_id
+
+    // Obtener el ID real del tutor en la tabla tutores
+    const tutorResult = await db.query('SELECT id FROM tutores WHERE usuario_id = $1', [tutor_id]);
+    if (tutorResult.rows.length === 0) {
+      return res.status(404).json({ error: 'Tutor no encontrado.' });
+    }
+    const realTutorId = tutorResult.rows[0].id;
+
+    // 1. Obtener horarios configurados del tutor
+    const horariosResult = await db.query(
+      'SELECT dia_semana, hora_inicio, hora_fin FROM horarios_tutor WHERE tutor_id = $1',
+      [realTutorId]
+    );
+
+    // 2. Obtener sesiones activas del tutor
+    const sesionesResult = await db.query(
+      `SELECT fecha, hora 
+       FROM sesiones 
+       WHERE tutor_id = $1 AND estado = 'pendiente'`,
+      [realTutorId]
+    );
+
+    return res.status(200).json({
+      horarios: horariosResult.rows,
+      sesionesOcupadas: sesionesResult.rows
+    });
+  } catch (error) {
+    console.error('[student.controller] Error en obtenerDisponibilidadTutor:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
  * POST /api/student/sesiones
  * Crear una nueva sesión
  */
@@ -22,9 +61,16 @@ const crearSesionEstudiante = async (req, res) => {
       });
     }
 
+    // Obtener el ID real del tutor en la tabla tutores
+    const tutorResult = await db.query('SELECT id FROM tutores WHERE usuario_id = $1', [tutor_id]);
+    if (tutorResult.rows.length === 0) {
+      return res.status(404).json({ error: 'Tutor no encontrado.' });
+    }
+    const realTutorId = tutorResult.rows[0].id;
+
     // Validar
     const validacion = await validarProgramacionSesion(
-      tutor_id,
+      realTutorId,
       estudianteId,
       fecha,
       hora_inicio,
@@ -43,7 +89,7 @@ const crearSesionEstudiante = async (req, res) => {
     }
 
     // Crear sesión
-    const crearResult = await crearSesion(tutor_id, estudianteId, fecha, hora_inicio, hora_fin, materia, motivo);
+    const crearResult = await crearSesion(realTutorId, estudianteId, fecha, hora_inicio, hora_fin, materia, motivo);
 
     if (!crearResult.ok) {
       return res.status(500).json({ error: crearResult.error });
@@ -167,7 +213,41 @@ const cancelarSesionEstudiante = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/student/sesiones
+ * Obtiene todas las sesiones del estudiante autenticado (activas e historial)
+ */
+const getMisSesionesEstudiante = async (req, res) => {
+  try {
+    const estudianteId = req.user.id;
+
+    const query = `
+      SELECT s.id, s.fecha, s.hora, s.materia, s.motivo, s.estado, s.resumen,
+             json_build_object(
+               'nombre', u.nombre, 
+               'apellido', u.apellido, 
+               'correo', u.correo,
+               'especialidad', t.especialidad,
+               'direccion_tutoria', t.direccion_tutoria
+             ) as tutor
+      FROM sesiones s
+      JOIN tutores t ON s.tutor_id = t.id
+      JOIN usuarios u ON t.usuario_id = u.id
+      WHERE s.estudiante_id = $1
+      ORDER BY s.fecha DESC, s.hora DESC
+    `;
+    const result = await db.query(query, [estudianteId]);
+
+    return res.status(200).json(result.rows);
+  } catch (error) {
+    console.error('[student.controller] Error en getMisSesionesEstudiante:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
 module.exports = {
+  obtenerDisponibilidadTutor,
   crearSesionEstudiante,
-  cancelarSesionEstudiante
+  cancelarSesionEstudiante,
+  getMisSesionesEstudiante
 };

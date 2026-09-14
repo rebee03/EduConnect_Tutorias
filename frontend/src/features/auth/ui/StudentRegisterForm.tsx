@@ -144,7 +144,7 @@ export const StudentRegisterForm = () => {
           icon={<Calendar className="w-4 h-4" />}
           type="date" 
           disabled={isLoading} 
-          helperText="Opcional"
+          helperText="Obligatorio para la verificación de edad"
           error={errors.fecha_nacimiento?.message}
           {...register('fecha_nacimiento')}
         />

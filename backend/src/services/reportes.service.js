@@ -36,8 +36,7 @@ const metricasDashboard = async () => {
         (SELECT COUNT(*) FROM usuarios
            WHERE rol = 'tutor' AND estado_aprobacion = 'aprobado')  AS total_tutores_aprobados,
         (SELECT COUNT(*) FROM sesiones
-           WHERE estado = 'pendiente'
-             AND date_trunc('month', fecha) = date_trunc('month', CURRENT_DATE))
+           WHERE date_trunc('month', fecha) = date_trunc('month', CURRENT_DATE))
                                                                     AS sesiones_activas_mes,
         (SELECT COUNT(*) FROM usuarios
            WHERE estado_aprobacion IN ('inactivo', 'rechazado'))    AS total_inactivos_rechazados

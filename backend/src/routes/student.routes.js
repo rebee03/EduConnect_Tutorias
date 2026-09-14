@@ -6,14 +6,22 @@ const express = require('express');
 const router = express.Router();
 const { verifyToken } = require('../middlewares/auth.middleware');
 const {
+  obtenerDisponibilidadTutor,
   crearSesionEstudiante,
-  cancelarSesionEstudiante
+  cancelarSesionEstudiante,
+  getMisSesionesEstudiante
 } = require('../controllers/student.controller');
 
-// 1. Crear sesión
+// 1. Obtener disponibilidad de un tutor
+router.get('/tutores/:tutor_id/horarios', verifyToken, obtenerDisponibilidadTutor);
+
+// 2. Obtener mis sesiones
+router.get('/sesiones', verifyToken, getMisSesionesEstudiante);
+
+// 3. Crear sesión
 router.post('/sesiones', verifyToken, crearSesionEstudiante);
 
-// 2. Cancelar sesión
+// 4. Cancelar sesión
 router.delete('/sesiones/:sesion_id', verifyToken, cancelarSesionEstudiante);
 
 module.exports = router;

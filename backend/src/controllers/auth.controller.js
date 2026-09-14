@@ -34,7 +34,7 @@ const registerEstudiante = async (req, res) => {
 
     const contrasenaHash = await hashPassword(contrasena);
     
-    const fotoUrl = req.file ? req.file.path : null;
+    const fotoUrl = req.file ? `uploads/profiles/${req.file.filename}` : null;
 
     const result = await db.query(
       `INSERT INTO usuarios 
@@ -97,7 +97,7 @@ const registerTutor = async (req, res) => {
     }
 
     const contrasenaHash = await hashPassword(contrasena);
-    const fotoUrl = req.file.path;
+    const fotoUrl = `uploads/profiles/${req.file.filename}`;
 
     await db.query('BEGIN');
 
