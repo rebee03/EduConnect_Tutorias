@@ -4,6 +4,8 @@
 // =====================================================================
 
 const { crearHorarios, actualizarHorarios, obtenerHorarios } = require('../services/tutor.schedule.service');
+const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
+const db = require('../config/db');
 
 /**
  * POST /api/tutor/horarios
@@ -100,8 +102,132 @@ const getHorarios = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/tutor/sesiones/pendientes
+ */
+const getSesionesPendientes = async (req, res) => {
+  try {
+    const tutorId = req.tutorId;
+
+    const query = `
+      SELECT s.id, s.fecha, s.hora, s.materia, s.motivo, s.estado,
+             json_build_object('nombre', u.nombre, 'apellido', u.apellido, 'correo', u.correo) as estudiante
+      FROM sesiones s
+      JOIN usuarios u ON s.estudiante_id = u.id
+      WHERE s.tutor_id = $1 AND s.estado = 'pendiente'
+      ORDER BY s.fecha ASC, s.hora ASC
+    `;
+    const result = await db.query(query, [tutorId]);
+
+    return res.status(200).json(result.rows);
+  } catch (error) {
+    console.error('[tutor.controller] Error en getSesionesPendientes:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * PATCH /api/tutor/sesiones/:id/atender
+ */
+const atenderSesion = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { resumen } = req.body;
+    const tutorId = req.tutorId;
+
+    if (!resumen) {
+      return res.status(400).json({ error: 'El resumen es obligatorio' });
+    }
+
+    const result = await db.query(
+      "UPDATE sesiones SET estado = 'atendida', resumen = $1 WHERE id = $2 AND tutor_id = $3 RETURNING id",
+      [resumen, id, tutorId]
+    );
+
+    if (result.rowCount === 0) return res.status(404).json({ error: 'Sesión no encontrada o no pertenece al tutor' });
+
+    return res.status(200).json({ message: 'Sesión atendida correctamente' });
+  } catch (error) {
+    console.error('[tutor.controller] Error en atenderSesion:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * PATCH /api/tutor/sesiones/:id/cancelar
+ */
+const cancelarSesionTutor = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const tutorId = req.tutorId;
+
+    const updateResult = await db.query(
+      "UPDATE sesiones SET estado = 'cancelada_tutor' WHERE id = $1 AND tutor_id = $2 RETURNING *",
+      [id, tutorId]
+    );
+
+    if (updateResult.rowCount === 0) return res.status(404).json({ error: 'Sesión no encontrada o no pertenece al tutor' });
+    
+    // Obtener info para correo
+    const sesionInfo = await db.query(
+      `SELECT s.fecha, s.hora, s.materia,
+              e.nombre AS est_nombre, e.apellido AS est_apellido, e.correo AS est_correo,
+              t.nombre AS tut_nombre, t.apellido AS tut_apellido
+       FROM sesiones s
+       JOIN usuarios e ON s.estudiante_id = e.id
+       JOIN tutores t_obj ON s.tutor_id = t_obj.id
+       JOIN usuarios t ON t_obj.usuario_id = t.id
+       WHERE s.id = $1`,
+      [id]
+    );
+
+    if (sesionInfo.rows.length > 0) {
+      const d = sesionInfo.rows[0];
+      await enviarCorreoCancelacionTutor({
+        estudiante: { nombre: d.est_nombre, apellido: d.est_apellido, correo: d.est_correo },
+        tutor: { nombre: d.tut_nombre, apellido: d.tut_apellido },
+        sesion: { fecha: d.fecha, hora: d.hora, materia: d.materia },
+        motivo: 'Cancelada por el tutor.'
+      });
+    }
+
+    return res.status(200).json({ message: 'Sesión cancelada' });
+  } catch (error) {
+    console.error('[tutor.controller] Error en cancelarSesionTutor:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * GET /api/tutor/sesiones/historial
+ */
+const getHistorialSesiones = async (req, res) => {
+  try {
+    const tutorId = req.tutorId;
+
+    const query = `
+      SELECT s.id, s.fecha, s.hora, s.materia, s.motivo, s.estado, s.resumen,
+             json_build_object('nombre', u.nombre, 'apellido', u.apellido, 'correo', u.correo) as estudiante
+      FROM sesiones s
+      JOIN usuarios u ON s.estudiante_id = u.id
+      WHERE s.tutor_id = $1 AND s.estado != 'pendiente'
+      ORDER BY s.fecha DESC, s.hora DESC
+    `;
+    const result = await db.query(query, [tutorId]);
+
+    return res.status(200).json(result.rows);
+  } catch (error) {
+    console.error('[tutor.controller] Error en getHistorialSesiones:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
 module.exports = {
   setHorarios,
   updateHorarios,
-  getHorarios
+  getHorarios,
+  getSesionesPendientes,
+  atenderSesion,
+  cancelarSesionTutor,
+  getHistorialSesiones
 };

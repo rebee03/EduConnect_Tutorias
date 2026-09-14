@@ -9,7 +9,11 @@ const { verifyTutorRole } = require('../middlewares/tutor.middleware');
 const {
   setHorarios,
   updateHorarios,
-  getHorarios
+  getHorarios,
+  getSesionesPendientes,
+  atenderSesion,
+  cancelarSesionTutor,
+  getHistorialSesiones
 } = require('../controllers/tutor.controller');
 
 // 1. Establecer horarios iniciales
@@ -20,5 +24,17 @@ router.put('/horarios', verifyToken, verifyTutorRole, updateHorarios);
 
 // 3. Obtener mis horarios
 router.get('/horarios', verifyToken, verifyTutorRole, getHorarios);
+
+// 4. Obtener sesiones pendientes
+router.get('/sesiones/pendientes', verifyToken, verifyTutorRole, getSesionesPendientes);
+
+// 5. Obtener historial de sesiones
+router.get('/sesiones/historial', verifyToken, verifyTutorRole, getHistorialSesiones);
+
+// 6. Atender sesión
+router.patch('/sesiones/:id/atender', verifyToken, verifyTutorRole, atenderSesion);
+
+// 7. Cancelar sesión
+router.patch('/sesiones/:id/cancelar', verifyToken, verifyTutorRole, cancelarSesionTutor);
 
 module.exports = router;
