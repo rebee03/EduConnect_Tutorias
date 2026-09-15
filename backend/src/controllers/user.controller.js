@@ -74,7 +74,7 @@ const getTutors = async (req, res) => {
       FROM usuarios AS u
       INNER JOIN tutores AS t
         ON t.usuario_id = u.id
-      WHERE u.rol = 'tutor'
+      WHERE u.rol = 'tutor' AND u.estado_aprobacion = 'aprobado'
       ORDER BY u.nombre, u.apellido
     `;
 

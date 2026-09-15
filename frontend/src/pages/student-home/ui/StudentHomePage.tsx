@@ -215,11 +215,10 @@ export const StudentHomePage = () => {
         
         {/* Encabezado */}
         <div className="flex justify-between items-center mb-6 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
-          <div className="flex-1"></div>
-          <h1 className="text-3xl font-extrabold text-gray-900 text-center flex-1 whitespace-nowrap">
+          <h1 className="text-3xl font-extrabold text-gray-900 flex-1 whitespace-nowrap">
             Portal del Estudiante
           </h1>
-          <div className="flex-1 flex justify-end items-center gap-4">
+          <div className="flex justify-end items-center gap-4">
             {user && (
               <div className="flex items-center gap-2 text-gray-700 font-medium">
                 {user.foto_url ? (
