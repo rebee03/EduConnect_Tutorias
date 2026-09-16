@@ -139,7 +139,7 @@ export const Admin2FAForm: React.FC<Admin2FAFormProps> = ({ tempToken, onBack })
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="danger"
           onClick={onBack}
           disabled={isLoading}
         >

@@ -118,7 +118,7 @@ export const StudentSessions = () => {
             
             {sesion.estado === 'pendiente' && (
               <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
-                <Button variant="outline" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="text-red-600 hover:bg-red-50 border-red-200 flex items-center justify-center gap-2">
+                <Button variant="danger" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex items-center justify-center gap-2">
                   <XCircle className="h-4 w-4" /> Cancelar
                 </Button>
               </div>
@@ -140,7 +140,7 @@ export const StudentSessions = () => {
               ¿Estás seguro de que deseas cancelar la tutoría con {sesionActiva?.tutor.nombre}? Esta acción no se puede deshacer.
             </p>
             <div className="flex gap-3 justify-end">
-              <Button variant="outline" onClick={() => setModalCancelar(false)} disabled={isProcessing}>Volver</Button>
+              <Button variant="secondary" onClick={() => setModalCancelar(false)} disabled={isProcessing}>Volver</Button>
               <Button onClick={confirmarCancelacion} isLoading={isProcessing} className="bg-red-600 hover:bg-red-700 text-white border-transparent">Sí, Cancelar</Button>
             </div>
           </div>

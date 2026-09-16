@@ -94,6 +94,7 @@ export const StudentRegisterForm = () => {
           label="Nombre"
           icon={<User className="w-4 h-4" />}
           disabled={isLoading}
+          required
           error={errors.nombre?.message}
           {...register('nombre')}
         />
@@ -101,6 +102,7 @@ export const StudentRegisterForm = () => {
           label="Apellido"
           icon={<User className="w-4 h-4" />}
           disabled={isLoading}
+          required
           error={errors.apellido?.message}
           {...register('apellido')}
         />
@@ -108,6 +110,7 @@ export const StudentRegisterForm = () => {
           label="Carnet / ID"
           icon={<IdCard className="w-4 h-4" />}
           disabled={isLoading}
+          required
           error={errors.carnet_id?.message}
           {...register('carnet_id')}
         />
@@ -116,6 +119,7 @@ export const StudentRegisterForm = () => {
           icon={<Mail className="w-4 h-4" />}
           type="email" 
           disabled={isLoading}
+          required
           error={errors.correo?.message}
           {...register('correo')}
         />
@@ -125,6 +129,7 @@ export const StudentRegisterForm = () => {
         label="Contraseña"
         icon={<Lock className="w-4 h-4" />}
         disabled={isLoading}
+        required
         error={errors.contrasena?.message}
         {...register('contrasena')}
       />

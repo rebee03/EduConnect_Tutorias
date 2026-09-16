@@ -9,7 +9,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ label, icon, error, helperText, id, className = '', type, ...props }, ref) => {
+  ({ label, icon, error, helperText, id, className = '', type, required, ...props }, ref) => {
     const inputId = id || (typeof label === 'string' ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
     const [showPassword, setShowPassword] = useState(false);
 
@@ -21,9 +21,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1.5"
+            className="text-sm font-medium text-gray-700 flex items-center gap-1.5"
           >
-            {label}
+            {label} {required && <span className="text-red-500">*</span>}
           </label>
         )}
         <div className="relative">
@@ -36,10 +36,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={inputId}
             type={inputType}
-            className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors
+            required={required}
+            className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors text-gray-900
               ${error
                 ? 'border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-500 bg-red-50/20'
-                : 'border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white dark:bg-gray-800 dark:border-gray-700 dark:text-white'
+                : 'border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white'
               }
               disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed
               ${isPassword ? 'pr-10' : ''}

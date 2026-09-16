@@ -198,7 +198,8 @@ const login = async (req, res) => {
         nombre: usuario.nombre,
         apellido: usuario.apellido,
         correo: usuario.correo,
-        rol: usuario.rol
+        rol: usuario.rol,
+        foto_url: usuario.foto_url
       }
     });
 

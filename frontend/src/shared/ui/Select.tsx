@@ -14,7 +14,7 @@ export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement> {
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ label, icon, error, options, helperText, id, className = '', ...props }, ref) => {
+  ({ label, icon, error, options, helperText, id, className = '', required, ...props }, ref) => {
     const selectId = id || (typeof label === 'string' ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
 
     return (
@@ -22,9 +22,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
         {label && (
           <label
             htmlFor={selectId}
-            className="text-sm font-medium text-gray-700 dark:text-gray-200 flex items-center gap-1.5"
+            className="text-sm font-medium text-gray-700 flex items-center gap-1.5"
           >
-            {label}
+            {label} {required && <span className="text-red-500">*</span>}
           </label>
         )}
         <div className="relative">
@@ -36,11 +36,12 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
           <select
             ref={ref}
             id={selectId}
-            className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors appearance-none bg-white
+            required={required}
+            className={`w-full px-3 py-2 border rounded-md text-sm outline-none transition-colors appearance-none bg-white text-gray-900
               ${
                 error
                   ? 'border-red-500 focus:border-red-600 focus:ring-1 focus:ring-red-500 bg-red-50/20'
-                  : 'border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700 dark:text-white'
+                  : 'border-gray-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-500'
               }
               disabled:bg-gray-100 disabled:text-gray-400 disabled:cursor-not-allowed
               ${icon ? 'pl-10' : ''}
