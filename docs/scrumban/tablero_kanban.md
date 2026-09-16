@@ -8,11 +8,11 @@ Se utilizó la herramienta Trello para implementar el tablero, organizando las t
 
 | Columna | Descripción y criterio de entrada | Responsable / Acción requerida |
 | :--- | :--- | :--- |
-| **1. TO-DO** | Historias de usuario y tareas priorizadas del Sprint Backlog, pendientes de iniciar. | Asignadas durante el Sprint Planning. |
-| **2. BLOCKED** | Tareas detenidas por dependencias técnicas, dudas de requerimientos o fallos de entorno. | El equipo facilita la resolución inmediata en el Daily Scrum. |
-| **3. IN PROGRESS** | Tareas en desarrollo activo en la rama `feature/carnet` del integrante. | Desarrollador asignado. Máximo 2 tareas simultáneas por integrante (WIP Limit). |
-| **4. REVISION** | Código implementado con Pull Request creado hacia `develop`, pendiente de pruebas unitarias y de integración. | Revisado por un par (Peer Review) y probado en contenedor local. |
-| **5. DEPLOY** | Funcionalidad probada, integrada (merge) a `develop` e incluida en el build de Docker. | Aprobación de la integración por el equipo. |
+| **1. Por Hacer** | Historias de usuario y tareas priorizadas del Sprint Backlog, pendientes de iniciar. | Asignadas durante el Sprint Planning. |
+| **2. Bloqueo** | Tareas detenidas por dependencias técnicas, dudas de requerimientos o fallos de entorno. | El equipo facilita la resolución inmediata en el Daily Scrum. |
+| **3. En progreso** | Tareas en desarrollo activo en la rama `feature/carnet` del integrante. | Desarrollador asignado. Máximo 2 tareas simultáneas por integrante (WIP Limit). |
+| **4. Revision** | Código implementado con Pull Request creado hacia `develop`, pendiente de pruebas unitarias y de integración. | Revisado por un par (Peer Review) y probado en contenedor local. |
+| **5. Hecho** | Funcionalidad probada, integrada (merge) a `develop` e incluida en el build de Docker. | Aprobación de la integración por el equipo. |
 
 **Backlog:** En el tablero también se encuentra el backlog con el detalle de cada historia de usuario. Las tareas incluidas en el backlog fueron trasladadas a **TO-DO** a medida que se planificaban los sprints. A partir de ahí, se fueron moviendo por las distintas columnas conforme avanzaban en su desarrollo.
 
@@ -27,7 +27,7 @@ Se utilizó la herramienta Trello para implementar el tablero, organizando las t
 | :--- | :--- |
 | Herramienta usada | Trello |
 | Enlace al tablero | [Ver Tablero Trello](https://trello.com/invite/b/6a8fac6f46e9f9bb7799ec41/ATTIac65832ce32f5ba5a9a66895ffcf011288094BB8/ayd12sg5) |
-| Repositorio | `AYD1_2S_G#` |
+| Repositorio | `AYD1_2S_G5` |
 
 ### Miembros del Equipo
 
@@ -121,7 +121,6 @@ En este sprint se completó la lógica central de programación de sesiones (**p
 | 🟨 | HU-021 | Generación y exportación de reportes |
 | 🟨 | HU-022 | Estadísticas de rendimiento por tutor |
 | 🟨 | HU-035 | Aplicación de los principios heurísticos de Jakob Nielsen + documento de evidencia |
-| 🟦 | — | Prototipado en Figma para el Manual Técnico |
 | 🟨 | HU-028 | Manual Técnico |
 | 🟨 | HU-029 | Manual de Usuario |
 | 🟦 | HU-030 | README principal con índice y enlaces |
