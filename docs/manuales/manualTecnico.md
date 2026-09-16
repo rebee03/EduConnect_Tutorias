@@ -251,7 +251,7 @@ frontend/src/
 | Prevención de errores | El campo de correo en "Mi Perfil" se muestra bloqueado con un ícono de candado para impedir cambios que rompan la autenticación. |
 | Diseño estético y minimalista | Tarjetas con sombras suaves, espacio en blanco amplio y jerarquía tipográfica clara con Tailwind CSS. |
 
-La evidencia completa (capturas por principio) está documentada en `docs/principios-nielsen/evidencia-nielsen.md`.
+
 
 ---
 
