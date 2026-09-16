@@ -458,3 +458,57 @@ Cada historia describe una funcionalidad desde la perspectiva del usuario final 
 | **ESTIMACIÓN** | Pendiente – se definirá en el primer Sprint Planning |
 | **DEPENDENCIAS** | Ninguna |
 | **MÓDULO** | Documentación / Evaluación |
+
+### HU-032
+| Campo | Detalle |
+| :--- | :--- |
+| **ID** | HU-032 |
+| **TÍTULO** | Aprobación o Rechazo de Estudiantes y Tutores |
+| **DESCRIPCIÓN** | Como administrador,<br>quiero revisar y aprobar o rechazar el registro de nuevos estudiantes y tutores,<br>para garantizar que solo usuarios validados tengan acceso a la plataforma. |
+| **CRITERIOS DE ACEPTACIÓN** | 1. El administrador visualiza una lista de usuarios con estado "Pendiente de aprobación", mostrando sus datos de registro (incluyendo fotografía si aplica).<br>2. El administrador puede aprobar un usuario, cambiando su estado a "Aprobado" y permitiéndole iniciar sesión a partir de ese momento.<br>3. El administrador puede rechazar un usuario, cambiando su estado a "Rechazado" e impidiéndole iniciar sesión.<br>4. Al aprobar o rechazar, el sistema envía automáticamente un correo notificando la decisión al usuario afectado. |
+| **PRIORIDAD** | 🔴 ALTA |
+| **ESTIMACIÓN** | Pendiente – se definirá en el primer Sprint Planning |
+| **DEPENDENCIAS** | HU-001, HU-002, HU-004, HU-005 |
+| **MÓDULO** | Administración de Usuarios |
+
+---
+
+### HU-033
+| Campo | Detalle |
+| :--- | :--- |
+| **ID** | HU-033 |
+| **TÍTULO** | Gestión de Bajas de Estudiantes y Tutores Activos |
+| **DESCRIPCIÓN** | Como administrador,<br>quiero dar de baja a un estudiante o tutor previamente aprobado,<br>para retirarle el acceso a la plataforma cuando incumpla las políticas de uso o lo solicite. |
+| **CRITERIOS DE ACEPTACIÓN** | 1. El administrador puede seleccionar un usuario con estado "Aprobado" y cambiar su estado a "Dado de baja".<br>2. Un usuario dado de baja no puede iniciar sesión, aunque sus datos históricos (sesiones pasadas) se conservan para el registro.<br>3. Si el usuario dado de baja es un Tutor con sesiones futuras pendientes, el sistema las cancela automáticamente y notifica a los estudiantes afectados.<br>4. El sistema envía un correo notificando al usuario que su cuenta fue dada de baja. |
+| **PRIORIDAD** | 🟠 MEDIA |
+| **ESTIMACIÓN** | Pendiente – se definirá en el primer Sprint Planning |
+| **DEPENDENCIAS** | HU-032 |
+| **MÓDULO** | Administración de Usuarios |
+
+---
+
+### HU-034
+| Campo | Detalle |
+| :--- | :--- |
+| **ID** | HU-034 |
+| **TÍTULO** | Documentación de Dailies y Sprint Planning |
+| **DESCRIPCIÓN** | Como equipo de proyecto,<br>quiero contar con plantillas y un registro de cada Daily Scrum y cada Sprint Planning realizado,<br>para dejar evidencia formal del proceso Scrumban aplicado y facilitar la evaluación de la metodología por parte del catedrático/auxiliar. |
+| **CRITERIOS DE ACEPTACIÓN** | 1. Existe una plantilla de Daily que registra fecha, asistentes, avance de cada integrante, bloqueos identificados y compromisos para el siguiente día.<br>2. Existe una plantilla de Sprint Planning que registra el objetivo del sprint, las HUs seleccionadas, la capacidad del equipo y los compromisos individuales.<br>3. Se genera un registro (log) por cada Daily y cada Sprint Planning realmente realizado, no solo la plantilla vacía.<br>4. El registro es consultable desde el README principal del proyecto. |
+| **PRIORIDAD** | 🟠 MEDIA |
+| **ESTIMACIÓN** | Pendiente – se definirá en el primer Sprint Planning |
+| **DEPENDENCIAS** | Ninguna |
+| **MÓDULO** | Documentación / Proceso Scrumban |
+
+---
+
+### HU-035
+| Campo | Detalle |
+| :--- | :--- |
+| **ID** | HU-035 |
+| **TÍTULO** | Aplicación de los principios heurísticos de Jakob Nielsen |
+| **DESCRIPCIÓN** | Como equipo de proyecto,<br>quiero evaluar y documentar el cumplimiento de los 10 principios heurísticos de Nielsen en la interfaz de EduConnect,<br>para garantizar un nivel aceptable de usabilidad antes de la entrega final. |
+| **CRITERIOS DE ACEPTACIÓN** | 1. Se documentan los 10 principios heurísticos de Nielsen, evaluando cada uno contra las pantallas reales del sistema (no mockups).<br>2. Cada principio incluye al menos un ejemplo concreto de cómo se aplica (o una observación de mejora si no se cumple del todo) en la interfaz de EduConnect.<br>3. El documento incluye capturas de pantalla como evidencia de cada evaluación.<br>4. Se generan al menos 2 recomendaciones de mejora accionables a partir de los hallazgos. |
+| **PRIORIDAD** | 🟠 MEDIA |
+| **ESTIMACIÓN** | Pendiente – se definirá en el primer Sprint Planning |
+| **DEPENDENCIAS** | HU-010, HU-011, HU-020 |
+| **MÓDULO** | Documentación / Usabilidad |

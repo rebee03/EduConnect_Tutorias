@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Mail, Lock, LogIn } from 'lucide-react';
 import { useDispatch } from 'react-redux';
 import { toast } from 'sonner';
 import { isAxiosError } from 'axios';
@@ -87,6 +88,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
 
       <Input
         label="Correo Electrónico"
+        icon={<Mail className="w-4 h-4" />}
         type="email"
         placeholder="ejemplo@correo.com"
         disabled={isLoading}
@@ -96,6 +98,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
 
       <Input
         label="Contraseña"
+        icon={<Lock className="w-4 h-4" />}
         type="password"
         placeholder="••••••••"
         disabled={isLoading}
@@ -103,14 +106,15 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
         {...register('contrasena')}
       />
 
-      <Button type="submit" isLoading={isLoading} className="mt-2">
+      <Button type="submit" isLoading={isLoading} className="mt-2 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]">
+        <LogIn className="w-5 h-5" />
         Iniciar Sesión
       </Button>
 
       <div className="text-center pt-3 border-t border-gray-100 mt-2">
         <p className="text-sm text-gray-600">
           ¿No tienes cuenta?{' '}
-          <Link to="/register" className="text-blue-600 font-medium hover:underline">
+          <Link to="/register" className="text-[#2fa582] font-medium hover:text-[#217d62] hover:underline">
             Regístrate aquí
           </Link>
         </p>
