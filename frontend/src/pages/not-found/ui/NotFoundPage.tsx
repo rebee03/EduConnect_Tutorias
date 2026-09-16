@@ -33,7 +33,7 @@ export const NotFoundPage = () => {
           </Link>
           <Button
             type="button"
-            variant="outline"
+            variant="danger"
             onClick={() => navigate(-1)}
             className="w-full sm:w-auto flex items-center justify-center gap-2"
           >

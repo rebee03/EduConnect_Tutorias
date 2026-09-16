@@ -146,7 +146,7 @@ export const TutorSessions = () => {
                   <Button onClick={() => { setSesionActiva(sesion); setModalAtender(true); }} className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2">
                     <CheckCircle className="h-4 w-4" /> Atender
                   </Button>
-                  <Button variant="outline" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex-1 sm:flex-none text-red-600 hover:bg-red-50 border-red-200 flex items-center justify-center gap-2">
+                  <Button variant="danger" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex-1 sm:flex-none flex items-center justify-center gap-2">
                     <XCircle className="h-4 w-4" /> Cancelar
                   </Button>
                 </div>
@@ -170,7 +170,7 @@ export const TutorSessions = () => {
               disabled={isProcessing}
             ></textarea>
             <div className="flex gap-3 mt-6 justify-end">
-              <Button variant="outline" onClick={() => setModalAtender(false)} disabled={isProcessing}>Volver</Button>
+              <Button variant="danger" onClick={() => setModalAtender(false)} disabled={isProcessing}>Volver</Button>
               <Button onClick={confirmarAtencion} isLoading={isProcessing} className="bg-blue-600 hover:bg-blue-700">Guardar</Button>
             </div>
           </div>
@@ -188,7 +188,7 @@ export const TutorSessions = () => {
               Se enviará un correo automático notificándole sobre esta cancelación al estudiante. ¿Estás seguro de continuar?
             </p>
             <div className="flex gap-3 justify-end">
-              <Button variant="outline" onClick={() => setModalCancelar(false)} disabled={isProcessing}>Mantener Sesión</Button>
+              <Button variant="secondary" onClick={() => setModalCancelar(false)} disabled={isProcessing}>Mantener Sesión</Button>
               <Button onClick={confirmarCancelacion} isLoading={isProcessing} className="bg-red-600 hover:bg-red-700 text-white border-transparent">Sí, Cancelar</Button>
             </div>
           </div>

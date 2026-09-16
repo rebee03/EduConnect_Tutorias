@@ -106,6 +106,7 @@ export const TutorRegisterForm = () => {
             label="Nombre"
             icon={<User className="w-4 h-4" />}
             disabled={isLoading}
+            required
             error={errors.nombre?.message}
             {...register('nombre')}
           />
@@ -113,6 +114,7 @@ export const TutorRegisterForm = () => {
             label="Apellido"
             icon={<User className="w-4 h-4" />}
             disabled={isLoading}
+            required
             error={errors.apellido?.message}
             {...register('apellido')}
           />
@@ -120,6 +122,7 @@ export const TutorRegisterForm = () => {
             label="Carnet / ID"
             icon={<IdCard className="w-4 h-4" />}
             disabled={isLoading}
+            required
             error={errors.carnet_id?.message}
             {...register('carnet_id')}
           />
@@ -128,6 +131,7 @@ export const TutorRegisterForm = () => {
             icon={<Mail className="w-4 h-4" />}
             type="email"
             disabled={isLoading}
+            required
             error={errors.correo?.message}
             {...register('correo')}
           />
@@ -137,6 +141,7 @@ export const TutorRegisterForm = () => {
           label="Contraseña"
           icon={<Lock className="w-4 h-4" />}
           disabled={isLoading}
+          required
           error={errors.contrasena?.message}
           {...register('contrasena')}
         />
@@ -156,7 +161,7 @@ export const TutorRegisterForm = () => {
             icon={<Calendar className="w-4 h-4" />}
             type="date"
             disabled={isLoading}
-            helperText="Opcional"
+            helperText="Obligatorio para tutores"
             error={errors.fecha_nacimiento?.message}
             {...register('fecha_nacimiento')}
           />
@@ -194,6 +199,7 @@ export const TutorRegisterForm = () => {
             label="Número de Identificación de Tutor"
             icon={<IdCard className="w-4 h-4" />}
             disabled={isLoading}
+            required
             error={errors.numero_identificacion_tutor?.message}
             {...register('numero_identificacion_tutor')}
           />
@@ -201,6 +207,7 @@ export const TutorRegisterForm = () => {
             label="Especialidad"
             icon={<Briefcase className="w-4 h-4" />}
             disabled={isLoading}
+            required
             placeholder="Matemáticas"
             error={errors.especialidad?.message}
             {...register('especialidad')}
@@ -209,6 +216,7 @@ export const TutorRegisterForm = () => {
             label="Dirección de Tutoría"
             icon={<Building2 className="w-4 h-4" />}
             disabled={isLoading}
+            required
             className="sm:col-span-2"
             placeholder="Presencial / Online"
             error={errors.direccion_tutoria?.message}

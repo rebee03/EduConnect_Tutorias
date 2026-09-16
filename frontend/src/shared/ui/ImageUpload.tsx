@@ -97,8 +97,8 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
   return (
     <div className="flex flex-col gap-1 text-left w-full">
-      <label className="text-sm font-medium text-gray-700 dark:text-gray-200">
-        {label} {required && <span className="text-red-500">*</span>}
+      <label className="text-sm font-medium text-gray-700">
+        {label} {required && <span className="text-red-500 ml-1">*</span>}
       </label>
       
       <div 
@@ -107,7 +107,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         className={`mt-1 border-2 border-dashed rounded-lg p-4 flex flex-col items-center justify-center cursor-pointer transition-colors
-          ${isDragging ? 'border-blue-500 bg-blue-50' : error ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-gray-50 hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-800 dark:hover:bg-gray-700'}
+          ${isDragging ? 'border-blue-500 bg-blue-50' : error ? 'border-red-400 bg-red-50' : 'border-gray-300 bg-gray-50 hover:bg-gray-100'}
         `}
       >
         <input
