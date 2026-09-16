@@ -58,6 +58,10 @@ Guía completa de instalación, arquitectura y decisiones técnicas →
 | [Modelo de Base de Datos](docs/database/modelo_db.md) | Todas las entidades, atributos y relaciones del esquema relacional. |
 | [Manual Técnico](docs/manuales/manualTecnico.md) | Instalación, arquitectura y decisiones técnicas. |
 | [Manual de Usuario](docs/manuales/manualUsuario.md) | Guía paso a paso por rol (Estudiante, Tutor, Administrador). |
+| [Scrum Meetings](docs/scrumban/readme.md) | Documentación de reuniones, retrospectivas y métricas de productividad. |
+| [Drive de Evidencias](https://drive.google.com/drive/folders/1w3SC_qLIlcHldcvEiawO_utAUkihxPT7) | Carpeta compartida con grabaciones de reuniones. |
+| [Evaluación de rendimiento de equipo](docs/evaluacion.md) | Métricas de productividad y desempeño del equipo, con base en el tablero Kanban. |
+|[Historias de Usuario](docs/HistoriasUsuario.md)| Listado completo de historias de usuario y tareas técnicas, con prioridad y estado de desarrollo. |
 
 ---
 

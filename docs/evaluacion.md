@@ -34,91 +34,78 @@ historial de commits en Git.
 
 ### Kevin Andrés Alvares Herrera - 202203038 
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | *(promedio o criterio del Scrum Master)* |
-
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria — explicar de forma concreta el motivo de la nota]
+| Criterio | Puntuación (1-100) | 
+| :--- | :---: | 
+| Cumplimiento de tareas | 100 | 
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
 ---
 
 ### Samuel Nehemias Coyoy Perez - 202200198
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | |
+| Criterio | Puntuación (1-100) | 
+| :--- | :---: | 
+| Cumplimiento de tareas | 100 | 
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria]
 
 ---
 
 ### Eric David Rojas de León - 202200331 
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | |
-
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria]
+| Criterio | Puntuación (1-100) | 
+| :--- | :---: |
+| Cumplimiento de tareas | 100 | 
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
 ---
 
 ### Bryan Cristhopher Ignacio Xoy - 201602516 
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | |
+| Criterio | Puntuación (1-100) |
+| :--- | :---: | 
+| Cumplimiento de tareas | 100 | 
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria]
 
 ---
 
 ### Ines Paula Alejandra Ruiz Hernández - 202201889
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | |
+| Criterio | Puntuación (1-100) |  
+| :--- | :---: |
+| Cumplimiento de tareas | 100 |
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria]
 
 ---
 
 ### Rebeca Ayline Torres Del Cid - 202200341 
 
-| Criterio | Puntuación (1-100) | Justificación |
-| :--- | :---: | :--- |
-| Cumplimiento de tareas | | |
-| Calidad | | |
-| Participación | | |
-| Puntualidad | | |
-| **Calificación final** | | |
+| Criterio | Puntuación (1-100) | 
+| :--- | :---: | 
+| Cumplimiento de tareas | 100 | 
+| Calidad | 100 | 
+| Participación | 100 | 
+| Puntualidad | 100 | 
+| **Calificación final** | 100 | 
 
-**Justificación general de la calificación final:**
-> [Justificación textual obligatoria]
+
 
 ---
 
