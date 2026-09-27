@@ -1,0 +1,42 @@
+import { apiClient } from './index';
+
+export const tutorApi = {
+  // ==========================================
+  // SESIONES
+  // ==========================================
+  obtenerSesionesPendientes: async () => {
+    // Ajuste de ruta temporal. Verifica si existe un 'tutor.session.routes.js' en tu backend.
+    const { data } = await apiClient.get('/tutor/sesiones/pendientes'); 
+    return data; 
+  },
+  obtenerHistorialSesiones: async () => {
+    const { data } = await apiClient.get('/tutor/sesiones/historial');
+    return data;
+  },
+  atenderSesion: async (id: number, resumen: string) => {
+    const { data } = await apiClient.patch(`/tutor/sesiones/${id}/atender`, { resumen });
+    return data;
+  },
+  cancelarSesion: async (id: number) => {
+    const { data } = await apiClient.patch(`/tutor/sesiones/${id}/cancelar`);
+    return data;
+  },
+
+  // ==========================================
+  // HORARIOS (Ajustado para coincidir con tutor.schedule.service.js)
+  // ==========================================
+  obtenerHorarios: async () => {
+    const { data } = await apiClient.get('/tutor/horarios');
+    return data;
+  },
+  crearHorarios: async (payload: { dias_semana: string[], hora_inicio: string, hora_fin: string }) => {
+    // Observa el cambio a snake_case en las propiedades
+    const { data } = await apiClient.post('/tutor/horarios', payload);
+    return data;
+  },
+  actualizarHorarios: async (payload: { dias_semana: string[], hora_inicio: string, hora_fin: string }) => {
+    // Observa el cambio a snake_case en las propiedades
+    const { data } = await apiClient.put('/tutor/horarios', payload);
+    return data;
+  }
+};
