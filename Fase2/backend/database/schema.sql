@@ -1,0 +1,116 @@
+-- =====================================================================
+-- schema.sql — EduConnect
+-- [HU-023] Crear tablas en PostgreSQL con llaves primarias y foráneas
+-- Basado en el diseño documentado en docs/database/entities.md
+-- =====================================================================
+
+-- Limpieza (útil en desarrollo; quitar o comentar en producción)
+-- DROP TABLE IF EXISTS sesiones CASCADE;
+-- DROP TABLE IF EXISTS horarios_tutor CASCADE;
+-- DROP TABLE IF EXISTS administradores CASCADE;
+-- DROP TABLE IF EXISTS tutores CASCADE;
+-- DROP TABLE IF EXISTS usuarios CASCADE;
+
+-- =====================================================================
+-- 1. usuarios (tabla base: Estudiante, Tutor y Administrador)
+-- =====================================================================
+CREATE TABLE usuarios (
+    id                  SERIAL PRIMARY KEY,
+    nombre              VARCHAR(100) NOT NULL,
+    apellido            VARCHAR(100) NOT NULL,
+    carnet_id           VARCHAR(50)  NOT NULL UNIQUE,
+    correo              VARCHAR(150) NOT NULL UNIQUE,
+    contrasena_hash     VARCHAR(255) NOT NULL,
+    telefono            VARCHAR(20),
+    direccion           VARCHAR(255),
+    fecha_nacimiento    DATE,
+    genero              VARCHAR(20),
+    foto_url            VARCHAR(255),
+    rol                 VARCHAR(20)  NOT NULL,
+    estado_aprobacion   VARCHAR(20)  NOT NULL DEFAULT 'pendiente',
+    fecha_registro      TIMESTAMP    NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT chk_usuarios_rol
+        CHECK (rol IN ('estudiante', 'tutor', 'administrador')),
+    CONSTRAINT chk_usuarios_estado_aprobacion
+    CHECK (estado_aprobacion IN ('pendiente', 'aprobado', 'rechazado', 'inactivo'))
+);
+
+-- =====================================================================
+-- 2. tutores (extiende usuarios, relación 1 a 1)
+-- =====================================================================
+CREATE TABLE tutores (
+    id                              SERIAL PRIMARY KEY,
+    usuario_id                      INTEGER NOT NULL UNIQUE,
+    numero_identificacion_tutor     VARCHAR(50) NOT NULL UNIQUE,
+    especialidad                    VARCHAR(100) NOT NULL,
+    direccion_tutoria               VARCHAR(255) NOT NULL,
+    anio_inicio_tutorias            INTEGER,
+    universidad_graduacion          VARCHAR(150),
+
+    CONSTRAINT fk_tutores_usuario
+        FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
+-- =====================================================================
+-- 3. administradores (extiende usuarios, relación 1 a 1)
+-- =====================================================================
+CREATE TABLE administradores (
+    id                  SERIAL PRIMARY KEY,
+    usuario_id          INTEGER NOT NULL UNIQUE,
+    password_2fa_hash   VARCHAR(255) NOT NULL,
+
+    CONSTRAINT fk_administradores_usuario
+        FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+);
+
+-- =====================================================================
+-- 4. horarios_tutor (relación 1 a N con tutores)
+-- =====================================================================
+CREATE TABLE horarios_tutor (
+    id           SERIAL PRIMARY KEY,
+    tutor_id     INTEGER NOT NULL,
+    dia_semana   VARCHAR(15) NOT NULL,
+    hora_inicio  TIME NOT NULL,
+    hora_fin     TIME NOT NULL,
+
+    CONSTRAINT fk_horarios_tutor_tutor
+        FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE CASCADE,
+    CONSTRAINT chk_horarios_dia_semana
+        CHECK (dia_semana IN ('lunes','martes','miercoles','jueves','viernes','sabado','domingo')),
+    CONSTRAINT chk_horarios_rango
+        CHECK (hora_fin > hora_inicio)
+);
+
+-- =====================================================================
+-- 5. sesiones (relación N a 1 con usuarios/estudiante y tutores)
+-- =====================================================================
+CREATE TABLE sesiones (
+    id               SERIAL PRIMARY KEY,
+    estudiante_id    INTEGER NOT NULL,
+    tutor_id         INTEGER NOT NULL,
+    fecha            DATE NOT NULL,
+    hora             TIME NOT NULL,
+    materia          VARCHAR(100) NOT NULL,
+    motivo           TEXT NOT NULL,
+    estado           VARCHAR(30) NOT NULL DEFAULT 'pendiente',
+    resumen          TEXT,
+    fecha_creacion   TIMESTAMP NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_sesiones_estudiante
+        FOREIGN KEY (estudiante_id) REFERENCES usuarios(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_sesiones_tutor
+        FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE RESTRICT,
+    CONSTRAINT chk_sesiones_estado
+        CHECK (estado IN ('pendiente', 'atendida', 'cancelada_estudiante', 'cancelada_tutor'))
+);
+
+-- =====================================================================
+-- Índices de apoyo (mejoran las búsquedas más frecuentes del sistema)
+-- =====================================================================
+CREATE INDEX idx_usuarios_rol ON usuarios(rol);
+CREATE INDEX idx_usuarios_estado_aprobacion ON usuarios(estado_aprobacion);
+CREATE INDEX idx_sesiones_estudiante ON sesiones(estudiante_id);
+CREATE INDEX idx_sesiones_tutor ON sesiones(tutor_id);
+CREATE INDEX idx_sesiones_estado ON sesiones(estado);
+CREATE INDEX idx_horarios_tutor ON horarios_tutor(tutor_id);
