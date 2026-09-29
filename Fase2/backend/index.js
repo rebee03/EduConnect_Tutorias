@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const { verifyMailer } = require('./src/config/mailer');
+const { transporter, MAIL_FROM } = require('./src/config/mailer');
 require('dotenv').config();
 
 const authRoutes = require('./src/routes/auth.routes');
@@ -44,4 +46,28 @@ app.use((req, res) => {
 });
 
 const PORT = process.env.PORT || 4000;
-app.listen(PORT, () => console.log(`Backend corriendo en puerto ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
+  verifyMailer();
+});
+
+
+const enviarCorreo = async ({ para, asunto, html, texto, attachments }) => {
+  try {
+    const info = await transporter.sendMail({
+      from: MAIL_FROM,
+      to: para,
+      subject: asunto,
+      text: texto,
+      html,
+      attachments, // opcional, sirve para el logo con cid
+    });
+    console.log(`[email-service] Correo enviado a ${para}. ID: ${info.messageId}`);
+    return { ok: true, messageId: info.messageId };
+  } catch (error) {
+    console.error(`[email-service] Error al enviar a ${para}:`, error.message);
+    return { ok: false, error: error.message };
+  }
+};
+
+module.exports = { enviarCorreo };
