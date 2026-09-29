@@ -4,6 +4,7 @@
 // =====================================================================
 
 const { crearHorarios, actualizarHorarios, obtenerHorarios } = require('../services/tutor.schedule.service');
+const { registrarPlanEstudio } = require('../services/plan.estudio.service');
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const db = require('../config/db');
 
@@ -128,25 +129,32 @@ const getSesionesPendientes = async (req, res) => {
 
 /**
  * PATCH /api/tutor/sesiones/:id/atender
+ * [HU-015] resumen de la sesión + [HU-043] plan de estudio estructurado
+ * (dificultades identificadas y recursos recomendados).
  */
 const atenderSesion = async (req, res) => {
   try {
     const { id } = req.params;
-    const { resumen } = req.body;
+    const { resumen, dificultades, recursos } = req.body;
     const tutorId = req.tutorId;
 
     if (!resumen) {
       return res.status(400).json({ error: 'El resumen es obligatorio' });
     }
+    if (!dificultades || typeof dificultades !== 'string' || !dificultades.trim()) {
+      return res.status(400).json({ error: 'Las dificultades identificadas son obligatorias.' });
+    }
 
-    const result = await db.query(
-      "UPDATE sesiones SET estado = 'atendida', resumen = $1 WHERE id = $2 AND tutor_id = $3 RETURNING id",
-      [resumen, id, tutorId]
-    );
+    const result = await registrarPlanEstudio(id, tutorId, resumen, dificultades, recursos);
 
-    if (result.rowCount === 0) return res.status(404).json({ error: 'Sesión no encontrada o no pertenece al tutor' });
+    if (!result.ok) {
+      return res.status(result.notFound ? 404 : 400).json({ error: result.error });
+    }
 
-    return res.status(200).json({ message: 'Sesión atendida correctamente' });
+    return res.status(200).json({
+      message: 'Sesión atendida correctamente',
+      planEstudio: result.data
+    });
   } catch (error) {
     console.error('[tutor.controller] Error en atenderSesion:', error);
     return res.status(500).json({ error: 'Error interno del servidor.' });

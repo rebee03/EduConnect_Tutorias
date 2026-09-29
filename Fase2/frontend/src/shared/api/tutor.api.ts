@@ -13,8 +13,15 @@ export const tutorApi = {
     const { data } = await apiClient.get('/tutor/sesiones/historial');
     return data;
   },
-  atenderSesion: async (id: number, resumen: string) => {
-    const { data } = await apiClient.patch(`/tutor/sesiones/${id}/atender`, { resumen });
+  atenderSesion: async (
+    id: number,
+    payload: {
+      resumen: string;
+      dificultades: string;
+      recursos: Array<{ nombre: string; tipo: string; descripcion: string }>;
+    }
+  ) => {
+    const { data } = await apiClient.patch(`/tutor/sesiones/${id}/atender`, payload);
     return data;
   },
   cancelarSesion: async (id: number) => {

@@ -10,9 +10,10 @@ export interface ApiResponse<T = unknown> {
 
 /**
  * Interfaz para respuestas de error devueltas por el backend.
+ * Todos los controladores responden `{ error: "..." }` (no `message`).
  */
 export interface ApiErrorResponse {
-  message: string;
+  error: string;
   errors?: Record<string, string[] | string>;
   statusCode?: number;
 }

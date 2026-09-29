@@ -164,3 +164,55 @@ FROM (VALUES
 JOIN usuarios eu ON eu.correo = v.est_correo
 JOIN usuarios tu ON tu.correo = v.tut_correo
 JOIN tutores  t  ON t.usuario_id = tu.id;
+
+-- =====================================================================
+-- PLANES DE ESTUDIO — HU-043 (registro estructurado al atender sesión)
+-- Se enlazan a sesiones ya sembradas en estado 'atendida' para poder
+-- probar manualmente HU-039 (detalle del plan) y HU-040 (PDF).
+-- =====================================================================
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'sofia.hernandez@tutor.edu'
+      AND eu.correo = 'ana.martinez@estudiante.edu'
+      AND s.motivo = 'Repaso de recursividad'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Dificultad para identificar el caso base y para evitar recursión infinita en problemas con múltiples ramas de llamada.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Recursion Visualized',                         'Video',  'Anima paso a paso la pila de llamadas para reforzar la identificación del caso base.'),
+    ('Introduction to Algorithms - Cap. 4 (Cormen)',  'PDF',    'Lectura complementaria sobre la técnica de divide y vencerás.'),
+    ('Banco de ejercicios de recursión',              'Enlace', 'Resolver 10 ejercicios adicionales antes de la siguiente sesión.')
+) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'carlos.gomez@tutor.edu'
+      AND eu.correo = 'ana.martinez@estudiante.edu'
+      AND s.motivo = 'Repaso de derivadas'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Confusión al aplicar la regla de la cadena en funciones compuestas de varios niveles.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Regla de la cadena explicada',   'Texto', 'Resumen escrito con ejemplos progresivos de funciones compuestas.'),
+    ('Khan Academy - Regla de la cadena', 'Video', 'Videoclase de repaso con ejercicios guiados.')
+) AS v(nombre, tipo, descripcion);
