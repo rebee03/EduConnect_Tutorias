@@ -106,11 +106,43 @@ CREATE TABLE sesiones (
 );
 
 -- =====================================================================
+-- 6. planes_estudio (HU-043 · relación 1 a 1 con sesiones)
+-- Se crea al marcar una sesión como "atendida" con el formulario
+-- estructurado de dificultades + recursos recomendados.
+-- =====================================================================
+CREATE TABLE planes_estudio (
+    id               SERIAL PRIMARY KEY,
+    sesion_id        INTEGER NOT NULL UNIQUE,
+    dificultades     TEXT NOT NULL,
+    fecha_creacion   TIMESTAMP NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_planes_estudio_sesion
+        FOREIGN KEY (sesion_id) REFERENCES sesiones(id) ON DELETE CASCADE
+);
+
+-- =====================================================================
+-- 7. recursos_recomendados (HU-043 · relación 1 a N con planes_estudio)
+-- =====================================================================
+CREATE TABLE recursos_recomendados (
+    id               SERIAL PRIMARY KEY,
+    plan_estudio_id  INTEGER NOT NULL,
+    nombre           VARCHAR(150) NOT NULL,
+    tipo             VARCHAR(20) NOT NULL,
+    descripcion      TEXT NOT NULL,
+
+    CONSTRAINT fk_recursos_plan_estudio
+        FOREIGN KEY (plan_estudio_id) REFERENCES planes_estudio(id) ON DELETE CASCADE,
+    CONSTRAINT chk_recursos_tipo
+        CHECK (tipo IN ('Texto', 'Video', 'PDF', 'Enlace'))
+);
+
+-- =====================================================================
 -- Índices de apoyo (mejoran las búsquedas más frecuentes del sistema)
 -- =====================================================================
 CREATE INDEX idx_usuarios_rol ON usuarios(rol);
 CREATE INDEX idx_usuarios_estado_aprobacion ON usuarios(estado_aprobacion);
 CREATE INDEX idx_sesiones_estudiante ON sesiones(estudiante_id);
 CREATE INDEX idx_sesiones_tutor ON sesiones(tutor_id);
+CREATE INDEX idx_recursos_plan_estudio ON recursos_recomendados(plan_estudio_id);
 CREATE INDEX idx_sesiones_estado ON sesiones(estado);
 CREATE INDEX idx_horarios_tutor ON horarios_tutor(tutor_id);
