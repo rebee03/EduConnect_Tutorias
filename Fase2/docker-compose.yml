@@ -48,6 +48,7 @@ services:
       - SMTP_PORT=1025
       - SMTP_SECURE=false
       - MAIL_FROM=EduConnect <no-reply@educonnect.edu>
+      - EDUCONNECT_CONTACT_PHONE=+502 0000-0000
     volumes:
       - ./backend/uploads:/app/uploads
     depends_on:

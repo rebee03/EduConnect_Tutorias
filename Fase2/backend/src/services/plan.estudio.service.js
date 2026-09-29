@@ -8,6 +8,24 @@ const db = require('../config/db');
 const TIPOS_RECURSO_VALIDOS = ['Texto', 'Video', 'PDF', 'Enlace'];
 
 /**
+ * Formatea una columna DATE de Postgres a 'YYYY-MM-DD'.
+ * `pg` parsea DATE como un Date en medianoche UTC; usar sus getters
+ * locales (o interpolarlo directo en un string) puede correr el día
+ * según la zona horaria del proceso, así que se leen los componentes UTC.
+ * @param {Date|string} fecha
+ * @returns {string}
+ */
+const formatearFecha = (fecha) => {
+  if (fecha instanceof Date) {
+    const y = fecha.getUTCFullYear();
+    const m = String(fecha.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(fecha.getUTCDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+  return String(fecha).slice(0, 10);
+};
+
+/**
  * Valida la forma del array de recursos recomendados.
  * @param {any} recursos
  * @returns {{ok: boolean, error?: string}}
@@ -152,7 +170,7 @@ const obtenerPlanEstudioDetalle = async (sesionId, estudianteId) => {
       ok: true,
       data: {
         sesion_id: sesion.id,
-        fecha: sesion.fecha,
+        fecha: formatearFecha(sesion.fecha),
         tutor: {
           nombre_completo: `${sesion.tutor_nombre} ${sesion.tutor_apellido}`,
           especialidad: sesion.especialidad,

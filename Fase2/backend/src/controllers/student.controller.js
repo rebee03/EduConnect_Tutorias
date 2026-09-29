@@ -4,6 +4,7 @@
 
 const { validarProgramacionSesion, crearSesion, cancelarSesion } = require('../services/student.session.service');
 const { obtenerPlanEstudioDetalle } = require('../services/plan.estudio.service');
+const { escribirConstanciaPdf } = require('../utils/planEstudioExport');
 // [HU-016] Integrante 4 — notificación por correo cuando el tutor cancela.
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const db = require('../config/db');
@@ -269,10 +270,37 @@ const getPlanEstudioSesion = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/student/sesiones/:sesion_id/plan-estudio.pdf
+ * [HU-040] Descarga la constancia en PDF del plan de estudio de una
+ * sesión atendida (membrete, tabla de recursos y firma del tutor).
+ */
+const getPlanEstudioPdf = async (req, res) => {
+  try {
+    const { sesion_id } = req.params;
+    const estudianteId = req.user.id;
+
+    const result = await obtenerPlanEstudioDetalle(sesion_id, estudianteId);
+
+    if (!result.ok) {
+      return res.status(404).json({ error: result.error });
+    }
+
+    escribirConstanciaPdf(res, result.data);
+  } catch (error) {
+    console.error('[student.controller] Error en getPlanEstudioPdf:', error);
+    if (!res.headersSent) {
+      return res.status(500).json({ error: 'Error al generar la constancia en PDF.' });
+    }
+    res.end();
+  }
+};
+
 module.exports = {
   obtenerDisponibilidadTutor,
   crearSesionEstudiante,
   cancelarSesionEstudiante,
   getMisSesionesEstudiante,
-  getPlanEstudioSesion
+  getPlanEstudioSesion,
+  getPlanEstudioPdf
 };

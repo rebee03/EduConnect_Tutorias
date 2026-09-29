@@ -10,7 +10,8 @@ const {
   crearSesionEstudiante,
   cancelarSesionEstudiante,
   getMisSesionesEstudiante,
-  getPlanEstudioSesion
+  getPlanEstudioSesion,
+  getPlanEstudioPdf
 } = require('../controllers/student.controller');
 
 // 1. Obtener disponibilidad de un tutor
@@ -27,5 +28,8 @@ router.delete('/sesiones/:sesion_id', verifyToken, cancelarSesionEstudiante);
 
 // 5. Detalle del plan de estudio de una sesión atendida [HU-039]
 router.get('/sesiones/:sesion_id/plan-estudio', verifyToken, getPlanEstudioSesion);
+
+// 6. Constancia en PDF del plan de estudio [HU-040]
+router.get('/sesiones/:sesion_id/plan-estudio.pdf', verifyToken, getPlanEstudioPdf);
 
 module.exports = router;
