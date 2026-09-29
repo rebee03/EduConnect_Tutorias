@@ -5,9 +5,9 @@ services:
     container_name: educonnect_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: educonnect_user
-      POSTGRES_PASSWORD: educonnect_pass
-      POSTGRES_DB: educonnect_db
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
     ports:
       - "5433:5432"
     volumes:
@@ -15,7 +15,7 @@ services:
       - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
       - ./backend/database/seed.sql:/docker-entrypoint-initdb.d/seed.sql
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U educonnect_user -d educonnect_db" ]
+      test: [ "CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}" ]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -37,17 +37,11 @@ services:
     restart: unless-stopped
     ports:
       - "4000:4000"
+    env_file:
+      - .env
     environment:
-      - DB_HOST=postgres
-      - DB_PORT=5432
-      - DB_USER=educonnect_user
-      - DB_PASSWORD=educonnect_pass
-      - DB_NAME=educonnect_db
-      - PORT=4000
-      - SMTP_HOST=mailhog
-      - SMTP_PORT=1025
-      - SMTP_SECURE=false
-      - MAIL_FROM=EduConnect <no-reply@educonnect.edu>
+      DB_HOST: postgres      # dentro de Docker siempre "postgres"
+      DB_PORT: 5432
     volumes:
       - ./backend/uploads:/app/uploads
     depends_on:
