@@ -31,7 +31,7 @@ export const setupInterceptors = (axiosInstance: AxiosInstance): AxiosInstance =
     },
     (error: AxiosError<ApiErrorResponse>) => {
       const status = error.response?.status;
-      const message = error.response?.data?.message || error.message || 'Error inesperado en la solicitud';
+      const message = error.response?.data?.error || error.message || 'Error inesperado en la solicitud';
 
       if (status === 401) {
         // Manejo de token expirado o no autorizado (ej. limpiar almacenamiento local o disparar redirección)
