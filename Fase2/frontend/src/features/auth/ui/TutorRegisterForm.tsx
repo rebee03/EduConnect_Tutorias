@@ -11,6 +11,7 @@ import { Button } from '../../../shared/ui/Button';
 import { Select } from '../../../shared/ui/Select';
 import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { ImageUpload } from '../../../shared/ui/ImageUpload';
+import { PdfUpload } from '../../../shared/ui/PdfUpload';
 import { authService } from '../api/authService';
 
 const tutorRegisterSchema = z.object({
@@ -34,6 +35,7 @@ const tutorRegisterSchema = z.object({
   anio_inicio_tutorias: z.string().optional(),
   universidad_graduacion: z.string().optional(),
   foto: z.instanceof(File, { message: "La fotografía de perfil es obligatoria para los tutores." }),
+  archivo_pdf: z.instanceof(File, { message: "El documento PDF del CV es obligatorio." }),
 });
 
 type TutorRegisterValues = z.infer<typeof tutorRegisterSchema>;
@@ -74,12 +76,15 @@ export const TutorRegisterForm = () => {
     try {
       const formData = new FormData();
       Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && key !== 'foto') {
+        if (value !== undefined && value !== null && key !== 'foto' && key !== 'archivo_pdf') {
           formData.append(key, value as string);
         }
       });
       if (data.foto) {
         formData.append('foto', data.foto);
+      }
+      if (data.archivo_pdf) {
+        formData.append('archivo_pdf', data.archivo_pdf);
       }
 
       const response = await authService.registerTutor(formData);
@@ -88,7 +93,7 @@ export const TutorRegisterForm = () => {
     } catch (err) {
       let message = 'Error al registrar el tutor.';
       if (isAxiosError(err) && err.response?.data?.error) {
-        message = err.response.data.error;
+        message = message + " " + err.response.data.error;
       }
       toast.error(message);
     } finally {
@@ -244,19 +249,34 @@ export const TutorRegisterForm = () => {
         </div>
       </div>
 
-      <Controller
-        name="foto"
-        control={control}
-        render={({ field: { onChange } }) => (
-          <ImageUpload
-            label="Fotografía de Perfil"
-            onChange={onChange}
-            required
-            helperText="Requerido. Debe ser una foto clara de tu rostro."
-            error={errors.foto?.message}
-          />
-        )}
-      />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+        <Controller
+          name="foto"
+          control={control}
+          render={({ field: { onChange } }) => (
+            <ImageUpload
+              label="Fotografía de Perfil"
+              onChange={onChange}
+              required
+              helperText="Requerido. Debe ser una foto clara de tu rostro."
+              error={errors.foto?.message}
+            />
+          )}
+        />
+        <Controller
+          name="archivo_pdf"
+          control={control}
+          render={({ field: { onChange } }) => (
+            <PdfUpload
+              label="Curriculum Vitae (PDF)"
+              onChange={onChange}
+              required
+              helperText="Requerido. Sube un PDF con tu CV."
+              error={errors.archivo_pdf?.message}
+            />
+          )}
+        />
+      </div>
 
       <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]" disabled={!isValid}>
         <UserPlus className="w-5 h-5" />

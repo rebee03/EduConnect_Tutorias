@@ -11,6 +11,7 @@ import { Button } from '../../../shared/ui/Button';
 import { Select } from '../../../shared/ui/Select';
 import { PasswordInput } from '../../../shared/ui/PasswordInput';
 import { ImageUpload } from '../../../shared/ui/ImageUpload';
+import { PdfUpload } from '../../../shared/ui/PdfUpload';
 import { authService } from '../api/authService';
 
 const studentRegisterSchema = z.object({
@@ -28,7 +29,8 @@ const studentRegisterSchema = z.object({
   direccion: z.string().optional(),
   fecha_nacimiento: z.string().optional(),
   genero: z.string().optional(),
-  foto: z.instanceof(File).optional().nullable(),
+  foto: z.instanceof(File, { message: "La fotografía de perfil es obligatoria en Fase 2." }),
+  archivo_pdf: z.instanceof(File, { message: "El documento PDF es obligatorio." }),
 });
 
 type StudentRegisterValues = z.infer<typeof studentRegisterSchema>;
@@ -55,7 +57,6 @@ export const StudentRegisterForm = () => {
       direccion: '',
       fecha_nacimiento: '',
       genero: '',
-      foto: null,
     },
   });
 
@@ -65,12 +66,15 @@ export const StudentRegisterForm = () => {
     try {
       const formData = new FormData();
       Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null && key !== 'foto') {
+        if (value !== undefined && value !== null && key !== 'foto' && key !== 'archivo_pdf') {
           formData.append(key, value as string);
         }
       });
       if (data.foto) {
         formData.append('foto', data.foto);
+      }
+      if (data.archivo_pdf) {
+        formData.append('archivo_pdf', data.archivo_pdf);
       }
 
       const response = await authService.registerEstudiante(formData);
@@ -79,7 +83,7 @@ export const StudentRegisterForm = () => {
     } catch (err) {
       let message = 'Error al registrar el estudiante.';
       if (isAxiosError(err) && err.response?.data?.error) {
-        message = err.response.data.error;
+        message = message + " " + err.response.data.error;
       }
       toast.error(message);
     } finally {
@@ -178,18 +182,34 @@ export const StudentRegisterForm = () => {
         />
       </div>
 
-      <Controller
-        name="foto"
-        control={control}
-        render={({ field: { onChange } }) => (
-          <ImageUpload 
-            label="Fotografía de Perfil" 
-            onChange={onChange}
-            helperText="Opcional. Te ayudará a ser identificado por los tutores."
-            error={errors.foto?.message}
-          />
-        )}
-      />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+        <Controller
+          name="foto"
+          control={control}
+          render={({ field: { onChange } }) => (
+            <ImageUpload 
+              label="Fotografía de Perfil" 
+              onChange={onChange}
+              required
+              helperText="Requerido. Te ayudará a ser identificado por los tutores."
+              error={errors.foto?.message}
+            />
+          )}
+        />
+        <Controller
+          name="archivo_pdf"
+          control={control}
+          render={({ field: { onChange } }) => (
+            <PdfUpload 
+              label="Carnet Escaneado (PDF)" 
+              onChange={onChange}
+              required
+              helperText="Requerido. Sube un PDF con tu carnet."
+              error={errors.archivo_pdf?.message}
+            />
+          )}
+        />
+      </div>
 
       <Button type="submit" isLoading={isLoading} className="mt-4 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]" disabled={!isValid}>
         <UserPlus className="w-5 h-5" />
