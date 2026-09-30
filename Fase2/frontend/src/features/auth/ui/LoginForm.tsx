@@ -15,6 +15,7 @@ import { setCredentials, setTempToken } from '../../../entities/session/model/se
 const loginSchema = z.object({
   correo: z.string().email({ message: "Debe ser un correo electrónico válido" }),
   contrasena: z.string().min(1, { message: "La contraseña es obligatoria" }),
+  token: z.string().optional(),
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -28,16 +29,19 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [isFirstAccess, setIsFirstAccess] = useState(false);
 
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
       correo: '',
       contrasena: '',
+      token: '',
     },
   });
 
@@ -105,6 +109,36 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
         error={errors.contrasena?.message}
         {...register('contrasena')}
       />
+
+      <div className="flex items-center gap-2 mt-1">
+        <input 
+          type="checkbox" 
+          id="firstAccess" 
+          className="rounded text-[#1c4477] focus:ring-[#1c4477]"
+          checked={isFirstAccess}
+          onChange={(e) => {
+            const isChecked = e.target.checked;
+            setIsFirstAccess(isChecked);
+            if (!isChecked) {
+              setValue('token', '');
+            }
+          }}
+        />
+        <label htmlFor="firstAccess" className="text-sm text-gray-700 cursor-pointer select-none">
+          Es mi primer inicio de sesión (Tengo un token)
+        </label>
+      </div>
+
+      {isFirstAccess && (
+        <Input
+          label="Token de Verificación"
+          type="text"
+          placeholder="Ingresa el token que recibiste por correo..."
+          disabled={isLoading}
+          error={errors.token?.message}
+          {...register('token')}
+        />
+      )}
 
       <Button type="submit" isLoading={isLoading} className="mt-2 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]">
         <LogIn className="w-5 h-5" />
