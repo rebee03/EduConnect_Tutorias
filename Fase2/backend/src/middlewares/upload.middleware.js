@@ -65,7 +65,20 @@ const upload2FA = multer({
   }
 });
 
+const uploadFoto = multer({
+  storage: diskStorageRegistro, // Podemos reusar el storage para fotos
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('La foto de perfil debe ser una imagen válida.'), false);
+    }
+  }
+});
+
 module.exports = {
   uploadRegistro,
+  uploadFoto,
   upload2FA
 };
