@@ -33,16 +33,24 @@ const registerEstudiante = async (req, res) => {
       return res.status(400).json({ error: 'El correo electrónico o el carnet/ID ya se encuentran registrados.' });
     }
 
+    if (!req.files || !req.files.foto) {
+      return res.status(400).json({ error: 'La fotografía de perfil es obligatoria para el registro de Estudiantes en Fase 2.' });
+    }
+    if (!req.files || !req.files.archivo_pdf) {
+      return res.status(400).json({ error: 'El archivo PDF del carnet es obligatorio.' });
+    }
+
     const contrasenaHash = await hashPassword(contrasena);
     
-    const fotoUrl = req.file ? `uploads/profiles/${req.file.filename}` : null;
+    const fotoUrl = `uploads/profiles/${req.files.foto[0].filename}`;
+    const documentoPdfUrl = `uploads/profiles/${req.files.archivo_pdf[0].filename}`;
 
     const result = await db.query(
       `INSERT INTO usuarios 
-       (nombre, apellido, carnet_id, correo, contrasena_hash, telefono, direccion, fecha_nacimiento, genero, foto_url, rol, estado_aprobacion)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'estudiante', 'pendiente')
+       (nombre, apellido, carnet_id, correo, contrasena_hash, telefono, direccion, fecha_nacimiento, genero, foto_url, documento_pdf_url, rol, estado_aprobacion)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'estudiante', 'pendiente')
        RETURNING id, nombre, apellido, correo, rol, estado_aprobacion`,
-      [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl]
+      [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl, documentoPdfUrl]
     );
 
     const usuario = result.rows[0];
@@ -74,8 +82,11 @@ const registerTutor = async (req, res) => {
       direccion_tutoria, anio_inicio_tutorias, universidad_graduacion 
     } = req.body;
 
-    if (!req.file) {
+    if (!req.files || !req.files.foto) {
       return res.status(400).json({ error: 'La fotografía de perfil es obligatoria para el registro de Tutores.' });
+    }
+    if (!req.files || !req.files.archivo_pdf) {
+      return res.status(400).json({ error: 'El archivo PDF del CV es obligatorio.' });
     }
 
     if (!nombre || !apellido || !carnet_id || !correo || !contrasena || !numero_identificacion_tutor || !especialidad || !direccion_tutoria) {
@@ -98,16 +109,17 @@ const registerTutor = async (req, res) => {
     }
 
     const contrasenaHash = await hashPassword(contrasena);
-    const fotoUrl = `uploads/profiles/${req.file.filename}`;
+    const fotoUrl = `uploads/profiles/${req.files.foto[0].filename}`;
+    const documentoPdfUrl = `uploads/profiles/${req.files.archivo_pdf[0].filename}`;
 
     await db.query('BEGIN');
 
     const userResult = await db.query(
       `INSERT INTO usuarios 
-       (nombre, apellido, carnet_id, correo, contrasena_hash, telefono, direccion, fecha_nacimiento, genero, foto_url, rol, estado_aprobacion)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'tutor', 'pendiente')
+       (nombre, apellido, carnet_id, correo, contrasena_hash, telefono, direccion, fecha_nacimiento, genero, foto_url, documento_pdf_url, rol, estado_aprobacion)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'tutor', 'pendiente')
        RETURNING id, nombre, apellido, correo, rol`,
-      [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl]
+      [nombre, apellido, carnet_id, correo, contrasenaHash, telefono, direccion, fecha_nacimiento, genero, fotoUrl, documentoPdfUrl]
     );
 
     const usuario = userResult.rows[0];
