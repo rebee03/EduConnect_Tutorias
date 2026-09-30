@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { uploadFoto, upload2FA } = require('../middlewares/upload.middleware');
+const { uploadRegistro, upload2FA } = require('../middlewares/upload.middleware');
 const {
   registerEstudiante,
   registerTutor,
@@ -9,11 +9,11 @@ const {
   solicitarTokenVerificacion
 } = require('../controllers/auth.controller');
 
-// 1. Registro de Estudiante (Foto opcional -> guardado en disco)
-router.post('/register/estudiante', uploadFoto.single('foto'), registerEstudiante);
+// 1. Registro de Estudiante (Foto opcional -> guardado en disco, PDF obligatorio)
+router.post('/register/estudiante', uploadRegistro.fields([{ name: 'foto', maxCount: 1 }, { name: 'archivo_pdf', maxCount: 1 }]), registerEstudiante);
 
-// 2. Registro de Tutor (Foto obligatoria -> guardado en disco)
-router.post('/register/tutor', uploadFoto.single('foto'), registerTutor);
+// 2. Registro de Tutor (Foto obligatoria -> guardado en disco, PDF obligatorio)
+router.post('/register/tutor', uploadRegistro.fields([{ name: 'foto', maxCount: 1 }, { name: 'archivo_pdf', maxCount: 1 }]), registerTutor);
 
 // 3. Inicio de Sesión Estándar / 1FA (Todos los roles)
 router.post('/login', login);

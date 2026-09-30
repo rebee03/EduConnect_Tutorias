@@ -26,6 +26,7 @@ CREATE TABLE usuarios (
     fecha_nacimiento    DATE,
     genero              VARCHAR(20),
     foto_url            VARCHAR(255),
+    documento_pdf_url   VARCHAR(255),
     rol                 VARCHAR(20)  NOT NULL,
     estado_aprobacion   VARCHAR(20)  NOT NULL DEFAULT 'pendiente',
     fecha_registro      TIMESTAMP    NOT NULL DEFAULT NOW(),
