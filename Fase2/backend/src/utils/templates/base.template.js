@@ -19,7 +19,8 @@ const baseTemplate = ({ titulo, cuerpo, piePagina }) => `
         <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px; width:100%; background-color:#ffffff; border-radius:8px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,0.08);">
           <tr>
             <td style="background-color:#1d4ed8; padding:20px 32px;">
-              <span style="color:#ffffff; font-size:20px; font-weight:bold; letter-spacing:0.5px;">EduConnect</span>
+              <!-- Logo corporativo incrustado mediante CID apuntando a Fase2/backend/assets/logo.png -->
+              <img src="cid:logo_educonnect" alt="EduConnect Logo" style="max-width: 130px; display: block; height: auto;" />
             </td>
           </tr>
           <tr>

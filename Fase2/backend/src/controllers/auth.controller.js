@@ -296,7 +296,6 @@ const verifyAdmin2FA = async (req, res) => {
 // =====================================================================
 // SOLICITAR TOKEN DE VERIFICACIÓN POR CORREO
 // =====================================================================
-
 const solicitarTokenVerificacion = async (req, res) => {
     try {
         const { email } = req.body;
@@ -308,7 +307,7 @@ const solicitarTokenVerificacion = async (req, res) => {
         // 1. Generar el token único
         const token = generarTokenUnico();
 
-        // 2. Enviar el correo usando la plantilla HTML
+        // 2. Enviar el correo usando la plantilla HTML de tokens
         const resultadoEnvio = await enviarCorreoToken(email, token);
 
         if (!resultadoEnvio.ok) {
@@ -318,8 +317,6 @@ const solicitarTokenVerificacion = async (req, res) => {
                 error: resultadoEnvio.error 
             });
         }
-
-        // (Opcional) Aquí guardarías el token en tu base de datos asociado al usuario con una fecha de expiración
 
         return res.status(200).json({
             ok: true,
