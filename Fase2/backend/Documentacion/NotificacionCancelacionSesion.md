@@ -90,14 +90,14 @@ docker compose up -d
 3. Cancelar como tutor:
 
    ```
-   DELETE http://localhost:4000/api/student/sesiones/<id>
+   DELETE http://127.0.0.1:4000/api/student/sesiones/<id>
    Authorization: Bearer <token-tutor>
    Content-Type: application/json
 
    { "quien_cancela": "tutor", "motivo": "Se cruzó una reunión de facultad." }
    ```
 
-4. Revisar la bandeja en <http://localhost:8025> — debe llegar el correo a
+4. Revisar la bandeja en <http://127.0.0.1:8025> — debe llegar el correo a
    `ana.martinez@estudiante.edu` con materia, fecha, hora, tutor, motivo y disculpa.
 5. Repetir sin `motivo` en el body → el correo debe salir igual con el texto de respaldo.
 

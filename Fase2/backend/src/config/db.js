@@ -8,7 +8,7 @@ console.log('DB:', process.env.DB_NAME);
 console.log('------------------------------------');
 
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
+  host: process.env.DB_HOST || '127.0.0.1',
   port: process.env.DB_PORT || 5432,
   user: process.env.DB_USER || 'educonnect_user',
   password: process.env.DB_PASSWORD || 'educonnect_pass',

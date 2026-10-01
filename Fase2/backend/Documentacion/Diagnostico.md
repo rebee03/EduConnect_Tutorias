@@ -19,7 +19,7 @@ routine: 'auth_failed'
 Aunque las credenciales configuradas en `.env` eran correctas:
 
 ```env
-DB_HOST=localhost
+DB_HOST=127.0.0.1
 DB_PORT=5432
 DB_USER=educonnect_user
 DB_PASSWORD=educonnect_pass
@@ -121,7 +121,7 @@ cd backend
 Se puede comprobar directamente la conexión con PostgreSQL mediante:
 
 ```powershell
-node -e "const {Client}=require('pg'); const c=new Client({host:'localhost',port:5432,user:'educonnect_user',password:'educonnect_pass',database:'educonnect_db'}); c.connect().then(()=>{console.log('CONEXION OK'); return c.end()}).catch(e=>{console.error('ERROR:',e.message); c.end()})"
+node -e "const {Client}=require('pg'); const c=new Client({host:'127.0.0.1',port:5432,user:'educonnect_user',password:'educonnect_pass',database:'educonnect_db'}); c.connect().then(()=>{console.log('CONEXION OK'); return c.end()}).catch(e=>{console.error('ERROR:',e.message); c.end()})"
 ```
 
 Si aparece:
@@ -143,7 +143,7 @@ npm run dev
 Se puede probar el endpoint:
 
 ```powershell
-Invoke-RestMethod -Uri "http://localhost:4000/api/auth/login" -Method Post -ContentType "application/json" -Body '{"correo":"ana.martinez@estudiante.edu","contrasena":"Test1234!"}'
+Invoke-RestMethod -Uri "http://127.0.0.1:4000/api/auth/login" -Method Post -ContentType "application/json" -Body '{"correo":"ana.martinez@estudiante.edu","contrasena":"Test1234!"}'
 ```
 
 Una respuesta correcta tendrá una estructura similar a:

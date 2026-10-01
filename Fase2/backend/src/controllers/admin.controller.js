@@ -1,10 +1,10 @@
+const crypto = require('crypto');
 const db = require('../config/db');
 const {
   enviarCorreoAprobacion,
   enviarCorreoRechazo,
   enviarCorreoBaja,
 } = require('../services/notificacionesCuenta.service');
-
 // =====================================================================
 // Controlador de gestión de cuentas por el administrador.
 // Alcance de este módulo (Integrante 4, Sprint 1): cambiar el estado de
@@ -73,18 +73,27 @@ const aprobarUsuario = async (req, res) => {
       });
     }
 
+    // 1. Generar el token único de primer acceso y su expiración (ej. 24 horas)
+    const tokenActivacion = crypto.randomBytes(32).toString('hex');
+    const tokenExpiracion = new Date(Date.now() + 24 * 60 * 60 * 1000);
+
+    // 2. Actualizar el estado, el token y la fecha de expiración en la BD
     const { rows } = await db.query(
-      `UPDATE usuarios SET estado_aprobacion = 'aprobado'
-       WHERE id = $1 RETURNING ${CAMPOS_USUARIO}`,
-      [id]
+      `UPDATE usuarios 
+       SET estado_aprobacion = 'aprobado',
+           token_recuperacion = $1,
+           token_expiracion = $2
+       WHERE id = $3 
+       RETURNING ${CAMPOS_USUARIO}, token_recuperacion`,
+      [tokenActivacion, tokenExpiracion, id]
     );
     const actualizado = rows[0];
 
-    // El envío es tolerante a fallos: si falla, el cambio de estado ya se completó.
+    // 3. Enviar el correo pasando los datos del usuario (incluyendo el token)
     const correo = await enviarCorreoAprobacion(actualizado);
 
     return res.status(200).json({
-      message: 'Cuenta aprobada. El usuario ya puede iniciar sesión.',
+      message: 'Cuenta aprobada y token generado. El usuario ya puede iniciar sesión.',
       usuario: actualizado,
       correo_enviado: correo.ok,
     });

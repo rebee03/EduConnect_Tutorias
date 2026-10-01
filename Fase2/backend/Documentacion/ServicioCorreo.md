@@ -57,8 +57,8 @@ Para SMTP real, sobreescribir con un archivo `.env` (ver `.env.example`).
 
 `docker-compose.yml` incluye el servicio `mailhog`:
 
-- SMTP: `localhost:1025`
-- Interfaz web (bandeja de entrada): <http://localhost:8025>
+- SMTP: `127.0.0.1:1025`
+- Interfaz web (bandeja de entrada): <http://127.0.0.1:8025>
 
 ---
 
@@ -71,20 +71,20 @@ docker compose up -d
 1. **Salud del transporte SMTP**
 
    ```
-   GET http://localhost:4000/api/dev/email/health
+   GET http://127.0.0.1:4000/api/dev/email/health
    → 200 { "ok": true }
    ```
 
 2. **Envío de prueba**
 
    ```
-   POST http://localhost:4000/api/dev/email/test
+   POST http://127.0.0.1:4000/api/dev/email/test
    Content-Type: application/json
 
    { "para": "prueba@educonnect.edu" }
    ```
 
-   Revisar el correo en <http://localhost:8025>.
+   Revisar el correo en <http://127.0.0.1:8025>.
 
 ---
 
