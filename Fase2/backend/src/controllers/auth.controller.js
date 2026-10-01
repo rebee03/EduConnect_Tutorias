@@ -156,10 +156,11 @@ const registerTutor = async (req, res) => {
 // =====================================================================
 const login = async (req, res) => {
   try {
-    const { correo, contrasena } = req.body;
+    const { correo, contrasena, token: tokenIngresado } = req.body;
 
-    if (!correo || !contrasena) {
-      return res.status(400).json({ error: 'Debes proporcionar correo y contraseña.' });
+    // 1. Validar que al menos venga el correo y (contrasena o token)
+    if (!correo || (!contrasena && !tokenIngresado)) {
+      return res.status(400).json({ error: 'Debes proporcionar correo y contraseña (o tu token de primer inicio).' });
     }
 
     const result = await db.query('SELECT * FROM usuarios WHERE correo = $1', [correo]);
@@ -169,11 +170,7 @@ const login = async (req, res) => {
 
     const usuario = result.rows[0];
 
-    const isMatch = await comparePassword(contrasena, usuario.contrasena_hash);
-    if (!isMatch) {
-      return res.status(401).json({ error: 'Credenciales inválidas.' });
-    }
-
+    // 2. Verificar aprobación administrativa antes de permitir cualquier acceso
     if (usuario.estado_aprobacion === 'pendiente') {
       return res.status(403).json({ error: 'Tu cuenta se encuentra en espera de aprobación por el administrador.' });
     }
@@ -184,6 +181,41 @@ const login = async (req, res) => {
       return res.status(403).json({ error: 'Tu usuario ha sido dado de baja en el sistema.' });
     }
 
+    // 3. Verificar si está intentando iniciar sesión con Token (Primer inicio)
+    if (tokenIngresado) {
+      // Si el usuario ya no tiene token en la BD (porque ya se usó antes o ya fue validado)
+      if (!usuario.token_recuperacion) {
+        return res.status(400).json({ error: 'Token no válido, se usó previamente.' });
+      }
+
+      if (usuario.token_recuperacion !== tokenIngresado) {
+        return res.status(401).json({ error: 'El token de verificación es inválido.' });
+      }
+
+      if (usuario.token_expiracion && new Date() > new Date(usuario.token_expiracion)) {
+        return res.status(401).json({ error: 'El token de verificación ha expirado.' });
+      }
+
+      // Limpiar los tokens de la base de datos de este usuario específico para marcar que ya fue usado
+      await db.query(
+        `UPDATE usuarios 
+         SET token_recuperacion = NULL, token_expiracion = NULL 
+         WHERE id = $1`,
+        [usuario.id]
+      );
+    } else {
+      // 4. Inicio de sesión normal con contraseña
+      if (!contrasena) {
+        return res.status(400).json({ error: 'Debes proporcionar tu contraseña.' });
+      }
+
+      const isMatch = await comparePassword(contrasena, usuario.contrasena_hash);
+      if (!isMatch) {
+        return res.status(401).json({ error: 'Credenciales inválidas.' });
+      }
+    }
+
+    // 5. Verificación de 2FA para Administradores
     if (usuario.rol === 'administrador') {
       const tempToken = jwt.sign(
         { id: usuario.id, rol: usuario.rol, step: '2fa_pending' },
@@ -197,6 +229,7 @@ const login = async (req, res) => {
       });
     }
 
+    // 6. Generación del Token JWT final para la sesión
     const token = jwt.sign(
       { id: usuario.id, rol: usuario.rol, correo: usuario.correo },
       JWT_SECRET,
@@ -221,7 +254,6 @@ const login = async (req, res) => {
     return res.status(500).json({ error: 'Error interno del servidor en inicio de sesión.' });
   }
 };
-
 // =====================================================================
 // AUTENTICACIÓN ADMINISTRADOR - FASE 2FA (Lectura física en disco)
 // =====================================================================

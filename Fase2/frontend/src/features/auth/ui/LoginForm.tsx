@@ -14,8 +14,28 @@ import { setCredentials, setTempToken } from '../../../entities/session/model/se
 
 const loginSchema = z.object({
   correo: z.string().email({ message: "Debe ser un correo electrónico válido" }),
-  contrasena: z.string().min(1, { message: "La contraseña es obligatoria" }),
+  contrasena: z.string().optional(),
   token: z.string().optional(),
+}).superRefine((data, ctx) => {
+  // Si no se ingresó token (inicio de sesión normal), la contraseña es obligatoria
+  if (!data.token || data.token.trim() === '') {
+    if (!data.contrasena || data.contrasena.trim() === '') {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "La contraseña es obligatoria",
+        path: ["contrasena"],
+      });
+    }
+  } else {
+    // Si se ingresó token (primer inicio), el token es obligatorio
+    if (!data.token || data.token.trim() === '') {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "El token es obligatorio",
+        path: ["token"],
+      });
+    }
+  }
 });
 
 type LoginFormValues = z.infer<typeof loginSchema>;
@@ -45,12 +65,17 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
     },
   });
 
-  const onSubmit = async (data: LoginFormValues) => {
+const onSubmit = async (data: LoginFormValues) => {
     setErrorMsg(null);
     setIsLoading(true);
 
     try {
-      const response = await authService.login(data);
+      // Si es primer acceso, enviamos solo el correo y el token (sin contraseña)
+      const payload = isFirstAccess
+        ? { correo: data.correo, token: data.token }
+        : data;
+
+      const response = await authService.login(payload);
 
       if (response.requires2FA) {
         dispatch(setTempToken(response.tempToken));
@@ -101,7 +126,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
       />
 
       <Input
-        label="Contraseña"
+        label={isFirstAccess ? "Nueva Contraseña (Opcional)" : "Contraseña"}
         icon={<Lock className="w-4 h-4" />}
         type="password"
         placeholder="••••••••"

@@ -66,8 +66,13 @@ const correoAprobacion = (usuario) =>
       <p>Hola <strong>${usuario.nombre} ${usuario.apellido}</strong>,</p>
       <p>Nos alegra informarte que tu cuenta de <strong>${usuario.rol}</strong> fue
          <strong>aprobada</strong> por el administrador el ${formatearFecha()}.</p>
-      <p>Ya puedes iniciar sesión en EduConnect con tu correo y contraseña y comenzar
-         a usar la plataforma.</p>
+      <p>Para tu primer inicio de sesión, utiliza el siguiente token de activación:</p>
+      
+      <div style="background-color: #f3f4f6; border: 1px dashed #d1d5db; padding: 12px; text-align: center; font-size: 18px; font-family: monospace; font-weight: bold; color: #111827; margin: 20px 0; border-radius: 6px;">
+        ${usuario.token_recuperacion || 'N/A'}
+      </div>
+
+      <p>Selecciona la opción <em>"Es mi primer inicio de sesión (Tengo un token)"</em> en la plataforma e ingresa este código junto con tu correo.</p>
     `
   );
 
