@@ -1,10 +1,14 @@
 import { useState, useEffect } from 'react';
 import { studentApi } from '../../../shared/api/student.api';
 import { Button } from '../../../shared/ui/Button';
-import { Calendar, Clock, BookOpen, Loader2, XCircle, AlertTriangle } from 'lucide-react';
+import { Calendar, Clock, BookOpen, Loader2, XCircle, AlertTriangle, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 
-export const StudentSessions = () => {
+interface StudentSessionsProps {
+  onVerPlan?: (sesionId: number) => void;
+}
+
+export const StudentSessions = ({ onVerPlan }: StudentSessionsProps) => {
   const [sesiones, setSesiones] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<'activas' | 'historial'>('activas');
@@ -120,6 +124,18 @@ export const StudentSessions = () => {
               <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
                 <Button variant="danger" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex items-center justify-center gap-2">
                   <XCircle className="h-4 w-4" /> Cancelar
+                </Button>
+              </div>
+            )}
+
+            {sesion.estado === 'atendida' && onVerPlan && (
+              <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
+                <Button
+                  onClick={() => onVerPlan(sesion.id)}
+                  className="!bg-[#2fa582] hover:!bg-[#217d62] text-white flex items-center justify-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-lg transition-colors shadow-xs border-transparent"
+                >
+                  <FileText className="h-4 w-4" />
+                  <span>Ver Plan de Estudio</span>
                 </Button>
               </div>
             )}

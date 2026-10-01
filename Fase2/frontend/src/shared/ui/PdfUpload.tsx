@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Upload, X, FileText } from 'lucide-react';
 import { toast } from 'sonner';
 

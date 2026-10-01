@@ -6,7 +6,9 @@
 const {
   validarRecursos,
   registrarPlanEstudio,
-  obtenerPlanEstudioDetalle
+  obtenerPlanEstudioDetalle,
+  obtenerPlanesEstudioEstudiante,
+  obtenerUltimoPlanEstudioEstudiante
 } = require('../src/services/plan.estudio.service');
 const db = require('../src/config/db');
 
@@ -92,5 +94,45 @@ describe('plan.estudio.service', () => {
     expect(result.ok).toBe(false);
     expect(result.notFound).toBe(true);
     expect(result.error).toMatch(/todavía no tiene un plan/i);
+  });
+
+  // Test 6: listar planes de estudio del estudiante
+  test('obtenerPlanesEstudioEstudiante debe retornar la lista formateada de planes de estudio', async () => {
+    db.query.mockResolvedValueOnce({
+      rows: [
+        {
+          plan_id: 1,
+          sesion_id: 11,
+          fecha: '2026-07-17',
+          hora: '08:00:00',
+          materia: 'Programación',
+          estado: 'atendida',
+          tutor_nombre: 'Sofía',
+          tutor_apellido: 'Hernández',
+          especialidad: 'Programación',
+          numero_identificacion_tutor: 'TUT-002',
+          dificultades: 'Dificultad con recursión.',
+          total_recursos: 3
+        }
+      ]
+    });
+
+    const result = await obtenerPlanesEstudioEstudiante(1);
+
+    expect(result.ok).toBe(true);
+    expect(result.data).toHaveLength(1);
+    expect(result.data[0].tutor.nombre_completo).toBe('Sofía Hernández');
+    expect(result.data[0].tutor.numero_identificacion).toBe('TUT-002');
+    expect(result.data[0].total_recursos).toBe(3);
+  });
+
+  // Test 7: obtener último plan de estudio cuando no existen planes
+  test('obtenerUltimoPlanEstudioEstudiante debe retornar notFound si no hay planes', async () => {
+    db.query.mockResolvedValueOnce({ rows: [] });
+
+    const result = await obtenerUltimoPlanEstudioEstudiante(99);
+
+    expect(result.ok).toBe(false);
+    expect(result.notFound).toBe(true);
   });
 });

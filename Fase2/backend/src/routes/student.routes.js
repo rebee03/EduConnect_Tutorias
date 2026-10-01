@@ -10,6 +10,8 @@ const {
   crearSesionEstudiante,
   cancelarSesionEstudiante,
   getMisSesionesEstudiante,
+  getPlanesEstudioEstudiante,
+  getUltimoPlanEstudioEstudiante,
   getPlanEstudioSesion,
   getPlanEstudioPdf
 } = require('../controllers/student.controller');
@@ -26,10 +28,16 @@ router.post('/sesiones', verifyToken, crearSesionEstudiante);
 // 4. Cancelar sesión
 router.delete('/sesiones/:sesion_id', verifyToken, cancelarSesionEstudiante);
 
-// 5. Detalle del plan de estudio de una sesión atendida [HU-039]
+// 5. Listar todos los planes de estudio del estudiante
+router.get('/planes-estudio', verifyToken, getPlanesEstudioEstudiante);
+
+// 6. Obtener último plan de estudio del estudiante
+router.get('/plan-estudio/ultimo', verifyToken, getUltimoPlanEstudioEstudiante);
+
+// 7. Detalle del plan de estudio de una sesión atendida [HU-039]
 router.get('/sesiones/:sesion_id/plan-estudio', verifyToken, getPlanEstudioSesion);
 
-// 6. Constancia en PDF del plan de estudio [HU-040]
+// 8. Constancia en PDF del plan de estudio [HU-040]
 router.get('/sesiones/:sesion_id/plan-estudio.pdf', verifyToken, getPlanEstudioPdf);
 
 module.exports = router;

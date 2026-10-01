@@ -43,6 +43,8 @@ services:
       DB_HOST: postgres      # dentro de Docker siempre "postgres"
       DB_PORT: 5432
     volumes:
+      - ./backend:/app
+      - /app/node_modules
       - ./backend/uploads:/app/uploads
     depends_on:
       postgres:
