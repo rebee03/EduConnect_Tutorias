@@ -8,6 +8,7 @@ import { Search, MapPin, Book, Star, User, Loader2, GraduationCap, Calendar, Che
 import { studentApi, type TutorCatalogo } from '../../../shared/api/student.api';
 import { StudentSessions } from '../../../features/student/ui/StudentSessions';
 import { StudentProfile } from '../../../features/student/ui/StudentProfile';
+import { StudentStudyPlan } from '../../../features/student/ui/StudentStudyPlan';
 
 const calcularEdad = (fechaStr: string | null) => {
   if (!fechaStr) return null;
@@ -207,7 +208,8 @@ export const StudentHomePage = () => {
     }
   };
 
-  const [activeTab, setActiveTab] = useState<'explorar' | 'sesiones' | 'perfil'>('explorar');
+  const [activeTab, setActiveTab] = useState<'explorar' | 'sesiones' | 'planes' | 'perfil'>('explorar');
+  const [planSesionIdSeleccionada, setPlanSesionIdSeleccionada] = useState<number | null>(null);
 
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-8 relative">
@@ -240,10 +242,10 @@ export const StudentHomePage = () => {
         </div>
 
         {/* Sistema de Pestañas (Tabs) */}
-        <div className="flex bg-gray-200 p-1 rounded-lg mb-6 max-w-2xl mx-auto">
+        <div className="flex bg-gray-200 p-1 rounded-lg mb-6 max-w-3xl mx-auto">
           <button
             onClick={() => setActiveTab('explorar')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
+            className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
               activeTab === 'explorar' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -251,15 +253,26 @@ export const StudentHomePage = () => {
           </button>
           <button
             onClick={() => setActiveTab('sesiones')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
+            className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
               activeTab === 'sesiones' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Mis Sesiones
           </button>
           <button
+            onClick={() => {
+              setPlanSesionIdSeleccionada(null);
+              setActiveTab('planes');
+            }}
+            className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
+              activeTab === 'planes' ? 'bg-white text-[#217d62] shadow-sm font-semibold' : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Plan de Estudio
+          </button>
+          <button
             onClick={() => setActiveTab('perfil')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
+            className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
               activeTab === 'perfil' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
@@ -268,7 +281,20 @@ export const StudentHomePage = () => {
         </div>
 
         {/* Contenido Condicional basado en el Tab */}
-        {activeTab === 'sesiones' && <StudentSessions />}
+        {activeTab === 'sesiones' && (
+          <StudentSessions
+            onVerPlan={(sesionId) => {
+              setPlanSesionIdSeleccionada(sesionId);
+              setActiveTab('planes');
+            }}
+          />
+        )}
+        {activeTab === 'planes' && (
+          <StudentStudyPlan
+            initialSesionId={planSesionIdSeleccionada}
+            onExplorarTutores={() => setActiveTab('explorar')}
+          />
+        )}
         {activeTab === 'perfil' && <StudentProfile />}
         
         {activeTab === 'explorar' && (

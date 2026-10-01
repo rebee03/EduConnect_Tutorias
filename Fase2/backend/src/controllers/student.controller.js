@@ -3,7 +3,11 @@
 // =====================================================================
 
 const { validarProgramacionSesion, crearSesion, cancelarSesion } = require('../services/student.session.service');
-const { obtenerPlanEstudioDetalle } = require('../services/plan.estudio.service');
+const {
+  obtenerPlanEstudioDetalle,
+  obtenerPlanesEstudioEstudiante,
+  obtenerUltimoPlanEstudioEstudiante
+} = require('../services/plan.estudio.service');
 const { escribirConstanciaPdf } = require('../utils/planEstudioExport');
 // [HU-016] Integrante 4 — notificación por correo cuando el tutor cancela.
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
@@ -225,6 +229,7 @@ const getMisSesionesEstudiante = async (req, res) => {
 
     const query = `
       SELECT s.id, s.fecha, s.hora, s.materia, s.motivo, s.estado, s.resumen,
+             EXISTS (SELECT 1 FROM planes_estudio pe WHERE pe.sesion_id = s.id) AS tiene_plan,
              json_build_object(
                'nombre', u.nombre, 
                'apellido', u.apellido, 
@@ -243,6 +248,46 @@ const getMisSesionesEstudiante = async (req, res) => {
     return res.status(200).json(result.rows);
   } catch (error) {
     console.error('[student.controller] Error en getMisSesionesEstudiante:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * GET /api/student/planes-estudio
+ * Obtiene todos los planes de estudio registrados para las sesiones del estudiante
+ */
+const getPlanesEstudioEstudiante = async (req, res) => {
+  try {
+    const estudianteId = req.user.id;
+    const result = await obtenerPlanesEstudioEstudiante(estudianteId);
+
+    if (!result.ok) {
+      return res.status(500).json({ error: result.error });
+    }
+
+    return res.status(200).json(result.data);
+  } catch (error) {
+    console.error('[student.controller] Error en getPlanesEstudioEstudiante:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * GET /api/student/plan-estudio/ultimo
+ * Obtiene el detalle completo del último plan de estudio del estudiante
+ */
+const getUltimoPlanEstudioEstudiante = async (req, res) => {
+  try {
+    const estudianteId = req.user.id;
+    const result = await obtenerUltimoPlanEstudioEstudiante(estudianteId);
+
+    if (!result.ok) {
+      return res.status(result.notFound ? 404 : 500).json({ error: result.error });
+    }
+
+    return res.status(200).json(result.data);
+  } catch (error) {
+    console.error('[student.controller] Error en getUltimoPlanEstudioEstudiante:', error);
     return res.status(500).json({ error: 'Error interno del servidor.' });
   }
 };
@@ -301,6 +346,8 @@ module.exports = {
   crearSesionEstudiante,
   cancelarSesionEstudiante,
   getMisSesionesEstudiante,
+  getPlanesEstudioEstudiante,
+  getUltimoPlanEstudioEstudiante,
   getPlanEstudioSesion,
   getPlanEstudioPdf
 };

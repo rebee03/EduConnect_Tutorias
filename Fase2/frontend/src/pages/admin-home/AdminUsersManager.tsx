@@ -19,7 +19,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
     motivo: string;
     countdown: number;
   } | null>(null);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
     return () => {

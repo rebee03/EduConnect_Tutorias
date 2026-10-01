@@ -186,9 +186,93 @@ const obtenerPlanEstudioDetalle = async (sesionId, estudianteId) => {
   }
 };
 
+/**
+ * Obtiene todos los planes de estudio del estudiante autenticado,
+ * ordenados por fecha de sesión descendente (la más reciente primero).
+ * @param {number} estudianteId
+ * @returns {Promise<{ok: boolean, data?: any[], error?: string}>}
+ */
+const obtenerPlanesEstudioEstudiante = async (estudianteId) => {
+  try {
+    const result = await db.query(
+      `SELECT pe.id AS plan_id,
+              s.id AS sesion_id,
+              s.fecha,
+              s.hora,
+              s.materia,
+              s.estado,
+              tu.nombre AS tutor_nombre,
+              tu.apellido AS tutor_apellido,
+              t.especialidad,
+              t.numero_identificacion_tutor,
+              pe.dificultades,
+              (SELECT COUNT(*) FROM recursos_recomendados rr WHERE rr.plan_estudio_id = pe.id) AS total_recursos
+       FROM planes_estudio pe
+       JOIN sesiones s ON pe.sesion_id = s.id
+       JOIN tutores t ON s.tutor_id = t.id
+       JOIN usuarios tu ON t.usuario_id = tu.id
+       WHERE s.estudiante_id = $1
+       ORDER BY s.fecha DESC, s.hora DESC, pe.id DESC`,
+      [estudianteId]
+    );
+
+    const planes = result.rows.map(row => ({
+      plan_id: row.plan_id,
+      sesion_id: row.sesion_id,
+      fecha: formatearFecha(row.fecha),
+      hora: row.hora ? String(row.hora).slice(0, 5) : '',
+      materia: row.materia,
+      estado: row.estado,
+      tutor: {
+        nombre_completo: `${row.tutor_nombre} ${row.tutor_apellido}`,
+        especialidad: row.especialidad,
+        numero_identificacion: row.numero_identificacion_tutor
+      },
+      dificultades: row.dificultades,
+      total_recursos: parseInt(row.total_recursos, 10) || 0
+    }));
+
+    return { ok: true, data: planes };
+  } catch (error) {
+    console.error('[plan.estudio.service] Error en obtenerPlanesEstudioEstudiante:', error);
+    return { ok: false, error: 'Error al obtener los planes de estudio del estudiante.' };
+  }
+};
+
+/**
+ * Obtiene el detalle completo del último plan de estudio registrado para el estudiante.
+ * @param {number} estudianteId
+ * @returns {Promise<{ok: boolean, data?: any, error?: string, notFound?: boolean}>}
+ */
+const obtenerUltimoPlanEstudioEstudiante = async (estudianteId) => {
+  try {
+    const sesionResult = await db.query(
+      `SELECT s.id
+       FROM sesiones s
+       JOIN planes_estudio pe ON pe.sesion_id = s.id
+       WHERE s.estudiante_id = $1
+       ORDER BY s.fecha DESC, s.hora DESC, pe.id DESC
+       LIMIT 1`,
+      [estudianteId]
+    );
+
+    if (sesionResult.rows.length === 0) {
+      return { ok: false, notFound: true, error: 'No tienes planes de estudio registrados aún.' };
+    }
+
+    return await obtenerPlanEstudioDetalle(sesionResult.rows[0].id, estudianteId);
+  } catch (error) {
+    console.error('[plan.estudio.service] Error en obtenerUltimoPlanEstudioEstudiante:', error);
+    return { ok: false, error: 'Error al obtener el último plan de estudio.' };
+  }
+};
+
 module.exports = {
   TIPOS_RECURSO_VALIDOS,
   validarRecursos,
   registrarPlanEstudio,
-  obtenerPlanEstudioDetalle
+  obtenerPlanEstudioDetalle,
+  obtenerPlanesEstudioEstudiante,
+  obtenerUltimoPlanEstudioEstudiante
 };
+
