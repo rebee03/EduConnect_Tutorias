@@ -216,3 +216,21 @@ FROM plan, (VALUES
     ('Regla de la cadena explicada',   'Texto', 'Resumen escrito con ejemplos progresivos de funciones compuestas.'),
     ('Khan Academy - Regla de la cadena', 'Video', 'Videoclase de repaso con ejercicios guiados.')
 ) AS v(nombre, tipo, descripcion);
+
+-- =====================================================================
+-- CALIFICACIONES DE SESIONES — FASE 2
+-- Calificaciones asociadas a sesiones en estado 'atendida'
+-- =====================================================================
+INSERT INTO calificaciones_sesion (sesion_id, estrellas, comentario, fecha_creacion)
+SELECT s.id, v.estrellas, v.comentario, NOW()
+FROM (VALUES
+    ('ana.martinez@estudiante.edu',   'carlos.gomez@tutor.edu', 'Repaso de derivadas', 5, 'Excelente dominio del tema y paciencia al resolver las derivadas.'),
+    ('luis.ramirez@estudiante.edu',   'carlos.gomez@tutor.edu', 'Integrales definidas', 4, 'Buena sesión, quedaron claros los conceptos de integración por sustitución.'),
+    ('pedro.castillo@estudiante.edu', 'carlos.gomez@tutor.edu', 'Límites y continuidad', 5, 'Muy claro y conciso.'),
+    ('maria.gonzalez@estudiante.edu', 'laura.jimenez@tutor.edu', 'Estequiometría', 5, 'Muy recomendada la tutora.'),
+    ('andres.molina@estudiante.edu',  'roberto.diaz@tutor.edu', 'Grammar: past tenses', 4, 'Buena pronunciación y dinámicas entretenidas.')
+) AS v(est_correo, tut_correo, motivo, estrellas, comentario)
+JOIN usuarios eu ON eu.correo = v.est_correo
+JOIN usuarios tu ON tu.correo = v.tut_correo
+JOIN tutores  t  ON t.usuario_id = tu.id
+JOIN sesiones s  ON s.estudiante_id = eu.id AND s.tutor_id = t.id AND s.motivo = v.motivo AND s.estado = 'atendida';

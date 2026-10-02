@@ -26,10 +26,15 @@ const getProfile = async (req, res) => {
 
     if (usuario.rol === 'tutor') {
       const tutorQuery = `
-        SELECT numero_identificacion_tutor, especialidad, direccion_tutoria,
-               anio_inicio_tutorias, universidad_graduacion
-        FROM tutores
-        WHERE usuario_id = $1
+        SELECT t.numero_identificacion_tutor, t.especialidad, t.direccion_tutoria,
+               t.anio_inicio_tutorias, t.universidad_graduacion,
+               COALESCE(ROUND(AVG(cs.estrellas), 1), 0.0)::float AS calificacion_promedio,
+               COUNT(cs.id)::int AS total_calificaciones
+        FROM tutores t
+        LEFT JOIN sesiones s ON s.tutor_id = t.id AND s.estado = 'atendida'
+        LEFT JOIN calificaciones_sesion cs ON cs.sesion_id = s.id
+        WHERE t.usuario_id = $1
+        GROUP BY t.id
       `;
 
       const tutorResult = await db.query(tutorQuery, [userId]);
@@ -70,11 +75,18 @@ const getTutors = async (req, res) => {
         t.especialidad,
         t.direccion_tutoria,
         t.anio_inicio_tutorias,
-        t.universidad_graduacion
+        t.universidad_graduacion,
+        COALESCE(ROUND(AVG(cs.estrellas), 1), 0.0)::float AS calificacion_promedio,
+        COUNT(cs.id)::int AS total_calificaciones
       FROM usuarios AS u
       INNER JOIN tutores AS t
         ON t.usuario_id = u.id
+      LEFT JOIN sesiones AS s
+        ON s.tutor_id = t.id AND s.estado = 'atendida'
+      LEFT JOIN calificaciones_sesion AS cs
+        ON cs.sesion_id = s.id
       WHERE u.rol = 'tutor' AND u.estado_aprobacion = 'aprobado'
+      GROUP BY u.id, t.id
       ORDER BY u.nombre, u.apellido
     `;
 
@@ -83,6 +95,7 @@ const getTutors = async (req, res) => {
     return res.status(200).json({
       tutores: result.rows
     });
+
 
   } catch (error) {
     console.error('Error en getTutors:', error);

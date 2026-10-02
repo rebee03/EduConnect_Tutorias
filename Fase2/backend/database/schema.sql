@@ -143,6 +143,22 @@ CREATE TABLE recursos_recomendados (
 );
 
 -- =====================================================================
+-- 8. calificaciones_sesion (Relación 1 a 1 con sesiones atendidas)
+-- =====================================================================
+CREATE TABLE calificaciones_sesion (
+    id                SERIAL PRIMARY KEY,
+    sesion_id         INTEGER NOT NULL UNIQUE,
+    estrellas         SMALLINT NOT NULL,
+    comentario        TEXT,
+    fecha_creacion    TIMESTAMP NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_calificaciones_sesion
+        FOREIGN KEY (sesion_id) REFERENCES sesiones(id) ON DELETE CASCADE,
+    CONSTRAINT chk_calificaciones_estrellas
+        CHECK (estrellas >= 0 AND estrellas <= 5)
+);
+
+-- =====================================================================
 -- Índices de apoyo (mejoran las búsquedas más frecuentes del sistema)
 -- =====================================================================
 CREATE INDEX idx_usuarios_rol ON usuarios(rol);
@@ -153,3 +169,4 @@ CREATE INDEX idx_sesiones_tutor ON sesiones(tutor_id);
 CREATE INDEX idx_recursos_plan_estudio ON recursos_recomendados(plan_estudio_id);
 CREATE INDEX idx_sesiones_estado ON sesiones(estado);
 CREATE INDEX idx_horarios_tutor ON horarios_tutor(tutor_id);
+CREATE INDEX idx_calificaciones_sesion ON calificaciones_sesion(sesion_id);

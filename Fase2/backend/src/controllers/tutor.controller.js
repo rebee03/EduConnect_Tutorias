@@ -6,6 +6,7 @@
 const { crearHorarios, actualizarHorarios, obtenerHorarios } = require('../services/tutor.schedule.service');
 const { registrarPlanEstudio } = require('../services/plan.estudio.service');
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
+const { obtenerEstadisticasTutor } = require('../services/calificacion.service');
 const db = require('../config/db');
 
 /**
@@ -215,9 +216,19 @@ const getHistorialSesiones = async (req, res) => {
 
     const query = `
       SELECT s.id, s.fecha, s.hora, s.materia, s.motivo, s.estado, s.resumen,
-             json_build_object('nombre', u.nombre, 'apellido', u.apellido, 'correo', u.correo) as estudiante
+             json_build_object('nombre', u.nombre, 'apellido', u.apellido, 'correo', u.correo) as estudiante,
+             CASE 
+               WHEN cs.id IS NOT NULL THEN json_build_object(
+                 'id', cs.id,
+                 'estrellas', cs.estrellas,
+                 'comentario', cs.comentario,
+                 'fecha_creacion', cs.fecha_creacion
+               )
+               ELSE NULL
+             END as calificacion
       FROM sesiones s
       JOIN usuarios u ON s.estudiante_id = u.id
+      LEFT JOIN calificaciones_sesion cs ON cs.sesion_id = s.id
       WHERE s.tutor_id = $1 AND s.estado != 'pendiente'
       ORDER BY s.fecha DESC, s.hora DESC
     `;
@@ -230,6 +241,26 @@ const getHistorialSesiones = async (req, res) => {
   }
 };
 
+/**
+ * GET /api/tutor/estadisticas
+ * Obtener estadísticas globales y calificaciones del tutor autenticado
+ */
+const getEstadisticasTutor = async (req, res) => {
+  try {
+    const tutorId = req.tutorId;
+    const result = await obtenerEstadisticasTutor(tutorId);
+
+    if (!result.ok) {
+      return res.status(500).json({ error: result.error });
+    }
+
+    return res.status(200).json(result.data);
+  } catch (error) {
+    console.error('[tutor.controller] Error en getEstadisticasTutor:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
 module.exports = {
   setHorarios,
   updateHorarios,
@@ -237,5 +268,6 @@ module.exports = {
   getSesionesPendientes,
   atenderSesion,
   cancelarSesionTutor,
-  getHistorialSesiones
+  getHistorialSesiones,
+  getEstadisticasTutor
 };

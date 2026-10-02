@@ -138,10 +138,8 @@ const materiasMasDemanda = async ({ desde = null, hasta = null } = {}) => {
 };
 
 /**
- * [HU-022 / RF-025] Rendimiento por tutor: atendidas, canceladas y % de
- * cancelación. La "calificación promedio" del RF-025 queda fuera de la
- * Fase 1 mientras no exista columna ni flujo de calificación (pendiente
- * de decisión con el PO / Integrante 6).
+ * [HU-022 / RF-025] Rendimiento por tutor: atendidas, canceladas, % de
+ * cancelación, calificación promedio y total de calificaciones (Fase 2).
  * @param {{desde?: string, hasta?: string}} rango
  */
 const rendimientoPorTutor = async ({ desde = null, hasta = null } = {}) => {
@@ -151,20 +149,24 @@ const rendimientoPorTutor = async ({ desde = null, hasta = null } = {}) => {
       SELECT
         t.id                          AS tutor_id,
         u.nombre || ' ' || u.apellido AS tutor,
-        COUNT(*) FILTER (WHERE s.estado = 'atendida')                                   AS atendidas,
-        COUNT(*) FILTER (WHERE s.estado IN ('cancelada_tutor','cancelada_estudiante'))  AS canceladas,
-        COUNT(*) FILTER (WHERE s.estado = 'cancelada_tutor')                            AS canceladas_por_tutor,
+        COUNT(DISTINCT s.id) FILTER (WHERE s.estado = 'atendida')                                  AS atendidas,
+        COUNT(DISTINCT s.id) FILTER (WHERE s.estado IN ('cancelada_tutor','cancelada_estudiante')) AS canceladas,
+        COUNT(DISTINCT s.id) FILTER (WHERE s.estado = 'cancelada_tutor')                           AS canceladas_por_tutor,
         ROUND(
-          100.0 * COUNT(*) FILTER (WHERE s.estado IN ('cancelada_tutor','cancelada_estudiante'))
-          / NULLIF(COUNT(*) FILTER (WHERE s.estado IN ('atendida','cancelada_tutor','cancelada_estudiante')), 0),
+          100.0 * COUNT(DISTINCT s.id) FILTER (WHERE s.estado IN ('cancelada_tutor','cancelada_estudiante'))
+          / NULLIF(COUNT(DISTINCT s.id) FILTER (WHERE s.estado IN ('atendida','cancelada_tutor','cancelada_estudiante')), 0),
           1
-        ) AS porcentaje_cancelacion
+        ) AS porcentaje_cancelacion,
+        COALESCE(ROUND(AVG(cs.estrellas), 1), 0.0)                                                 AS calificacion_promedio,
+        COUNT(cs.id)                                                                               AS total_calificaciones
       FROM tutores t
       JOIN usuarios u ON u.id = t.usuario_id
       LEFT JOIN sesiones s
         ON s.tutor_id = t.id
        AND ($1::date IS NULL OR s.fecha >= $1::date)
        AND ($2::date IS NULL OR s.fecha <= $2::date)
+      LEFT JOIN calificaciones_sesion cs
+        ON cs.sesion_id = s.id
       GROUP BY t.id, u.nombre, u.apellido
       ORDER BY atendidas DESC, tutor ASC
       `,
@@ -180,6 +182,8 @@ const rendimientoPorTutor = async ({ desde = null, hasta = null } = {}) => {
         canceladas: nInt(r.canceladas),
         canceladas_por_tutor: nInt(r.canceladas_por_tutor),
         porcentaje_cancelacion: nFloat(r.porcentaje_cancelacion),
+        calificacion_promedio: nFloat(r.calificacion_promedio),
+        total_calificaciones: nInt(r.total_calificaciones),
       })),
     };
   } catch (error) {
