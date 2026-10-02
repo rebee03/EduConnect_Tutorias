@@ -217,6 +217,75 @@ FROM plan, (VALUES
     ('Khan Academy - Regla de la cadena', 'Video', 'Videoclase de repaso con ejercicios guiados.')
 ) AS v(nombre, tipo, descripcion);
 
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'carlos.gomez@tutor.edu'
+      AND eu.correo = 'luis.ramirez@estudiante.edu'
+      AND s.motivo = 'Integrales definidas'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Dudas al aplicar el cambio de variable y determinar los nuevos límites de integración.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Integración por sustitución paso a paso', 'Texto', 'Guía en PDF con ejemplos resueltos de integrales definidas.'),
+    ('Canal Math2Me - Integrales Definidas',    'Video', 'Explicación detallada con 4 ejercicios clave.')
+) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'sofia.hernandez@tutor.edu'
+      AND eu.correo = 'luis.ramirez@estudiante.edu'
+      AND s.motivo = 'Estructuras de datos: listas enlazadas'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Manejo de punteros al insertar y eliminar nodos en listas enlazadas simples.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Visualizador de Listas Enlazadas (VisuAlgo)', 'Enlace', 'Animación interactiva de inserción y borrado de nodos.'),
+    ('Guía práctica de Listas en Java',            'PDF',    'Código fuente comentado con implementación completa.')
+) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'laura.jimenez@tutor.edu'
+      AND eu.correo = 'maria.gonzalez@estudiante.edu'
+      AND s.motivo = 'Estequiometría'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Cálculo de reactivo limitante y rendimiento porcentual de una reacción química.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Reactivo Limitante Explicado', 'Video', 'Video explicativo con analogías cotidianas y problemas resueltos.'),
+    ('Tabla de Pesos Moleculares y Fórmulas', 'PDF', 'Documento de referencia rápida.')
+) AS v(nombre, tipo, descripcion);
+
 -- =====================================================================
 -- CALIFICACIONES DE SESIONES — FASE 2
 -- Calificaciones asociadas a sesiones en estado 'atendida'

@@ -235,6 +235,7 @@ const getMisSesionesEstudiante = async (req, res) => {
                'nombre', u.nombre, 
                'apellido', u.apellido, 
                'correo', u.correo,
+               'foto_url', u.foto_url,
                'especialidad', t.especialidad,
                'direccion_tutoria', t.direccion_tutoria
              ) as tutor,
