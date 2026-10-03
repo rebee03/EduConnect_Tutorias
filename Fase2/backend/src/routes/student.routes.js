@@ -13,7 +13,8 @@ const {
   getPlanesEstudioEstudiante,
   getUltimoPlanEstudioEstudiante,
   getPlanEstudioSesion,
-  getPlanEstudioPdf
+  getPlanEstudioPdf,
+  calificarSesionEstudiante
 } = require('../controllers/student.controller');
 
 // 1. Obtener disponibilidad de un tutor
@@ -40,4 +41,8 @@ router.get('/sesiones/:sesion_id/plan-estudio', verifyToken, getPlanEstudioSesio
 // 8. Constancia en PDF del plan de estudio [HU-040]
 router.get('/sesiones/:sesion_id/plan-estudio.pdf', verifyToken, getPlanEstudioPdf);
 
+// 9. Calificar una sesión atendida (Fase 2)
+router.post('/sesiones/:sesion_id/calificar', verifyToken, calificarSesionEstudiante);
+
 module.exports = router;
+

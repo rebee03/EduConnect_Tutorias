@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -42,21 +42,33 @@ export const StudentHomePage = () => {
   const [fGenero, setFGenero] = useState('');
   const [fEdad, setFEdad] = useState('');
 
+  const [activeTab, setActiveTab] = useState<'explorar' | 'sesiones' | 'planes' | 'perfil'>('explorar');
+  const [planSesionIdSeleccionada, setPlanSesionIdSeleccionada] = useState<number | null>(null);
+
   const user = useSelector((state: any) => state.session.user);
 
-  useEffect(() => {
-    const cargarTutores = async () => {
-      try {
-        const data = await studentApi.obtenerTutores();
-        setTutores(data);
-      } catch (error) {
-        toast.error('Error al cargar el catálogo de tutores');
-      } finally {
-        setLoading(false);
-      }
-    };
-    cargarTutores();
+  const cargarTutores = useCallback(async (silencioso = false) => {
+    try {
+      if (!silencioso) setLoading(true);
+      const data = await studentApi.obtenerTutores();
+      setTutores(data);
+    } catch {
+      toast.error('Error al cargar el catálogo de tutores');
+    } finally {
+      if (!silencioso) setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    cargarTutores();
+  }, [cargarTutores]);
+
+  // Refrescar automáticamente catálogo cuando el estudiante regresa a 'explorar'
+  useEffect(() => {
+    if (activeTab === 'explorar') {
+      cargarTutores(true);
+    }
+  }, [activeTab, cargarTutores]);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -208,9 +220,6 @@ export const StudentHomePage = () => {
     }
   };
 
-  const [activeTab, setActiveTab] = useState<'explorar' | 'sesiones' | 'planes' | 'perfil'>('explorar');
-  const [planSesionIdSeleccionada, setPlanSesionIdSeleccionada] = useState<number | null>(null);
-
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-8 relative">
       <div className="max-w-7xl mx-auto">
@@ -246,7 +255,7 @@ export const StudentHomePage = () => {
           <button
             onClick={() => setActiveTab('explorar')}
             className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
-              activeTab === 'explorar' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'explorar' ? 'bg-white text-[#217d62] shadow-sm font-semibold' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Explorar Tutores
@@ -254,7 +263,7 @@ export const StudentHomePage = () => {
           <button
             onClick={() => setActiveTab('sesiones')}
             className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
-              activeTab === 'sesiones' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'sesiones' ? 'bg-white text-[#217d62] shadow-sm font-semibold' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Mis Sesiones
@@ -273,7 +282,7 @@ export const StudentHomePage = () => {
           <button
             onClick={() => setActiveTab('perfil')}
             className={`flex-1 text-sm py-2 px-3 rounded-md font-medium transition-colors ${
-              activeTab === 'perfil' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              activeTab === 'perfil' ? 'bg-white text-[#217d62] shadow-sm font-semibold' : 'text-gray-600 hover:text-gray-900'
             }`}
           >
             Mi Perfil
@@ -287,6 +296,7 @@ export const StudentHomePage = () => {
               setPlanSesionIdSeleccionada(sesionId);
               setActiveTab('planes');
             }}
+            onCalificacionRealizada={() => cargarTutores(true)}
           />
         )}
         {activeTab === 'planes' && (
@@ -356,7 +366,21 @@ export const StudentHomePage = () => {
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
                   <h3 className="text-lg font-bold text-gray-900 mb-1">{tutor.nombre} {tutor.apellido}</h3>
-                  <div className="space-y-2 text-sm text-gray-600 flex-1 mt-3">
+                  
+                  {/* Calificación y Estadísticas Globales del Tutor (Fase 2) */}
+                  <div className="flex items-center gap-1.5 mb-2">
+                    <div className="flex items-center">
+                      <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
+                      <span className="ml-1 text-sm font-bold text-gray-800">
+                        {Number(tutor.calificacion_promedio) > 0 ? Number(tutor.calificacion_promedio).toFixed(1) : 'Nuevo'}
+                      </span>
+                    </div>
+                    <span className="text-xs text-gray-500">
+                      ({tutor.total_calificaciones || 0} {tutor.total_calificaciones === 1 ? 'reseña' : 'reseñas'})
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 text-sm text-gray-600 flex-1 mt-1">
                     <p className="flex items-center gap-2"><Book className="h-4 w-4 text-blue-600 shrink-0" /> {tutor.especialidad}</p>
                     <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-red-500 shrink-0" /> {tutor.direccion_tutoria}</p>
                     {tutor.universidad_graduacion && (

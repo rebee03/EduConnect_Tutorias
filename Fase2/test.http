@@ -1,6 +1,73 @@
+### 1. Solicitar token
 POST http://127.0.0.1:4000/api/auth/solicitar-token
 Content-Type: application/json
 
 {
   "email": "estudiante@educonnect.edu"
 }
+
+### 2. Iniciar sesión como Estudiante (Ana Martínez)
+# @name loginEstudiante
+POST http://127.0.0.1:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "ana.martinez@estudiante.edu",
+  "contrasena": "Test1234!"
+}
+
+### 3. Obtener sesiones del estudiante (incluye objeto calificacion)
+GET http://127.0.0.1:4000/api/student/sesiones
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+
+### 4. Calificar una sesión atendida (Éxito - 0 a 5 estrellas y comentario opcional)
+POST http://127.0.0.1:4000/api/student/sesiones/5/calificar
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+Content-Type: application/json
+
+{
+  "estrellas": 5,
+  "comentario": "Excelente explicación de cálculo diferencial."
+}
+
+### 5. Intento de calificar sesión pendiente (Debe fallar con 400)
+POST http://127.0.0.1:4000/api/student/sesiones/25/calificar
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+Content-Type: application/json
+
+{
+  "estrellas": 4,
+  "comentario": "Intento inválido en sesión pendiente"
+}
+
+### 6. Intento de calificar sesión cancelada (Debe fallar con 400)
+POST http://127.0.0.1:4000/api/student/sesiones/9/calificar
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+Content-Type: application/json
+
+{
+  "estrellas": 3,
+  "comentario": "Intento inválido en sesión cancelada"
+}
+
+### 7. Consultar catálogo de tutores (muestra promedio y total de calificaciones)
+GET http://127.0.0.1:4000/api/users/tutores
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+
+### 8. Iniciar sesión como Tutor (Carlos Gómez)
+# @name loginTutor
+POST http://127.0.0.1:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "carlos.gomez@tutor.edu",
+  "contrasena": "Test1234!"
+}
+
+### 9. Obtener estadísticas globales del tutor
+GET http://127.0.0.1:4000/api/tutor/estadisticas
+Authorization: Bearer {{loginTutor.response.body.token}}
+
+### 10. Obtener historial de sesiones del tutor con calificaciones
+GET http://127.0.0.1:4000/api/tutor/sesiones/historial
+Authorization: Bearer {{loginTutor.response.body.token}}

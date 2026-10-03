@@ -19,7 +19,6 @@ import {
   Download,
   Loader2,
   ExternalLink,
-  Sparkles,
   BookMarked,
   Filter
 } from 'lucide-react';
@@ -115,8 +114,9 @@ export const StudentStudyPlan = ({ initialSesionId, onExplorarTutores }: Student
       setLoadingDetalle(true);
       const data = await studentApi.obtenerPlanEstudioSesion(sesionId);
       setPlanActivo(data);
-    } catch (error) {
-      toast.error('No se pudo obtener el detalle del plan de estudio');
+    } catch (error: any) {
+      const mensaje = error?.response?.data?.error || 'No se pudo obtener el detalle del plan de estudio';
+      toast.error(mensaje);
     } finally {
       setLoadingDetalle(false);
     }
