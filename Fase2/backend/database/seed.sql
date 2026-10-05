@@ -303,3 +303,24 @@ JOIN usuarios eu ON eu.correo = v.est_correo
 JOIN usuarios tu ON tu.correo = v.tut_correo
 JOIN tutores  t  ON t.usuario_id = tu.id
 JOIN sesiones s  ON s.estudiante_id = eu.id AND s.tutor_id = t.id AND s.motivo = v.motivo AND s.estado = 'atendida';
+
+-- =====================================================================
+-- REPORTES / DENUNCIAS DE TUTORES — FASE 2
+-- Denuncias asociadas a sesiones en estado 'atendida'
+-- =====================================================================
+INSERT INTO reportes_tutores (sesion_id, estudiante_id, tutor_id, categoria, motivo_detalle, estado, fecha_creacion)
+SELECT s.id, eu.id, t.id, v.categoria, v.motivo_detalle, v.estado, NOW() - INTERVAL '1 day'
+FROM (VALUES
+    (
+        'maria.gonzalez@estudiante.edu',
+        'laura.jimenez@tutor.edu',
+        'Reacciones ácido-base',
+        'Incumplimiento de horario o asistencia',
+        'La tutora ingresó con más de 20 minutos de retraso a la videollamada y finalizó la sesión antes de tiempo sin cubrir los puntos acordados.',
+        'pendiente'
+    )
+) AS v(est_correo, tut_correo, motivo, categoria, motivo_detalle, estado)
+JOIN usuarios eu ON eu.correo = v.est_correo
+JOIN usuarios tu ON tu.correo = v.tut_correo
+JOIN tutores  t  ON t.usuario_id = tu.id
+JOIN sesiones s  ON s.estudiante_id = eu.id AND s.tutor_id = t.id AND s.motivo = v.motivo AND s.estado = 'atendida';

@@ -6,6 +6,8 @@
 -- =====================================================================
 
 -- Limpieza (útil en desarrollo; quitar o comentar en producción)
+-- DROP TABLE IF EXISTS reportes_tutores CASCADE;
+-- DROP TABLE IF EXISTS calificaciones_sesion CASCADE;
 -- DROP TABLE IF EXISTS recursos_recomendados CASCADE;
 -- DROP TABLE IF EXISTS planes_estudio CASCADE;
 -- DROP TABLE IF EXISTS sesiones CASCADE;
@@ -159,6 +161,46 @@ CREATE TABLE calificaciones_sesion (
 );
 
 -- =====================================================================
+-- 9. reportes_tutores (Denuncias de estudiantes hacia tutores)
+-- Relación 1 a 1 con sesiones atendidas (un reporte por sesión)
+-- =====================================================================
+CREATE TABLE reportes_tutores (
+    id                    SERIAL PRIMARY KEY,
+    sesion_id             INTEGER NOT NULL UNIQUE,
+    estudiante_id         INTEGER NOT NULL,
+    tutor_id              INTEGER NOT NULL,
+    categoria             VARCHAR(100) NOT NULL,
+    motivo_detalle        TEXT NOT NULL,
+    estado                VARCHAR(30) NOT NULL DEFAULT 'pendiente',
+    resolucion_admin      TEXT,
+    accion_tomada         VARCHAR(50),
+    administrador_id      INTEGER,
+    fecha_resolucion      TIMESTAMP,
+    fecha_creacion        TIMESTAMP NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_reportes_sesion
+        FOREIGN KEY (sesion_id) REFERENCES sesiones(id) ON DELETE CASCADE,
+    CONSTRAINT fk_reportes_estudiante
+        FOREIGN KEY (estudiante_id) REFERENCES usuarios(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_reportes_tutor
+        FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_reportes_admin
+        FOREIGN KEY (administrador_id) REFERENCES usuarios(id) ON DELETE SET NULL,
+
+    CONSTRAINT chk_reportes_categoria
+        CHECK (categoria IN (
+            'Ética y profesionalismo',
+            'Negligencia académica',
+            'Abuso y conducta inapropiada',
+            'Falsificación de información',
+            'Incumplimiento de horario o asistencia'
+        )),
+
+    CONSTRAINT chk_reportes_estado
+        CHECK (estado IN ('pendiente', 'en_revision', 'resuelto', 'desestimado'))
+);
+
+-- =====================================================================
 -- Índices de apoyo (mejoran las búsquedas más frecuentes del sistema)
 -- =====================================================================
 CREATE INDEX idx_usuarios_rol ON usuarios(rol);
@@ -170,3 +212,7 @@ CREATE INDEX idx_recursos_plan_estudio ON recursos_recomendados(plan_estudio_id)
 CREATE INDEX idx_sesiones_estado ON sesiones(estado);
 CREATE INDEX idx_horarios_tutor ON horarios_tutor(tutor_id);
 CREATE INDEX idx_calificaciones_sesion ON calificaciones_sesion(sesion_id);
+CREATE INDEX idx_reportes_tutores_sesion ON reportes_tutores(sesion_id);
+CREATE INDEX idx_reportes_tutores_tutor ON reportes_tutores(tutor_id);
+CREATE INDEX idx_reportes_tutores_estudiante ON reportes_tutores(estudiante_id);
+CREATE INDEX idx_reportes_tutores_estado ON reportes_tutores(estado);

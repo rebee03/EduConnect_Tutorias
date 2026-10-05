@@ -5,6 +5,11 @@ const {
   enviarCorreoRechazo,
   enviarCorreoBaja,
 } = require('../services/notificacionesCuenta.service');
+const {
+  obtenerReportesAdmin,
+  obtenerDetalleReporte,
+  resolverReporteTutor,
+} = require('../services/reporteTutor.service');
 // =====================================================================
 // Controlador de gestión de cuentas por el administrador.
 // Alcance de este módulo (Integrante 4, Sprint 1): cambiar el estado de
@@ -190,6 +195,77 @@ const darDeBajaUsuario = async (req, res) => {
     console.error('Error en darDeBajaUsuario:', error);
     return res.status(500).json({ error: 'Error interno al dar de baja la cuenta.' });
   }
+// ---------------------------------------------------------------------
+// GET /api/admin/reportes-tutores
+// Listado de reportes de tutores para el panel de administración
+// ---------------------------------------------------------------------
+const listarReportesTutores = async (req, res) => {
+  try {
+    const { estado, limit, offset } = req.query;
+    const result = await obtenerReportesAdmin({ estado, limit, offset });
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 500).json({ error: result.error });
+    }
+
+    return res.status(200).json(result.data);
+  } catch (error) {
+    console.error('Error en listarReportesTutores:', error);
+    return res.status(500).json({ error: 'Error interno al consultar los reportes.' });
+  }
+};
+
+// ---------------------------------------------------------------------
+// GET /api/admin/reportes-tutores/:id
+// Detalle de un reporte específico
+// ---------------------------------------------------------------------
+const obtenerDetalleReporteAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await obtenerDetalleReporte(id);
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 404).json({ error: result.error });
+    }
+
+    return res.status(200).json(result.data);
+  } catch (error) {
+    console.error('Error en obtenerDetalleReporteAdmin:', error);
+    return res.status(500).json({ error: 'Error interno al consultar el reporte.' });
+  }
+};
+
+// ---------------------------------------------------------------------
+// PATCH /api/admin/reportes-tutores/:id/resolver
+// Resolución de reporte y aplicación de sanciones (ej. dar de baja al tutor)
+// ---------------------------------------------------------------------
+const resolverReporteTutorAdmin = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { estado, resolucion_admin, accion, motivo_baja } = req.body;
+    const administradorId = req.user.id;
+
+    const result = await resolverReporteTutor({
+      reporteId: id,
+      administradorId,
+      nuevoEstado: estado,
+      resolucionAdmin: resolucion_admin,
+      accion,
+      motivoBaja: motivo_baja
+    });
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+
+    return res.status(200).json({
+      message: 'Reporte procesado exitosamente.',
+      data: result.data
+    });
+  } catch (error) {
+    console.error('Error en resolverReporteTutorAdmin:', error);
+    return res.status(500).json({ error: 'Error interno al resolver el reporte.' });
+  }
 };
 
 module.exports = {
@@ -197,4 +273,7 @@ module.exports = {
   aprobarUsuario,
   rechazarUsuario,
   darDeBajaUsuario,
+  listarReportesTutores,
+  obtenerDetalleReporteAdmin,
+  resolverReporteTutorAdmin,
 };
