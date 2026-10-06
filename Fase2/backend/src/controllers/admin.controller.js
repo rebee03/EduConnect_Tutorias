@@ -6,21 +6,20 @@ const {
   enviarCorreoBaja,
 } = require('../services/notificacionesCuenta.service');
 const {
-  obtenerReportesAdmin,
-  obtenerDetalleReporte,
-  resolverReporteTutor,
-} = require('../services/reporteTutor.service');
+  obtenerUsuarioDetalle,
+  actualizarPerfil,
+  buscarUsuarios,
+} = require('../services/admin.service');
+
 // =====================================================================
 // Controlador de gestión de cuentas por el administrador.
-// Alcance de este módulo (Integrante 4, Sprint 1): cambiar el estado de
-// la cuenta y disparar el correo de notificación correspondiente.
-// La vista/listado completo del Módulo Administrador corresponde a otra
-// tarjeta del backlog.
+// Alcance: cambiar estado, ver detalles, editar perfiles, buscar/filtrar
 // =====================================================================
 
 const CAMPOS_USUARIO = 'id, nombre, apellido, correo, rol, estado_aprobacion';
 const ESTADOS_VALIDOS = ['pendiente', 'aprobado', 'rechazado', 'inactivo'];
 
+// Función auxiliar para validar que no sea admin
 const obtenerUsuarioGestionable = async (id) => {
   const { rows } = await db.query(
     `SELECT ${CAMPOS_USUARIO} FROM usuarios WHERE id = $1`,
@@ -29,10 +28,45 @@ const obtenerUsuarioGestionable = async (id) => {
   return rows[0] || null;
 };
 
-// ---------------------------------------------------------------------
+// =====================================================================
+// GET /api/admin/usuarios
+// Búsqueda, filtrado y listado paginado
+// Query params: nombre, rol, estado, carnet_id, limit, offset
+// =====================================================================
+const listarUsuarios = async (req, res) => {
+  try {
+    const { nombre, rol, estado, carnet_id, limit, offset } = req.query;
+
+    const resultado = await buscarUsuarios({
+      nombre: nombre || '',
+      rol,
+      estado,
+      carnet_id,
+      limit: limit || 10,
+      offset: offset || 0,
+    });
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json({
+      total: resultado.total,
+      limit: resultado.limit,
+      offset: resultado.offset,
+      usuarios: resultado.usuarios,
+    });
+  } catch (error) {
+    console.error('Error en listarUsuarios:', error);
+    return res.status(500).json({ error: 'Error interno al listar las cuentas.' });
+  }
+};
+
+// =====================================================================
 // GET /api/admin/usuarios?estado=pendiente
-// Listado de cuentas por estado (por defecto, solicitudes pendientes).
-// ---------------------------------------------------------------------
+// DEPRECADO: Mantener para backwards compatibility
+// Redirige a listarUsuarios con estado=pendiente
+// =====================================================================
 const listarUsuariosPorEstado = async (req, res) => {
   try {
     const estado = req.query.estado || 'pendiente';
@@ -58,9 +92,68 @@ const listarUsuariosPorEstado = async (req, res) => {
   }
 };
 
-// ---------------------------------------------------------------------
+// =====================================================================
+// GET /api/admin/usuarios/:id
+// Obtener detalle completo de un usuario
+// =====================================================================
+const obtenerUsuario = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Validar que sea número
+    if (isNaN(id)) {
+      return res.status(400).json({ error: 'ID de usuario inválido.' });
+    }
+
+    const usuario = await obtenerUsuarioDetalle(id);
+
+    if (!usuario) {
+      return res.status(404).json({ error: 'Usuario no encontrado.' });
+    }
+
+    if (usuario.rol === 'administrador') {
+      return res.status(403).json({ error: 'No se pueden ver detalles de cuentas de administrador.' });
+    }
+
+    return res.status(200).json(usuario);
+  } catch (error) {
+    console.error('Error en obtenerUsuario:', error);
+    return res.status(500).json({ error: 'Error interno al obtener el usuario.' });
+  }
+};
+
+// =====================================================================
+// PATCH /api/admin/usuarios/:id
+// Editar perfil de un usuario (nombre, apellido, teléfono, etc.)
+// =====================================================================
+const editarUsuario = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Validar que sea número
+    if (isNaN(id)) {
+      return res.status(400).json({ error: 'ID de usuario inválido.' });
+    }
+
+    const resultado = await actualizarPerfil(id, req.body);
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json({
+      message: 'Perfil actualizado correctamente.',
+      usuario: resultado.usuario,
+    });
+  } catch (error) {
+    console.error('Error en editarUsuario:', error);
+    return res.status(500).json({ error: 'Error interno al editar el usuario.' });
+  }
+};
+
+// =====================================================================
 // PATCH /api/admin/usuarios/:id/aprobar
-// ---------------------------------------------------------------------
+// =====================================================================
 const aprobarUsuario = async (req, res) => {
   try {
     const { id } = req.params;
@@ -78,11 +171,9 @@ const aprobarUsuario = async (req, res) => {
       });
     }
 
-    // 1. Generar el token único de primer acceso y su expiración (ej. 24 horas)
     const tokenActivacion = crypto.randomBytes(32).toString('hex');
     const tokenExpiracion = new Date(Date.now() + 24 * 60 * 60 * 1000);
 
-    // 2. Actualizar el estado, el token y la fecha de expiración en la BD
     const { rows } = await db.query(
       `UPDATE usuarios 
        SET estado_aprobacion = 'aprobado',
@@ -94,7 +185,6 @@ const aprobarUsuario = async (req, res) => {
     );
     const actualizado = rows[0];
 
-    // 3. Enviar el correo pasando los datos del usuario (incluyendo el token)
     const correo = await enviarCorreoAprobacion(actualizado);
 
     return res.status(200).json({
@@ -108,9 +198,9 @@ const aprobarUsuario = async (req, res) => {
   }
 };
 
-// ---------------------------------------------------------------------
-// PATCH /api/admin/usuarios/:id/rechazar   body: { motivo }
-// ---------------------------------------------------------------------
+// =====================================================================
+// PATCH /api/admin/usuarios/:id/rechazar
+// =====================================================================
 const rechazarUsuario = async (req, res) => {
   try {
     const { id } = req.params;
@@ -154,10 +244,9 @@ const rechazarUsuario = async (req, res) => {
   }
 };
 
-// ---------------------------------------------------------------------
-// PATCH /api/admin/usuarios/:id/baja   body: { motivo? }
-// Da de baja una cuenta activa (aprobado -> inactivo).
-// ---------------------------------------------------------------------
+// =====================================================================
+// PATCH /api/admin/usuarios/:id/baja
+// =====================================================================
 const darDeBajaUsuario = async (req, res) => {
   try {
     const { id } = req.params;
@@ -197,85 +286,12 @@ const darDeBajaUsuario = async (req, res) => {
   }
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes-tutores
-// Listado de reportes de tutores para el panel de administración
-// ---------------------------------------------------------------------
-const listarReportesTutores = async (req, res) => {
-  try {
-    const { estado, limit, offset } = req.query;
-    const result = await obtenerReportesAdmin({ estado, limit, offset });
-
-    if (!result.ok) {
-      return res.status(result.statusCode || 500).json({ error: result.error });
-    }
-
-    return res.status(200).json(result.data);
-  } catch (error) {
-    console.error('Error en listarReportesTutores:', error);
-    return res.status(500).json({ error: 'Error interno al consultar los reportes.' });
-  }
-};
-
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes-tutores/:id
-// Detalle de un reporte específico
-// ---------------------------------------------------------------------
-const obtenerDetalleReporteAdmin = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const result = await obtenerDetalleReporte(id);
-
-    if (!result.ok) {
-      return res.status(result.statusCode || 404).json({ error: result.error });
-    }
-
-    return res.status(200).json(result.data);
-  } catch (error) {
-    console.error('Error en obtenerDetalleReporteAdmin:', error);
-    return res.status(500).json({ error: 'Error interno al consultar el reporte.' });
-  }
-};
-
-// ---------------------------------------------------------------------
-// PATCH /api/admin/reportes-tutores/:id/resolver
-// Resolución de reporte y aplicación de sanciones (ej. dar de baja al tutor)
-// ---------------------------------------------------------------------
-const resolverReporteTutorAdmin = async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { estado, resolucion_admin, accion, motivo_baja } = req.body;
-    const administradorId = req.user.id;
-
-    const result = await resolverReporteTutor({
-      reporteId: id,
-      administradorId,
-      nuevoEstado: estado,
-      resolucionAdmin: resolucion_admin,
-      accion,
-      motivoBaja: motivo_baja
-    });
-
-    if (!result.ok) {
-      return res.status(result.statusCode || 400).json({ error: result.error });
-    }
-
-    return res.status(200).json({
-      message: 'Reporte procesado exitosamente.',
-      data: result.data
-    });
-  } catch (error) {
-    console.error('Error en resolverReporteTutorAdmin:', error);
-    return res.status(500).json({ error: 'Error interno al resolver el reporte.' });
-  }
-};
-
 module.exports = {
+  listarUsuarios,
   listarUsuariosPorEstado,
+  obtenerUsuario,
+  editarUsuario,
   aprobarUsuario,
   rechazarUsuario,
   darDeBajaUsuario,
-  listarReportesTutores,
-  obtenerDetalleReporteAdmin,
-  resolverReporteTutorAdmin,
 };

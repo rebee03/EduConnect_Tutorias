@@ -6,6 +6,12 @@ export interface UsuarioAdmin {
   carnet_id?: string;
   rol: 'estudiante' | 'tutor';
   estado_aprobacion: 'pendiente' | 'aprobado' | 'rechazado' | 'inactivo';
+  telefono?: string;
+  direccion?: string;
+  fecha_nacimiento?: string;
+  genero?: string;
+  foto_url?: string;
+  documento_pdf_url?: string;
   fecha_registro?: string;
 }
 
@@ -27,6 +33,22 @@ export interface SesionReporte {
   resumen: string;
 }
 
+export interface BuscarFiltros {
+  nombre?: string;
+  rol?: 'estudiante' | 'tutor';
+  estado?: 'pendiente' | 'aprobado' | 'rechazado' | 'inactivo';
+  carnet_id?: string;
+  limit?: number;
+  offset?: number;
+}
+
+export interface BuscarResultado {
+  total: number;
+  limit: number;
+  offset: number;
+  usuarios: UsuarioAdmin[];
+}
+
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:4000/api';
 
 const getAuthHeaders = () => ({
@@ -35,6 +57,9 @@ const getAuthHeaders = () => ({
 });
 
 export const adminApi = {
+  // =====================================================================
+  // Métodos existentes (mantener como están)
+  // =====================================================================
   listarUsuariosPorEstado: async (estado: string): Promise<UsuarioAdmin[]> => {
     const res = await fetch(`${API_URL}/admin/usuarios?estado=${estado}`, {
       headers: getAuthHeaders(),
@@ -123,5 +148,64 @@ export const adminApi = {
     link.click();
     document.body.removeChild(link);
     window.URL.revokeObjectURL(downloadUrl);
+  },
+
+  // =====================================================================
+  // NUEVOS MÉTODOS - Sprint 1 (Ver/Editar Usuarios)
+  // =====================================================================
+
+  /**
+   * GET /api/admin/usuarios/:id
+   * Obtener detalle completo de un usuario
+   */
+  obtenerUsuario: async (id: number): Promise<UsuarioAdmin> => {
+    const res = await fetch(`${API_URL}/admin/usuarios/${id}`, {
+      headers: getAuthHeaders(),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error al obtener usuario');
+    return data;
+  },
+
+  /**
+   * PATCH /api/admin/usuarios/:id
+   * Editar perfil de un usuario (nombre, apellido, teléfono, dirección, etc.)
+   */
+  editarUsuario: async (id: number, datos: Partial<UsuarioAdmin>): Promise<UsuarioAdmin> => {
+    const res = await fetch(`${API_URL}/admin/usuarios/${id}`, {
+      method: 'PATCH',
+      headers: getAuthHeaders(),
+      body: JSON.stringify(datos),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error al editar usuario');
+    return data.usuario;
+  },
+
+  /**
+   * GET /api/admin/usuarios?nombre=...&rol=...&estado=...&carnet_id=...&limit=10&offset=0
+   * Búsqueda y filtrado de usuarios con paginación
+   */
+  buscarUsuarios: async (filtros: BuscarFiltros = {}): Promise<BuscarResultado> => {
+    const params = new URLSearchParams();
+    
+    if (filtros.nombre) params.append('nombre', filtros.nombre);
+    if (filtros.rol) params.append('rol', filtros.rol);
+    if (filtros.estado) params.append('estado', filtros.estado);
+    if (filtros.carnet_id) params.append('carnet_id', filtros.carnet_id);
+    if (filtros.limit) params.append('limit', filtros.limit.toString());
+    if (filtros.offset !== undefined) params.append('offset', filtros.offset.toString());
+
+    const url = `${API_URL}/admin/usuarios${params.toString() ? `?${params.toString()}` : ''}`;
+    const res = await fetch(url, { headers: getAuthHeaders() });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Error al buscar usuarios');
+    
+    return {
+      total: data.total,
+      limit: data.limit,
+      offset: data.offset,
+      usuarios: data.usuarios,
+    };
   },
 };
