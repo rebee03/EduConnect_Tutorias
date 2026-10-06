@@ -195,6 +195,8 @@ const darDeBajaUsuario = async (req, res) => {
     console.error('Error en darDeBajaUsuario:', error);
     return res.status(500).json({ error: 'Error interno al dar de baja la cuenta.' });
   }
+};
+
 // ---------------------------------------------------------------------
 // GET /api/admin/reportes-tutores
 // Listado de reportes de tutores para el panel de administración

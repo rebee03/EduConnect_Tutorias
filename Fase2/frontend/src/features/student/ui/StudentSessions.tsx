@@ -3,7 +3,8 @@ import { studentApi, type SesionEstudiante } from '../../../shared/api/student.a
 import { Button } from '../../../shared/ui/Button';
 import { StarRating } from '../../../shared/ui/StarRating';
 import { ModalCalificarSesion } from './ModalCalificarSesion';
-import { Calendar, Clock, BookOpen, Loader2, XCircle, AlertTriangle, FileText, Star, MapPin, CheckCircle2, MessageSquare, Video } from 'lucide-react';
+import { ModalReportarTutor } from './ModalReportarTutor';
+import { Calendar, Clock, BookOpen, Loader2, XCircle, AlertTriangle, FileText, Star, MapPin, CheckCircle2, MessageSquare, Video, Flag, ShieldAlert } from 'lucide-react';
 import { toast } from 'sonner';
 
 const formatearFechaSesion = (fechaStr: string) => {
@@ -95,6 +96,10 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
   // Estados para modal de calificación (Fase 2)
   const [sesionACalificar, setSesionACalificar] = useState<SesionEstudiante | null>(null);
   const [modalCalificar, setModalCalificar] = useState(false);
+
+  // Estados para modal de reporte de tutor (Fase 2)
+  const [sesionAReportar, setSesionAReportar] = useState<SesionEstudiante | null>(null);
+  const [modalReportar, setModalReportar] = useState(false);
 
   useEffect(() => {
     cargarSesiones();
@@ -334,6 +339,27 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
                         )}
                       </div>
                     )}
+
+                    {/* Visualización de Reporte Registrado (Fase 2) */}
+                    {sesion.reporte && (
+                      <div className="bg-rose-50/70 border border-rose-200/90 rounded-xl p-3.5 text-xs shadow-2xs space-y-1.5 animate-in fade-in duration-200">
+                        <div className="flex items-center justify-between flex-wrap gap-2">
+                          <div className="flex items-center gap-2">
+                            <ShieldAlert className="h-4 w-4 text-rose-600 shrink-0" />
+                            <span className="font-bold text-rose-950">
+                              Reporte a Administración:{' '}
+                              <span className="font-semibold text-rose-800">{sesion.reporte.categoria}</span>
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-200 capitalize">
+                            Estado: {sesion.reporte.estado.replace('_', ' ')}
+                          </span>
+                        </div>
+                        <div className="bg-white/95 p-2.5 rounded-lg border border-rose-100 text-gray-700 italic text-[11px]">
+                          "{sesion.reporte.motivo_detalle}"
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   {/* Columna Derecha: Botones de Acción */}
@@ -381,6 +407,26 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
                             <span>Calificar Atención</span>
                           </Button>
                         )}
+
+                        {/* Botón para Reportar Tutor (Criterio 1, 2 y 3) */}
+                        {!sesion.reporte ? (
+                          <Button
+                            onClick={() => {
+                              setSesionAReportar(sesion);
+                              setModalReportar(true);
+                            }}
+                            variant="outline"
+                            className="group flex-1 lg:flex-initial !border-rose-200 hover:!border-rose-300 hover:!bg-rose-50 text-rose-700 flex items-center justify-center gap-2 text-xs font-semibold py-2.5 px-4 rounded-xl shadow-2xs hover:shadow-xs transition-all active:scale-98 cursor-pointer"
+                          >
+                            <Flag className="h-4 w-4 text-rose-600 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-200" />
+                            <span>Reportar Tutor</span>
+                          </Button>
+                        ) : (
+                          <div className="flex-1 lg:flex-initial flex items-center justify-center gap-1.5 text-xs text-rose-700 bg-rose-50 border border-rose-200/80 px-3 py-2 rounded-xl text-center font-medium">
+                            <ShieldAlert className="h-3.5 w-3.5 text-rose-500" />
+                            <span>Reporte enviado</span>
+                          </div>
+                        )}
                       </>
                     )}
 
@@ -411,6 +457,21 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
           onSuccess={() => {
             cargarSesiones();
             onCalificacionRealizada?.();
+          }}
+        />
+      )}
+
+      {/* Modal Reportar Tutor (Fase 2) */}
+      {modalReportar && sesionAReportar && (
+        <ModalReportarTutor
+          sesion={sesionAReportar}
+          isOpen={modalReportar}
+          onClose={() => {
+            setModalReportar(false);
+            setSesionAReportar(null);
+          }}
+          onSuccess={() => {
+            cargarSesiones();
           }}
         />
       )}
