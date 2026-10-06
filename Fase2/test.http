@@ -71,3 +71,49 @@ Authorization: Bearer {{loginTutor.response.body.token}}
 ### 10. Obtener historial de sesiones del tutor con calificaciones
 GET http://127.0.0.1:4000/api/tutor/sesiones/historial
 Authorization: Bearer {{loginTutor.response.body.token}}
+
+### 11. Reportar a un tutor por conducta o desempeño (Estudiante - Sesión Atendida)
+POST http://127.0.0.1:4000/api/student/sesiones/5/reportar
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+Content-Type: application/json
+
+{
+  "categoria": "Ética y profesionalismo",
+  "motivo_detalle": "El tutor utilizó comentarios inapropiados y despectivos durante el transcurso de la sesión virtual."
+}
+
+### 12. Intento de reportar sesión pendiente (Debe fallar con 400)
+POST http://127.0.0.1:4000/api/student/sesiones/25/reportar
+Authorization: Bearer {{loginEstudiante.response.body.token}}
+Content-Type: application/json
+
+{
+  "categoria": "Negligencia académica",
+  "motivo_detalle": "No se puede reportar una tutoría activa o pendiente."
+}
+
+### 13. Iniciar sesión como Administrador (1er factor)
+# @name loginAdmin
+POST http://127.0.0.1:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "correo": "admin@educonnect.edu",
+  "contrasena": "Admin1234!"
+}
+
+### 14. Administrador: Consultar listado de denuncias/reportes de tutores
+GET http://127.0.0.1:4000/api/admin/reportes-tutores?estado=pendiente
+Authorization: Bearer {{loginAdmin.response.body.token}}
+
+### 15. Administrador: Resolver reporte y dar de baja al tutor
+PATCH http://127.0.0.1:4000/api/admin/reportes-tutores/1/resolver
+Authorization: Bearer {{loginAdmin.response.body.token}}
+Content-Type: application/json
+
+{
+  "estado": "resuelto",
+  "resolucion_admin": "Comportamiento inadmisible según la normativa institucional. Se procede con la baja inmediata del tutor.",
+  "accion": "dar_de_baja",
+  "motivo_baja": "Baja aplicada por reporte disciplinario comprobado."
+}

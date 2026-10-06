@@ -24,6 +24,21 @@ export interface CalificacionSesion {
   fecha_creacion: string;
 }
 
+export type CategoriaReporte =
+  | 'Ética y profesionalismo'
+  | 'Negligencia académica'
+  | 'Abuso y conducta inapropiada'
+  | 'Falsificación de información'
+  | 'Incumplimiento de horario o asistencia';
+
+export interface ReporteSesion {
+  id: number;
+  categoria: string;
+  motivo_detalle: string;
+  estado: 'pendiente' | 'en_revision' | 'resuelto' | 'desestimado';
+  fecha_creacion: string;
+}
+
 export interface SesionEstudiante {
   id: number;
   fecha: string;
@@ -42,6 +57,7 @@ export interface SesionEstudiante {
     direccion_tutoria: string;
   };
   calificacion: CalificacionSesion | null;
+  reporte?: ReporteSesion | null;
 }
 
 export type TipoRecurso = 'Texto' | 'Video' | 'PDF' | 'Enlace';
@@ -117,6 +133,14 @@ export const studentApi = {
 
   calificarSesion: async (sesionId: number, payload: { estrellas: number; comentario?: string }) => {
     const { data } = await apiClient.post(`/student/sesiones/${sesionId}/calificar`, payload);
+    return data;
+  },
+
+  reportarTutor: async (
+    sesionId: number,
+    payload: { categoria: string; motivo_detalle: string }
+  ) => {
+    const { data } = await apiClient.post(`/student/sesiones/${sesionId}/reportar`, payload);
     return data;
   },
 

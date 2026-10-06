@@ -12,6 +12,7 @@ const { escribirConstanciaPdf } = require('../utils/planEstudioExport');
 // [HU-016] Integrante 4 — notificación por correo cuando el tutor cancela.
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const { registrarCalificacion } = require('../services/calificacion.service');
+const { registrarReporteTutor } = require('../services/reporteTutor.service');
 const db = require('../config/db');
 
 /**
@@ -247,11 +248,22 @@ const getMisSesionesEstudiante = async (req, res) => {
                  'fecha_creacion', cs.fecha_creacion
                )
                ELSE NULL
-             END as calificacion
+             END as calificacion,
+             CASE 
+               WHEN rt.id IS NOT NULL THEN json_build_object(
+                 'id', rt.id,
+                 'categoria', rt.categoria,
+                 'motivo_detalle', rt.motivo_detalle,
+                 'estado', rt.estado,
+                 'fecha_creacion', rt.fecha_creacion
+               )
+               ELSE NULL
+             END as reporte
       FROM sesiones s
       JOIN tutores t ON s.tutor_id = t.id
       JOIN usuarios u ON t.usuario_id = u.id
       LEFT JOIN calificaciones_sesion cs ON cs.sesion_id = s.id
+      LEFT JOIN reportes_tutores rt ON rt.sesion_id = s.id
       WHERE s.estudiante_id = $1
       ORDER BY s.fecha DESC, s.hora DESC
     `;
@@ -384,6 +396,37 @@ const calificarSesionEstudiante = async (req, res) => {
   }
 };
 
+/**
+ * POST /api/student/sesiones/:sesion_id/reportar
+ * Reportar a un tutor tras haber recibido una sesión atendida
+ */
+const reportarTutorEstudiante = async (req, res) => {
+  try {
+    const { sesion_id } = req.params;
+    const { categoria, motivo_detalle } = req.body;
+    const estudianteId = req.user.id;
+
+    const result = await registrarReporteTutor(
+      Number(sesion_id),
+      estudianteId,
+      categoria,
+      motivo_detalle
+    );
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+
+    return res.status(201).json({
+      message: 'Reporte registrado y enviado exitosamente al panel de administración.',
+      reporte: result.data
+    });
+  } catch (error) {
+    console.error('[student.controller] Error en reportarTutorEstudiante:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
 module.exports = {
   obtenerDisponibilidadTutor,
   crearSesionEstudiante,
@@ -393,6 +436,7 @@ module.exports = {
   getUltimoPlanEstudioEstudiante,
   getPlanEstudioSesion,
   getPlanEstudioPdf,
-  calificarSesionEstudiante
+  calificarSesionEstudiante,
+  reportarTutorEstudiante
 };
 

@@ -176,7 +176,7 @@ const cancelarSesionTutor = async (req, res) => {
     );
 
     if (updateResult.rowCount === 0) return res.status(404).json({ error: 'Sesión no encontrada o no pertenece al tutor' });
-    
+
     // Obtener info para correo
     const sesionInfo = await db.query(
       `SELECT s.fecha, s.hora, s.materia,

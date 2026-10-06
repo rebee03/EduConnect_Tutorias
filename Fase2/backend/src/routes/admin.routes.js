@@ -9,6 +9,9 @@ const {
   aprobarUsuario,
   rechazarUsuario,
   darDeBajaUsuario,
+  listarReportesTutores,
+  obtenerDetalleReporteAdmin,
+  resolverReporteTutorAdmin,
 } = require('../controllers/admin.controller');
 
 // Todas las rutas de este módulo requieren token válido y rol administrador.
@@ -23,5 +26,10 @@ router.patch('/usuarios/:id/rechazar', rechazarUsuario);
 
 // Baja de una cuenta activa
 router.patch('/usuarios/:id/baja', darDeBajaUsuario);
+
+// Gestión de denuncias y reportes de tutores (Fase 2)
+router.get('/reportes-tutores', listarReportesTutores);
+router.get('/reportes-tutores/:id', obtenerDetalleReporteAdmin);
+router.patch('/reportes-tutores/:id/resolver', resolverReporteTutorAdmin);
 
 module.exports = router;
