@@ -65,7 +65,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({ onRequire2FA }) => {
     },
   });
 
-const onSubmit = async (data: LoginFormValues) => {
+  const onSubmit = async (data: LoginFormValues) => {
     setErrorMsg(null);
     setIsLoading(true);
 
@@ -116,6 +116,7 @@ const onSubmit = async (data: LoginFormValues) => {
       )}
 
       <Input
+        data-cy="email-input"
         label="Correo Electrónico"
         icon={<Mail className="w-4 h-4" />}
         type="email"
@@ -126,6 +127,7 @@ const onSubmit = async (data: LoginFormValues) => {
       />
 
       <Input
+        data-cy="password-input"
         label={isFirstAccess ? "Nueva Contraseña (Opcional)" : "Contraseña"}
         icon={<Lock className="w-4 h-4" />}
         type="password"
@@ -136,9 +138,9 @@ const onSubmit = async (data: LoginFormValues) => {
       />
 
       <div className="flex items-center gap-2 mt-1">
-        <input 
-          type="checkbox" 
-          id="firstAccess" 
+        <input
+          type="checkbox"
+          id="firstAccess"
           className="rounded text-[#1c4477] focus:ring-[#1c4477]"
           checked={isFirstAccess}
           onChange={(e) => {
@@ -165,7 +167,7 @@ const onSubmit = async (data: LoginFormValues) => {
         />
       )}
 
-      <Button type="submit" isLoading={isLoading} className="mt-2 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]">
+      <Button data-cy="iniciar-sesion-button" type="submit" isLoading={isLoading} className="mt-2 flex items-center justify-center gap-2 !bg-[#1c4477] hover:!bg-[#132f53]">
         <LogIn className="w-5 h-5" />
         Iniciar Sesión
       </Button>
