@@ -80,10 +80,10 @@ describe('admin.service', () => {
       });
 
       expect(resultado.ok).toBe(true);
-      // Verificar que solo se actualizó el nombre, no el email
+      // Verificar que el UPDATE SET solo contiene nombre, no correo
       const updateCall = db.query.mock.calls[1][0];
-      expect(updateCall).toContain('nombre');
-      expect(updateCall).not.toContain('correo');
+      expect(updateCall).toContain('UPDATE usuarios SET nombre');
+      expect(updateCall).not.toContain('correo = $');
     });
   });
 
