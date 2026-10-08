@@ -3,7 +3,8 @@ import { tutorApi } from '../../../shared/api/tutor.api';
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
 import { Select } from '../../../shared/ui/Select';
-import { Calendar, Clock, BookOpen, Loader2, CheckCircle, XCircle, AlertTriangle, User, Plus, Trash2 } from 'lucide-react';
+import { ModalReportarEstudiante } from './ModalReportarEstudiante';
+import { Calendar, Clock, BookOpen, Loader2, CheckCircle, XCircle, AlertTriangle, User, Plus, Trash2, Flag } from 'lucide-react';
 import { toast } from 'sonner';
 
 type RecursoForm = { nombre: string; tipo: string; descripcion: string };
@@ -26,6 +27,7 @@ export const TutorSessions = () => {
   const [sesionActiva, setSesionActiva] = useState<any>(null);
   const [modalAtender, setModalAtender] = useState(false);
   const [modalCancelar, setModalCancelar] = useState(false);
+  const [modalReportarEstudiante, setModalReportarEstudiante] = useState(false);
   const [resumen, setResumen] = useState('');
   const [dificultades, setDificultades] = useState('');
   const [recursos, setRecursos] = useState<RecursoForm[]>([recursoVacio()]);
@@ -199,8 +201,14 @@ export const TutorSessions = () => {
                     <strong>Tus Observaciones:</strong> {sesion.resumen}
                   </div>
                 )}
+                {sesion.reporte_estudiante && (
+                  <div className="mt-2 flex items-center gap-2 text-sm bg-rose-50 p-2.5 rounded border border-rose-100 text-rose-800">
+                    <Flag className="h-4 w-4 shrink-0" />
+                    <span>Reporte enviado ({sesion.reporte_estudiante.categoria}) — estado: {sesion.reporte_estudiante.estado.replace('_', ' ')}</span>
+                  </div>
+                )}
               </div>
-              
+
               {tab === 'activas' && (
                 <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
                   <Button onClick={() => abrirModalAtender(sesion)} className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2">
@@ -208,6 +216,18 @@ export const TutorSessions = () => {
                   </Button>
                   <Button variant="danger" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex-1 sm:flex-none flex items-center justify-center gap-2">
                     <XCircle className="h-4 w-4" /> Cancelar
+                  </Button>
+                </div>
+              )}
+
+              {tab === 'historial' && sesion.estado === 'atendida' && !sesion.reporte_estudiante && (
+                <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
+                  <Button
+                    variant="danger"
+                    onClick={() => { setSesionActiva(sesion); setModalReportarEstudiante(true); }}
+                    className="flex-1 sm:flex-none flex items-center justify-center gap-2"
+                  >
+                    <Flag className="h-4 w-4" /> Reportar Estudiante
                   </Button>
                 </div>
               )}
@@ -327,6 +347,15 @@ export const TutorSessions = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {sesionActiva && (
+        <ModalReportarEstudiante
+          sesion={sesionActiva}
+          isOpen={modalReportarEstudiante}
+          onClose={() => setModalReportarEstudiante(false)}
+          onSuccess={cargarSesiones}
+        />
       )}
     </div>
   );

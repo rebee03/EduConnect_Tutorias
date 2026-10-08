@@ -28,6 +28,10 @@ export const tutorApi = {
     const { data } = await apiClient.patch(`/tutor/sesiones/${id}/cancelar`);
     return data;
   },
+  reportarEstudiante: async (id: number, payload: { categoria: string; motivo_detalle: string }) => {
+    const { data } = await apiClient.post(`/tutor/sesiones/${id}/reportar-estudiante`, payload);
+    return data;
+  },
 
   // ==========================================
   // HORARIOS (Ajustado para coincidir con tutor.schedule.service.js)
