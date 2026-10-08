@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Mail, Phone, MapPin, Cake, Download, Edit2 } from 'lucide-react';
+import { ArrowLeft, Mail, Phone, MapPin, Cake, Download, Edit2, FileWarning } from 'lucide-react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { UsuarioAdmin } from '../../shared/api/admin.api';
+import { getFileUrl } from '../../shared/api';
 
 interface AdminUserDetailProps {
   userId: number;
@@ -110,7 +111,7 @@ export const AdminUserDetail: React.FC<AdminUserDetailProps> = ({ userId, onBack
         <div className="flex items-start gap-4">
           {usuario.foto_url && (
             <img
-              src={usuario.foto_url}
+              src={getFileUrl(usuario.foto_url)}
               alt={`${usuario.nombre} ${usuario.apellido}`}
               className="w-24 h-24 rounded-full object-cover border-2 border-gray-200"
             />
@@ -294,13 +295,13 @@ export const AdminUserDetail: React.FC<AdminUserDetailProps> = ({ userId, onBack
 
       {/* Tab: Documentos */}
       {activeTab === 'docs' && (
-        <div className="space-y-4">
+        <div className="space-y-6">
           <div>
             <label className="text-sm font-semibold text-gray-600">Foto de Perfil</label>
             {usuario.foto_url ? (
               <div className="mt-2 flex items-center gap-2">
                 <a
-                  href={usuario.foto_url}
+                  href={getFileUrl(usuario.foto_url)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-blue-600 hover:text-blue-700"
@@ -314,20 +315,34 @@ export const AdminUserDetail: React.FC<AdminUserDetailProps> = ({ userId, onBack
           </div>
 
           <div>
-            <label className="text-sm font-semibold text-gray-600">Documento PDF</label>
-            {usuario.documento_pdf_url ? (
-              <div className="mt-2 flex items-center gap-2">
+            <div className="flex items-center justify-between">
+              <label className="text-sm font-semibold text-gray-600">
+                Documento PDF (Carnet / CV)
+              </label>
+              {usuario.documento_pdf_url && (
                 <a
-                  href={usuario.documento_pdf_url}
+                  href={getFileUrl(usuario.documento_pdf_url)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-blue-600 hover:text-blue-700"
+                  className="flex items-center gap-1.5 text-sm text-blue-600 hover:text-blue-700"
                 >
-                  <Download className="w-4 h-4" /> Descargar PDF
+                  <Download className="w-3.5 h-3.5" /> Descargar
                 </a>
+              )}
+            </div>
+
+            {usuario.documento_pdf_url ? (
+              <div className="mt-2 border border-gray-200 rounded-md overflow-hidden bg-gray-50">
+                <iframe
+                  src={getFileUrl(usuario.documento_pdf_url)}
+                  title={`Documento PDF de ${usuario.nombre} ${usuario.apellido}`}
+                  className="w-full h-[70vh]"
+                />
               </div>
             ) : (
-              <div className="text-gray-500 mt-2">No ha cargado documento</div>
+              <div className="flex items-center gap-2 text-gray-500 mt-2">
+                <FileWarning className="w-4 h-4" /> No ha cargado documento
+              </div>
             )}
           </div>
         </div>
