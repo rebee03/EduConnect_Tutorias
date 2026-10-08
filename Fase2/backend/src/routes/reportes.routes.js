@@ -12,6 +12,10 @@ const {
   getExportExcel,
   getExportPdf,
   getListadoSesiones,
+  generarReporteEstudiantes,
+  generarReporteTutores,
+  generarReporteEficiencia,
+  generarReporteRegistros,
 } = require('../controllers/reportes.controller');
 
 // =====================================================================
@@ -38,5 +42,21 @@ router.get('/export.pdf', getExportPdf);
 
 // Previsualización JSON del listado de sesiones
 router.get('/sesiones', getListadoSesiones);
+
+// =====================================================================
+// NUEVAS RUTAS SPRINT 2 (sin afectar las existentes)
+// =====================================================================
+
+// Reporte de estudiantes con filtrado y paginación
+router.get('/estudiantes', generarReporteEstudiantes);
+
+// Reporte de tutores con filtrado y paginación (alternativa)
+router.get('/estudiantes-detalle', generarReporteTutores);
+
+// Análisis de eficiencia de tutorías
+router.get('/eficiencia-tutorias', generarReporteEficiencia);
+
+// Análisis de registros y rechazos
+router.get('/analisis-registros', generarReporteRegistros);
 
 module.exports = router;
