@@ -15,6 +15,7 @@ const {
   cancelarSesionTutor,
   getHistorialSesiones,
   getEstadisticasTutor,
+  reportarEstudianteSesion,
   calificarEstudianteSesion
 } = require('../controllers/tutor.controller');
 
@@ -44,6 +45,9 @@ router.get('/estadisticas', verifyToken, verifyTutorRole, getEstadisticasTutor);
 
 // 9. Calificar al estudiante de una sesión atendida (Fase 2 · HU-044)
 router.post('/sesiones/:id/calificar-estudiante', verifyToken, verifyTutorRole, calificarEstudianteSesion);
+
+// 10. Reportar al estudiante de una sesión atendida (Fase 2 · HU-045)
+router.post('/sesiones/:id/reportar-estudiante', verifyToken, verifyTutorRole, reportarEstudianteSesion);
 
 module.exports = router;
 

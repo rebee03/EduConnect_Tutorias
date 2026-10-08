@@ -7,6 +7,7 @@ const { crearHorarios, actualizarHorarios, obtenerHorarios } = require('../servi
 const { registrarPlanEstudio } = require('../services/plan.estudio.service');
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const { obtenerEstadisticasTutor } = require('../services/calificacion.service');
+const { registrarReporteEstudiante } = require('../services/reporteEstudiante.service');
 const { registrarCalificacionEstudiante } = require('../services/calificacionEstudiante.service');
 const db = require('../config/db');
 
@@ -228,6 +229,16 @@ const getHistorialSesiones = async (req, res) => {
                ELSE NULL
              END as calificacion,
              CASE
+               WHEN re.id IS NOT NULL THEN json_build_object(
+                 'id', re.id,
+                 'categoria', re.categoria,
+                 'motivo_detalle', re.motivo_detalle,
+                 'estado', re.estado,
+                 'fecha_creacion', re.fecha_creacion
+               )
+               ELSE NULL
+             END as reporte_estudiante,
+             CASE
                WHEN ce.id IS NOT NULL THEN json_build_object(
                  'id', ce.id,
                  'estrellas', ce.estrellas,
@@ -239,6 +250,7 @@ const getHistorialSesiones = async (req, res) => {
       FROM sesiones s
       JOIN usuarios u ON s.estudiante_id = u.id
       LEFT JOIN calificaciones_sesion cs ON cs.sesion_id = s.id
+      LEFT JOIN reportes_estudiantes re ON re.sesion_id = s.id
       LEFT JOIN calificaciones_estudiante ce ON ce.sesion_id = s.id
       WHERE s.tutor_id = $1 AND s.estado != 'pendiente'
       ORDER BY s.fecha DESC, s.hora DESC
@@ -268,6 +280,38 @@ const getEstadisticasTutor = async (req, res) => {
     return res.status(200).json(result.data);
   } catch (error) {
     console.error('[tutor.controller] Error en getEstadisticasTutor:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
+/**
+ * POST /api/tutor/sesiones/:id/reportar-estudiante
+ * [HU-045] Registrar un reporte/denuncia del tutor hacia el estudiante
+ * de una sesión atendida.
+ */
+const reportarEstudianteSesion = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { categoria, motivo_detalle } = req.body;
+    const tutorId = req.tutorId;
+
+    const result = await registrarReporteEstudiante(
+      Number(id),
+      tutorId,
+      categoria,
+      motivo_detalle
+    );
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+
+    return res.status(201).json({
+      message: 'Reporte enviado exitosamente a la administración.',
+      reporte: result.data
+    });
+  } catch (error) {
+    console.error('[tutor.controller] Error en reportarEstudianteSesion:', error);
     return res.status(500).json({ error: 'Error interno del servidor.' });
   }
 };
@@ -313,5 +357,6 @@ module.exports = {
   cancelarSesionTutor,
   getHistorialSesiones,
   getEstadisticasTutor,
+  reportarEstudianteSesion,
   calificarEstudianteSesion
 };
