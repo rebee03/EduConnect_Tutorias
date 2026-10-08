@@ -201,6 +201,30 @@ CREATE TABLE reportes_tutores (
 );
 
 -- =====================================================================
+-- 10. calificaciones_estudiante (HU-044 · Relación 1 a 1 con sesiones
+-- atendidas) — Calificación que el tutor asigna al estudiante tras la
+-- sesión, simétrica a calificaciones_sesion (estudiante → tutor).
+-- =====================================================================
+CREATE TABLE calificaciones_estudiante (
+    id                SERIAL PRIMARY KEY,
+    sesion_id         INTEGER NOT NULL UNIQUE,
+    estudiante_id     INTEGER NOT NULL,
+    tutor_id          INTEGER NOT NULL,
+    estrellas         SMALLINT NOT NULL,
+    comentario        TEXT,
+    fecha_creacion    TIMESTAMP NOT NULL DEFAULT NOW(),
+
+    CONSTRAINT fk_calificaciones_estudiante_sesion
+        FOREIGN KEY (sesion_id) REFERENCES sesiones(id) ON DELETE CASCADE,
+    CONSTRAINT fk_calificaciones_estudiante_estudiante
+        FOREIGN KEY (estudiante_id) REFERENCES usuarios(id) ON DELETE RESTRICT,
+    CONSTRAINT fk_calificaciones_estudiante_tutor
+        FOREIGN KEY (tutor_id) REFERENCES tutores(id) ON DELETE RESTRICT,
+    CONSTRAINT chk_calificaciones_estudiante_estrellas
+        CHECK (estrellas >= 0 AND estrellas <= 5)
+);
+
+-- =====================================================================
 -- Índices de apoyo (mejoran las búsquedas más frecuentes del sistema)
 -- =====================================================================
 CREATE INDEX idx_usuarios_rol ON usuarios(rol);
@@ -216,3 +240,6 @@ CREATE INDEX idx_reportes_tutores_sesion ON reportes_tutores(sesion_id);
 CREATE INDEX idx_reportes_tutores_tutor ON reportes_tutores(tutor_id);
 CREATE INDEX idx_reportes_tutores_estudiante ON reportes_tutores(estudiante_id);
 CREATE INDEX idx_reportes_tutores_estado ON reportes_tutores(estado);
+CREATE INDEX idx_calificaciones_estudiante_sesion ON calificaciones_estudiante(sesion_id);
+CREATE INDEX idx_calificaciones_estudiante_estudiante ON calificaciones_estudiante(estudiante_id);
+CREATE INDEX idx_calificaciones_estudiante_tutor ON calificaciones_estudiante(tutor_id);
