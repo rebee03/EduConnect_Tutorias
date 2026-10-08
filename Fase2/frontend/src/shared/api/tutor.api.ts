@@ -32,6 +32,10 @@ export const tutorApi = {
     const { data } = await apiClient.post(`/tutor/sesiones/${id}/reportar-estudiante`, payload);
     return data;
   },
+  calificarEstudiante: async (id: number, payload: { estrellas: number; comentario?: string }) => {
+    const { data } = await apiClient.post(`/tutor/sesiones/${id}/calificar-estudiante`, payload);
+    return data;
+  },
 
   // ==========================================
   // HORARIOS (Ajustado para coincidir con tutor.schedule.service.js)

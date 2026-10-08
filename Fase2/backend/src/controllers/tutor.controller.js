@@ -8,6 +8,7 @@ const { registrarPlanEstudio } = require('../services/plan.estudio.service');
 const { enviarCorreoCancelacionTutor } = require('../services/notificacionesSesion.service');
 const { obtenerEstadisticasTutor } = require('../services/calificacion.service');
 const { registrarReporteEstudiante } = require('../services/reporteEstudiante.service');
+const { registrarCalificacionEstudiante } = require('../services/calificacionEstudiante.service');
 const db = require('../config/db');
 
 /**
@@ -236,11 +237,21 @@ const getHistorialSesiones = async (req, res) => {
                  'fecha_creacion', re.fecha_creacion
                )
                ELSE NULL
-             END as reporte_estudiante
+             END as reporte_estudiante,
+             CASE
+               WHEN ce.id IS NOT NULL THEN json_build_object(
+                 'id', ce.id,
+                 'estrellas', ce.estrellas,
+                 'comentario', ce.comentario,
+                 'fecha_creacion', ce.fecha_creacion
+               )
+               ELSE NULL
+             END as calificacion_estudiante
       FROM sesiones s
       JOIN usuarios u ON s.estudiante_id = u.id
       LEFT JOIN calificaciones_sesion cs ON cs.sesion_id = s.id
       LEFT JOIN reportes_estudiantes re ON re.sesion_id = s.id
+      LEFT JOIN calificaciones_estudiante ce ON ce.sesion_id = s.id
       WHERE s.tutor_id = $1 AND s.estado != 'pendiente'
       ORDER BY s.fecha DESC, s.hora DESC
     `;
@@ -305,6 +316,38 @@ const reportarEstudianteSesion = async (req, res) => {
   }
 };
 
+/**
+ * POST /api/tutor/sesiones/:id/calificar-estudiante
+ * [HU-044] Registrar valoración por estrellas y comentario opcional
+ * del tutor hacia el estudiante tras una sesión atendida.
+ */
+const calificarEstudianteSesion = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { estrellas, comentario } = req.body;
+    const tutorId = req.tutorId;
+
+    const result = await registrarCalificacionEstudiante(
+      Number(id),
+      tutorId,
+      estrellas,
+      comentario
+    );
+
+    if (!result.ok) {
+      return res.status(result.statusCode || 400).json({ error: result.error });
+    }
+
+    return res.status(201).json({
+      message: 'Calificación registrada exitosamente.',
+      calificacion: result.data
+    });
+  } catch (error) {
+    console.error('[tutor.controller] Error en calificarEstudianteSesion:', error);
+    return res.status(500).json({ error: 'Error interno del servidor.' });
+  }
+};
+
 module.exports = {
   setHorarios,
   updateHorarios,
@@ -314,5 +357,6 @@ module.exports = {
   cancelarSesionTutor,
   getHistorialSesiones,
   getEstadisticasTutor,
-  reportarEstudianteSesion
+  reportarEstudianteSesion,
+  calificarEstudianteSesion
 };
