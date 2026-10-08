@@ -4,6 +4,10 @@ const {
   materiasMasDemanda,
   rendimientoPorTutor,
   listadoSesiones,
+  obtenerDatosEstudiantes,
+  obtenerDatosTutores,
+  calcularEficienciaTutorias,
+  analizarRegistros,
 } = require('../services/reportes.service');
 const { escribirExcel, escribirPdf } = require('../utils/reportesExport');
 
@@ -43,9 +47,10 @@ const parseRango = (query) => {
   return { ok: true, rango: { desde, hasta } };
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/dashboard
-// ---------------------------------------------------------------------
+// =====================================================================
+// CONTROLADORES EXISTENTES (SIN CAMBIOS)
+// =====================================================================
+
 const getDashboard = async (req, res) => {
   const resultado = await metricasDashboard();
   if (!resultado.ok) {
@@ -54,9 +59,6 @@ const getDashboard = async (req, res) => {
   return res.status(200).json(resultado.data);
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/tutores-mas-atienden?desde=&hasta=
-// ---------------------------------------------------------------------
 const getTutoresMasAtienden = async (req, res) => {
   const r = parseRango(req.query);
   if (!r.ok) return res.status(400).json({ error: r.error });
@@ -68,9 +70,6 @@ const getTutoresMasAtienden = async (req, res) => {
   return res.status(200).json({ rango: r.rango, reporte: resultado.data });
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/materias-demanda?desde=&hasta=
-// ---------------------------------------------------------------------
 const getMateriasDemanda = async (req, res) => {
   const r = parseRango(req.query);
   if (!r.ok) return res.status(400).json({ error: r.error });
@@ -82,9 +81,6 @@ const getMateriasDemanda = async (req, res) => {
   return res.status(200).json({ rango: r.rango, reporte: resultado.data });
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/rendimiento-tutores?desde=&hasta=
-// ---------------------------------------------------------------------
 const getRendimientoTutores = async (req, res) => {
   const r = parseRango(req.query);
   if (!r.ok) return res.status(400).json({ error: r.error });
@@ -96,13 +92,6 @@ const getRendimientoTutores = async (req, res) => {
   return res.status(200).json({ rango: r.rango, reporte: resultado.data });
 };
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/export.xlsx?desde=&hasta=
-// GET /api/admin/reportes/export.pdf?desde=&hasta=
-// Descarga del listado de sesiones filtrado por rango. Si el archivo ya
-// empezó a transmitirse (headers enviados) no se puede responder JSON,
-// así que el error solo se registra en consola.
-// ---------------------------------------------------------------------
 const exportarListado = (generar) => async (req, res) => {
   const r = parseRango(req.query);
   if (!r.ok) return res.status(400).json({ error: r.error });
@@ -127,10 +116,6 @@ const exportarListado = (generar) => async (req, res) => {
 const getExportExcel = exportarListado(escribirExcel);
 const getExportPdf = exportarListado(escribirPdf);
 
-// ---------------------------------------------------------------------
-// GET /api/admin/reportes/sesiones?desde=&hasta=
-// Previsualización del listado de sesiones en formato JSON.
-// ---------------------------------------------------------------------
 const getListadoSesiones = async (req, res) => {
   const r = parseRango(req.query);
   if (!r.ok) return res.status(400).json({ error: r.error });
@@ -142,7 +127,123 @@ const getListadoSesiones = async (req, res) => {
   return res.status(200).json({ rango: r.rango, sesiones: resultado.data });
 };
 
+// =====================================================================
+// NUEVOS CONTROLADORES SPRINT 2 (sin afectar los existentes)
+// =====================================================================
+
+/**
+ * GET /api/admin/reportes/estudiantes
+ * Reporte de estudiantes con filtrado y paginación
+ */
+const generarReporteEstudiantes = async (req, res) => {
+  try {
+    const { estado, fecha_inicio, fecha_fin, limit = 100, offset = 0 } = req.query;
+
+    const resultado = await obtenerDatosEstudiantes({
+      estado,
+      fecha_inicio,
+      fecha_fin,
+      limit: parseInt(limit),
+      offset: parseInt(offset),
+    });
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json({
+      total: resultado.total,
+      limit: resultado.limit,
+      offset: resultado.offset,
+      estudiantes: resultado.data,
+    });
+  } catch (error) {
+    console.error('[reportes.controller] Error en generarReporteEstudiantes:', error);
+    return res.status(500).json({ error: 'Error interno al generar reporte.' });
+  }
+};
+
+/**
+ * GET /api/admin/reportes/estudiantes-detalle
+ * Reporte detallado de estudiantes (alternativa con nombre diferente)
+ */
+const generarReporteTutores = async (req, res) => {
+  try {
+    const { estado, especialidad, limit = 100, offset = 0 } = req.query;
+
+    const resultado = await obtenerDatosTutores({
+      estado,
+      especialidad,
+      limit: parseInt(limit),
+      offset: parseInt(offset),
+    });
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json({
+      total: resultado.total,
+      limit: resultado.limit,
+      offset: resultado.offset,
+      tutores: resultado.data,
+    });
+  } catch (error) {
+    console.error('[reportes.controller] Error en generarReporteTutores:', error);
+    return res.status(500).json({ error: 'Error interno al generar reporte.' });
+  }
+};
+
+/**
+ * GET /api/admin/reportes/eficiencia-tutorias
+ * Análisis de eficiencia de tutorías
+ */
+const generarReporteEficiencia = async (req, res) => {
+  try {
+    const { fecha_inicio, fecha_fin } = req.query;
+
+    const resultado = await calcularEficienciaTutorias({
+      fecha_inicio,
+      fecha_fin,
+    });
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json(resultado.data);
+  } catch (error) {
+    console.error('[reportes.controller] Error en generarReporteEficiencia:', error);
+    return res.status(500).json({ error: 'Error interno al generar reporte.' });
+  }
+};
+
+/**
+ * GET /api/admin/reportes/analisis-registros
+ * Análisis de registros y rechazos
+ */
+const generarReporteRegistros = async (req, res) => {
+  try {
+    const { fecha_inicio, fecha_fin } = req.query;
+
+    const resultado = await analizarRegistros({
+      fecha_inicio,
+      fecha_fin,
+    });
+
+    if (!resultado.ok) {
+      return res.status(400).json({ error: resultado.error });
+    }
+
+    return res.status(200).json(resultado.data);
+  } catch (error) {
+    console.error('[reportes.controller] Error en generarReporteRegistros:', error);
+    return res.status(500).json({ error: 'Error interno al generar reporte.' });
+  }
+};
+
 module.exports = {
+  // Existentes
   parseRango,
   getDashboard,
   getTutoresMasAtienden,
@@ -151,4 +252,9 @@ module.exports = {
   getExportExcel,
   getExportPdf,
   getListadoSesiones,
+  // Nuevos Sprint 2
+  generarReporteEstudiantes,
+  generarReporteTutores,
+  generarReporteEficiencia,
+  generarReporteRegistros,
 };
