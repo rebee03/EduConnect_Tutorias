@@ -333,7 +333,7 @@ const obtenerDatosTutores = async (filtros = {}) => {
 
     // Obtener datos
     const { rows } = await db.query(
-      `SELECT 
+      `SELECT
         u.id, u.nombre, u.apellido, u.correo,
         t.especialidad,
         COUNT(s.id) as sesiones_completadas,
@@ -348,7 +348,21 @@ const obtenerDatosTutores = async (filtros = {}) => {
       [...valores, limit, offset]
     );
 
-    return { ok: true, total, limit, offset, data: rows };
+    return {
+      ok: true,
+      total,
+      limit,
+      offset,
+      data: rows.map(r => ({
+        id: r.id,
+        nombre: r.nombre,
+        apellido: r.apellido,
+        correo: r.correo,
+        especialidad: r.especialidad,
+        sesiones_completadas: nInt(r.sesiones_completadas),
+        calificacion_promedio: nFloat(r.calificacion_promedio),
+      }))
+    };
   } catch (error) {
     console.error('[reportes.service] Error en obtenerDatosTutores:', error);
     return { ok: false, error: 'Error al obtener datos de tutores.' };

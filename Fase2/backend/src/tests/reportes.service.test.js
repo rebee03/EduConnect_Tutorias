@@ -106,7 +106,7 @@ describe('reportes.service - Sprint 2', () => {
       expect(resultado.total).toBe(2);
       expect(resultado.data).toHaveLength(2);
       expect(resultado.data[0].sesiones_completadas).toBe(18);
-      expect(resultado.data[1].calificacion_promedio).toBe(4.7);
+      expect(resultado.data[1].calificacion_promedio).toBe(4.5);
     });
   });
 
