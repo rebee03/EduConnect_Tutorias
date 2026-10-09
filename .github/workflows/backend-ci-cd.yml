@@ -135,8 +135,10 @@ jobs:
         working-directory: Fase2
         run: |
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:4000/health; then
-              echo
+            code=$(curl -s -o /tmp/health.txt -w "%{http_code}" http://localhost:4000/health || true)
+            echo "Intento $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              cat /tmp/health.txt; echo
               echo "Backend desplegado correctamente"
               exit 0
             fi
@@ -145,3 +147,4 @@ jobs:
           echo "El backend no respondio a tiempo"
           docker compose logs backend
           exit 1
+          
