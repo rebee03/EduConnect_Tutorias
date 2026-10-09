@@ -46,7 +46,6 @@ app.use((req, res) => {
 });
 
 const PORT = process.env.PORT || 4000;
-app.get('/health', (req, res) => res.status(200).json({ status: 'ok' }));
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en el puerto ${PORT}`);
   verifyMailer();
