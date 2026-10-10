@@ -45,18 +45,15 @@ const validarProgramacionSesion = async (tutorId, estudianteId, fecha, horaInici
 
     // ===== VALIDACIÓN 2: Hora disponible =====
     // 2a: Verificar que está dentro del rango del tutor
-    if (haySolapamiento(horarioInicio, horaFin, horarioInicio, horarioFin) === false) {
-      // Convertir TIME a HH:MM
-      const horaInicioStr = horarioInicio.substring(0, 5);
-      const horaFinStr = horarioFin.substring(0, 5);
+    const horarioInicioStr = String(horarioInicio).substring(0, 5);
+    const horarioFinStr = String(horarioFin).substring(0, 5);
 
-      if (haySolapamiento(horaInicio, horaFin, horaInicioStr, horaFinStr) === false) {
-        return {
-          ok: false,
-          error: 'El horario seleccionado no está disponible. Verifique que esté dentro del rango de atención del tutor y que no haya otra sesión en ese horario.',
-          validacionFallida: 2
-        };
-      }
+    if (horaInicio < horarioInicioStr || horaFin > horarioFinStr) {
+      return {
+        ok: false,
+        error: 'El horario seleccionado no está disponible. Verifique que esté dentro del rango de atención del tutor y que no haya otra sesión en ese horario.',
+        validacionFallida: 2
+      };
     }
 
     // 2b: Verificar que no hay otras sesiones en ese horario

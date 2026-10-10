@@ -10,8 +10,8 @@
  */
 const isValidDaysOfWeek = (dias) => {
   const diasValidos = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
-  if (!Array.isArray(dias)) return false;
-  return dias.every(dia => diasValidos.includes(dia.toLowerCase()));
+  if (!Array.isArray(dias) || dias.length === 0) return false;
+  return dias.every(dia => typeof dia === 'string' && diasValidos.includes(dia.toLowerCase()));
 };
 
 /**
