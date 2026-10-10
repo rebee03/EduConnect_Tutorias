@@ -3,7 +3,7 @@ name: Backend CI/CD
 # El enunciado de la Fase 2 exige que el pipeline corra SOLO con push a main
 on:
   push:
-    branches: [main, feature/202200198-pruebas-github]
+    branches: [main]
 
 jobs:
   # ---------------------------------------------------------------
