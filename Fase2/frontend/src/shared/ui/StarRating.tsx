@@ -71,6 +71,7 @@ export const StarRating = ({
               <button
                 key={star}
                 type="button"
+                data-cy={readonly ? undefined : `estrella-${star}`}
                 disabled={readonly}
                 onClick={() => handleClick(star)}
                 onMouseEnter={() => !readonly && setHoverValue(star)}

@@ -136,6 +136,7 @@ export const ModalCalificarSesion = ({
               Cancelar
             </Button>
             <Button
+              data-cy="btn-enviar-calificacion"
               type="submit"
               isLoading={isSubmitting}
               className="!bg-amber-500 hover:!bg-amber-600 text-white border-transparent flex items-center gap-2 shadow-xs"

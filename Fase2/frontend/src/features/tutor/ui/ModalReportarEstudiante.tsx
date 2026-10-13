@@ -181,6 +181,7 @@ export const ModalReportarEstudiante = ({
               Categoría de la Falta <span className="text-rose-500">*</span>
             </label>
             <select
+              data-cy="select-categoria-reporte"
               id="categoria-reporte-estudiante"
               value={categoria}
               onChange={(e) => {
@@ -227,6 +228,7 @@ export const ModalReportarEstudiante = ({
             </div>
 
             <textarea
+              data-cy="input-motivo-reporte"
               id="motivo-reporte-estudiante"
               rows={4}
               maxLength={2000}
@@ -266,6 +268,7 @@ export const ModalReportarEstudiante = ({
               Cancelar
             </Button>
             <Button
+              data-cy="btn-enviar-reporte-admin"
               type="submit"
               isLoading={isSubmitting}
               disabled={isBotonDeshabilitado}

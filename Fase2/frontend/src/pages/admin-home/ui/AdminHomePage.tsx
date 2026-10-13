@@ -48,7 +48,7 @@ export const AdminHomePage = () => {
       {/* Navbar / Header superior */}
       <header className="max-w-6xl mx-auto mb-8 flex justify-between items-center bg-white p-4 rounded-lg shadow-sm">
         <h1 className="text-2xl font-bold text-gray-900">Panel de Administración</h1>
-        <Button onClick={() => setShowLogoutModal(true)} className="max-w-xs bg-red-600 hover:bg-red-700">
+        <Button data-cy="btn-cerrar-sesion" onClick={() => setShowLogoutModal(true)} className="max-w-xs bg-red-600 hover:bg-red-700">
           Cerrar Sesión
         </Button>
       </header>
@@ -148,6 +148,7 @@ export const AdminHomePage = () => {
                 Cancelar
               </button>
               <button
+                data-cy="btn-confirmar-cerrar-sesion"
                 onClick={confirmLogout}
                 className="px-4 py-2 bg-red-600 text-white rounded text-sm hover:bg-red-700 font-medium transition-colors"
               >
