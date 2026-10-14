@@ -72,7 +72,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
 
   const ejecutarAccionModal = async () => {
     if (!selectedUser || !actionType) return;
-    
+
     if (actionType === 'aprobar') {
       try {
         await adminApi.aprobarUsuario(selectedUser.id);
@@ -97,7 +97,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
       setSelectedUser(null);
       setActionType(null);
       setUndoToast({ user, motivo: currentMotivo, countdown: 5 });
-      
+
       timerRef.current = setInterval(() => {
         setUndoToast((prev) => {
           if (!prev) {
@@ -136,6 +136,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
       {/* Tabs */}
       <div className="flex border-b border-gray-200 mb-6 space-x-4">
         <button
+          data-cy="tab-solicitudes-pendientes"
           onClick={() => setTab('pendiente')}
           className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'pendiente' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
             }`}
@@ -144,6 +145,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
           Solicitudes Pendientes
         </button>
         <button
+          data-cy="tab-usuarios-activos"
           onClick={() => setTab('aprobado')}
           className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'aprobado' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
             }`}
@@ -152,6 +154,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
           Usuarios Activos
         </button>
         <button
+          data-cy="tab-inactivos"
           onClick={() => setTab('inactivo')}
           className={`pb-2 px-4 font-semibold transition-colors flex items-center gap-2 ${tab === 'inactivo' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-500 hover:text-gray-700'
             }`}
@@ -188,8 +191,8 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                   <td className="p-3 capitalize text-gray-700">{u.rol}</td>
                   <td className="p-3 capitalize">
                     <span className={`px-2 py-1 text-xs rounded font-medium ${u.estado_aprobacion === 'aprobado' ? 'bg-green-100 text-green-800' :
-                        u.estado_aprobacion === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
-                          'bg-red-100 text-red-800'
+                      u.estado_aprobacion === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
                       }`}>
                       {u.estado_aprobacion}
                     </span>
@@ -198,6 +201,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                     {tab === 'pendiente' && (
                       <>
                         <button
+                          data-cy="aprobar-btn"
                           onClick={() => abrirModalConfirmacion(u, 'aprobar')}
                           className="inline-flex items-center gap-1.5 bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 text-sm font-medium transition-colors"
                         >
@@ -206,6 +210,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                         </button>
                         <button
                           onClick={() => abrirModalConfirmacion(u, 'rechazar')}
+                          data-cy="rechazar-btn"
                           className="inline-flex items-center gap-1.5 bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 text-sm font-medium transition-colors"
                         >
                           <XCircle className="w-4 h-4" />
@@ -215,6 +220,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                     )}
                     {tab === 'aprobado' && (
                       <button
+                        data-cy="baja-btn"
                         onClick={() => abrirModalConfirmacion(u, 'baja')}
                         className="inline-flex items-center gap-1.5 bg-amber-600 text-white px-3 py-1 rounded hover:bg-amber-700 text-sm font-medium transition-colors"
                       >
@@ -246,6 +252,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                   Motivo {actionType === 'rechazar' ? '(Obligatorio)' : '(Opcional)'}
                 </label>
                 <textarea
+                  data-cy="motivo-textarea"
                   className="w-full border rounded p-2 text-sm mb-4 focus:ring-2 focus:ring-blue-500 focus:outline-none"
                   rows={3}
                   value={motivo}
@@ -262,6 +269,7 @@ export const AdminUsersManager: React.FC<AdminUsersManagerProps> = ({ onUpdate }
                 Salir
               </button>
               <button
+                data-cy="confirmar-modal-btn"
                 onClick={ejecutarAccionModal}
                 className={`px-4 py-2 text-white rounded text-sm font-medium transition-colors ${actionType === 'aprobar' ? 'bg-green-600 hover:bg-green-700' : 'bg-red-600 hover:bg-red-700'}`}
               >

@@ -115,6 +115,7 @@ export const ModalCalificarEstudiante = ({
               </span>
             </div>
             <textarea
+              data-cy="input-comentario-estudiante"
               id="comentario-estudiante"
               rows={3}
               maxLength={300}
@@ -136,6 +137,7 @@ export const ModalCalificarEstudiante = ({
               Cancelar
             </Button>
             <Button
+              data-cy="btn-enviar-calificacion-estudiante"
               type="submit"
               isLoading={isSubmitting}
               className="!bg-amber-500 hover:!bg-amber-600 text-white border-transparent flex items-center gap-2 shadow-xs"

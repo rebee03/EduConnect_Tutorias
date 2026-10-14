@@ -165,6 +165,7 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
           </span>
         </button>
         <button
+          data-cy="btn-historial-sesiones"
           onClick={() => setTab('historial')}
           className={`pb-3.5 px-4 text-sm font-semibold transition-all flex items-center gap-2 border-b-2 ${tab === 'historial'
             ? 'border-[#2fa582] text-[#217d62]'
@@ -195,7 +196,7 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
           </p>
         </div>
       ) : (
-        <div className="space-y-5 md:space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
+        <div data-cy="historial-sesiones" className="space-y-5 md:space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
           {sesionesFiltradas.map((sesion) => {
             const isAtendida = sesion.estado === 'atendida';
             const isPendiente = sesion.estado === 'pendiente';
@@ -397,6 +398,7 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
                         {/* Botón para Calificar Atención */}
                         {!sesion.calificacion && (
                           <Button
+                            data-cy="btn-calificar-sesion"
                             onClick={() => {
                               setSesionACalificar(sesion);
                               setModalCalificar(true);
