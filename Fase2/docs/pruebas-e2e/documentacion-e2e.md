@@ -121,4 +121,6 @@ Desde el directorio `/frontend`:
 ```bash
 # Modo gráfico (desarrollo/visualización)
 npm run cypress:open
+```
+
 
