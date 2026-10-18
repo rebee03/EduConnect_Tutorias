@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 560" width="1020px" height="560px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1020" height="560" fill="#ffffff"/>
+
+  <!-- Title Bar -->
+  <rect x="30" y="20" width="960" height="50" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="50" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Principios Heurísticos de Usabilidad de Jakob Nielsen en EduConnect</text>
+  <text x="735" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">Evaluación de Experiencia de Usuario (UX)</text>
+
+  <!-- 2x4 Grid of Heuristic Cards -->
+
+  <!-- Card 1: Visibilidad -->
+  <g transform="translate(35, 90)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#0284c7"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0369a1">1. Visibilidad del estado del sistema</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Indicadores visuales de carga (spinners) en peticiones asíncronas.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Badges de estado con color semántico (pendiente, aprobado, rechazado).</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Alertas informativas inmediatas y notificaciones toast de éxito/error.</text>
+  </g>
+
+  <!-- Card 2: Coincidencia Mundo Real -->
+  <g transform="translate(520, 90)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#8b5cf6"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#6d28d9">2. Coincidencia entre el sistema y el mundo real</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Metáfora universal de calificación de 0 a 5 estrellas.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Iconografía académica intuitiva (birrete, calendario, escudo disciplinario).</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Terminología docente familiar (materia, tutoría, plan de estudio, carnet).</text>
+  </g>
+
+  <!-- Card 3: Control y Libertad -->
+  <g transform="translate(35, 202)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#10b981"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#047857">3. Control y libertad del usuario</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Diálogos modales con botón explícito de cancelación y tecla Escape.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Confirmación de seguridad previa a cancelar tutorías o aplicar bajas.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Posibilidad de rectificar filtros y búsquedas con un solo clic.</text>
+  </g>
+
+  <!-- Card 4: Consistencia y Estándares -->
+  <g transform="translate(520, 202)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#f59e0b"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#b45309">4. Consistencia y estándares</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Patrón de navegación uniforme por pestañas en los tres roles de usuario.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Paleta de colores Tailwind semántica y estandarizada en todo el sistema.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Formato estandarizado para tablas paginadas y campos de formulario.</text>
+  </g>
+
+  <!-- Card 5: Prevención de Errores -->
+  <g transform="translate(35, 314)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#fef2f2" stroke="#fecaca" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#ef4444"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#b91c1c">5. Prevención de errores</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Validación estricta en cliente de archivos PDF (tipo MIME y máx. 5 MB).</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Bloqueo preventivo de citas solapadas antes de enviar la reserva.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Requisito obligatorio de justificación en rechazos de cuentas y reportes.</text>
+  </g>
+
+  <!-- Card 6: Reconocimiento antes que Recuerdo -->
+  <g transform="translate(520, 314)">
+    <rect x="0" y="0" width="465" height="98" rx="8" fill="#fdf4ff" stroke="#f0abfc" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="98" rx="3" fill="#d946ef"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#a21caf">6. Reconocimiento antes que recuerdo</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Menús desplegables con categorías tipificadas para reportes disciplinarios.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Despliegue de antecedentes y expediente completo en revisión admin.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Resúmenes contextuales de sesión visibles antes de calificar o denunciar.</text>
+  </g>
+
+  <!-- Card 7: Flexibilidad y Eficiencia -->
+  <g transform="translate(35, 426)">
+    <rect x="0" y="0" width="465" height="108" rx="8" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="108" rx="3" fill="#14b8a6"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f766e">7. Flexibilidad y eficiencia de uso</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Visor de PDF embebido: audita carnets y CVs sin descargar archivos.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Búsqueda rápida por texto libre y filtros combinados en tiempo real.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Exportación inmediata de reportes con un solo clic en Excel y PDF.</text>
+  </g>
+
+  <!-- Card 8: Diseño Estético y Minimalista -->
+  <g transform="translate(520, 426)">
+    <rect x="0" y="0" width="465" height="108" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="6" height="108" rx="3" fill="#64748b"/>
+    <text x="20" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#334155">8. Diseño estético y minimalista</text>
+    <text x="20" y="48" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Tarjetas con sombras suaves y generosos márgenes en blanco.</text>
+    <text x="20" y="66" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Tipografía legible y jerarquía visual estricta libre de ruido cognitivo.</text>
+    <text x="20" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" fill="#334155">• Tablas paginadas compactas que optimizan el espacio en pantalla.</text>
+  </g>
+</svg>

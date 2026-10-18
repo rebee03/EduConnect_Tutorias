@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 640" width="1020px" height="640px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1020" height="640" fill="#ffffff"/>
+
+  <!-- Title Bar -->
+  <rect x="30" y="20" width="960" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="50" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Algoritmo Determinístico de Detección de Traslapes Horarios</text>
+  <text x="750" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0369a1">Validación de Intervalos Semiabiertos [t1, t2)</text>
+
+  <!-- Formula Callout Box -->
+  <g transform="translate(30, 85)">
+    <rect x="0" y="0" width="960" height="55" rx="8" fill="#f0f9ff" stroke="#bae6fd" stroke-width="1.5"/>
+    <text x="30" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0369a1">Condición Matemática Pura:</text>
+    <text x="250" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0c4a6e">haySolapamiento(A, B) ⇔ max(inicioA, inicioB) &lt; min(finA, finB)</text>
+    <text x="800" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0284c7">overlap.helpers.js</text>
+  </g>
+
+  <!-- Step 0: Incoming Request -->
+  <g transform="translate(30, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="220" height="75" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="110" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Solicitud de Reserva</text>
+    <text x="110" y="42" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Estudiante + Tutor + Fecha</text>
+    <text x="110" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">Hora Inicio + Hora Fin</text>
+  </g>
+
+  <!-- Arrow to Validation 1 -->
+  <path d="M 250 197 L 290 197" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Validation 1: Día Hábil -->
+  <g transform="translate(290, 155)" filter="url(#shadow)">
+    <rect x="0" y="0" width="280" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">1. Validación de Día Hábil</text>
+    <text x="140" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">¿El tutor tiene horario registrado</text>
+    <text x="140" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">para ese día de la semana?</text>
+    <text x="140" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">(lunes a domingo en horarios_tutor)</text>
+  </g>
+
+  <!-- Error from Validation 1 -->
+  <path d="M 570 197 L 620 197" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="620" y="177" width="370" height="40" rx="6" fill="#fef2f2" stroke="#f87171"/>
+  <text x="805" y="196" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Rechazo: "El tutor no atiende en el día solicitado"</text>
+  <text x="805" y="208" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#ef4444" text-anchor="middle">HTTP 400 Bad Request</text>
+
+  <!-- Arrow down from Val 1 to Val 2 -->
+  <path d="M 430 240 L 430 270" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="445" y="258" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#10b981">Sí</text>
+
+  <!-- Validation 2: Franja Horaria del Tutor -->
+  <g transform="translate(290, 270)" filter="url(#shadow)">
+    <rect x="0" y="0" width="280" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">2. Contención en Rango del Tutor</text>
+    <text x="140" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">¿hora_inicio &gt;= tutor.hora_inicio Y</text>
+    <text x="140" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">hora_fin &lt;= tutor.hora_fin?</text>
+    <text x="140" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Intervalo dentro de la disponibilidad oficial</text>
+  </g>
+
+  <!-- Error from Validation 2 -->
+  <path d="M 570 312 L 620 312" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="620" y="292" width="370" height="40" rx="6" fill="#fef2f2" stroke="#f87171"/>
+  <text x="805" y="311" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Rechazo: "Horario fuera del rango de atención del tutor"</text>
+  <text x="805" y="323" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#ef4444" text-anchor="middle">HTTP 400 Bad Request</text>
+
+  <!-- Arrow down from Val 2 to Val 3 -->
+  <path d="M 430 355 L 430 385" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="445" y="373" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#10b981">Sí</text>
+
+  <!-- Validation 3: Traslape en Agenda del Tutor -->
+  <g transform="translate(290, 385)" filter="url(#shadow)">
+    <rect x="0" y="0" width="280" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">3. Traslape en Agenda del Tutor</text>
+    <text x="140" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">¿El tutor ya tiene otra tutoría</text>
+    <text x="140" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">activa que colisione con el intervalo?</text>
+    <text x="140" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">sesiones.estado IN ('pendiente', 'atendida')</text>
+  </g>
+
+  <!-- Error from Validation 3 -->
+  <path d="M 570 427 L 620 427" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="620" y="407" width="370" height="40" rx="6" fill="#fef2f2" stroke="#f87171"/>
+  <text x="805" y="426" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Rechazo: "El tutor ya tiene una sesión en ese horario"</text>
+  <text x="805" y="438" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#ef4444" text-anchor="middle">HTTP 409 Conflict</text>
+
+  <!-- Arrow down from Val 3 to Val 4 -->
+  <path d="M 430 470 L 430 500" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="445" y="488" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#10b981">Sí</text>
+
+  <!-- Validation 4: Traslape en Agenda del Estudiante -->
+  <g transform="translate(290, 500)" filter="url(#shadow)">
+    <rect x="0" y="0" width="280" height="85" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="140" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">4. Traslape en Agenda del Estudiante</text>
+    <text x="140" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">¿El estudiante ya tiene otra sesión</text>
+    <text x="140" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">agendada en ese mismo intervalo?</text>
+    <text x="140" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">Evita doble reservación concurrente</text>
+  </g>
+
+  <!-- Error from Validation 4 -->
+  <path d="M 570 542 L 620 542" stroke="#ef4444" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <rect x="620" y="522" width="370" height="40" rx="6" fill="#fef2f2" stroke="#f87171"/>
+  <text x="805" y="541" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#b91c1c" text-anchor="middle">Rechazo: "Ya tienes otra tutoría programada a esa hora"</text>
+  <text x="805" y="553" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#ef4444" text-anchor="middle">HTTP 409 Conflict</text>
+
+  <!-- Success Terminal (Left of Val 4) -->
+  <path d="M 290 542 L 230 542" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+  <text x="260" y="534" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#10b981">Sí</text>
+
+  <g transform="translate(30, 500)" filter="url(#shadow)">
+    <rect x="0" y="0" width="200" height="85" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="100" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">✅ RESERVA CONFIRMADA</text>
+    <text x="100" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155" text-anchor="middle">Inserta sesión en tabla 'sesiones'</text>
+    <text x="100" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#047857" text-anchor="middle">estado = 'pendiente'</text>
+    <text x="100" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#15803d" text-anchor="middle">HTTP 201 Created</text>
+  </g>
+
+  <!-- Explanatory note about contiguous slots -->
+  <text x="510" y="618" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#475569" text-anchor="middle">Nota: Los bloques contiguos (ej. 08:00–09:00 y 09:00–10:00) comparten frontera pero NO se solapan.</text>
+</svg>

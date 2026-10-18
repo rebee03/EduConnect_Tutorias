@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000px" height="700px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1000" height="700" fill="#ffffff"/>
+
+  <!-- Title Bar -->
+  <rect x="30" y="20" width="940" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="50" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#0f172a">Arquitectura en Capas del Backend (Layered Architecture — Express)</text>
+  <text x="760" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0284c7">Node.js 18 + PostgreSQL</text>
+
+  <!-- Incoming Request Pill -->
+  <g transform="translate(300, 85)">
+    <rect x="0" y="0" width="400" height="40" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" filter="url(#shadow)"/>
+    <text x="200" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#0369a1" text-anchor="middle">📥 Petición HTTP Entrante (JSON / Multipart / Bearer JWT)</text>
+  </g>
+
+  <!-- Arrow Request to Layer 1 -->
+  <path d="M 500 125 L 500 145" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 1: Enrutamiento -->
+  <g transform="translate(60, 145)">
+    <rect x="0" y="0" width="880" height="65" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="230" height="65" rx="8" fill="#0284c7"/>
+    <text x="115" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1. Capa de Rutas</text>
+    <text x="115" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#e0f2fe" text-anchor="middle">backend/src/routes/</text>
+
+    <g transform="translate(250, 12)">
+      <rect x="0" y="0" width="95" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="47" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">auth.routes</text>
+
+      <rect x="105" y="0" width="95" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="152" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">student.routes</text>
+
+      <rect x="210" y="0" width="95" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="257" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">tutor.routes</text>
+
+      <rect x="315" y="0" width="95" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="362" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">admin.routes</text>
+
+      <rect x="420" y="0" width="95" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="467" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">reportes.routes</text>
+
+      <rect x="525" y="0" width="90" height="40" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="570" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#0f172a" text-anchor="middle">user.routes</text>
+    </g>
+  </g>
+
+  <!-- Arrow Layer 1 to Layer 2 -->
+  <path d="M 500 210 L 500 228" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: Middlewares -->
+  <g transform="translate(60, 228)">
+    <rect x="0" y="0" width="880" height="65" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="230" height="65" rx="8" fill="#6366f1"/>
+    <text x="115" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2. Capa de Middlewares</text>
+    <text x="115" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#ede9fe" text-anchor="middle">backend/src/middlewares/</text>
+
+    <g transform="translate(250, 10)">
+      <rect x="0" y="0" width="195" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="97" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">auth.middleware.js</text>
+      <text x="97" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b" text-anchor="middle">Verificación firma JWT Bearer</text>
+
+      <rect x="210" y="0" width="195" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="307" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">role.middleware.js</text>
+      <text x="307" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b" text-anchor="middle">Control RBAC: admin, tutor, est.</text>
+
+      <rect x="420" y="0" width="195" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="517" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4338ca" text-anchor="middle">upload.middleware.js</text>
+      <text x="517" y="34" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b" text-anchor="middle">Multer: Filtro PDF/Img &amp; 5MB máx</text>
+    </g>
+  </g>
+
+  <!-- Arrow Layer 2 to Layer 3 -->
+  <path d="M 500 293 L 500 311" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 3: Controladores -->
+  <g transform="translate(60, 311)">
+    <rect x="0" y="0" width="880" height="65" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="230" height="65" rx="8" fill="#059669"/>
+    <text x="115" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3. Capa de Controladores</text>
+    <text x="115" y="46" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#d1fae5" text-anchor="middle">backend/src/controllers/</text>
+
+    <g transform="translate(250, 10)">
+      <rect x="0" y="0" width="615" height="44" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="15" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#047857">• Parseo de Parámetros: req.body, req.params, req.query, req.file</text>
+      <text x="15" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Invocación de servicios y retorno de códigos semánticos: 200, 201, 400, 401, 403, 404, 409, 500</text>
+    </g>
+  </g>
+
+  <!-- Arrow Layer 3 to Layer 4 -->
+  <path d="M 500 376 L 500 394" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 4: Servicios -->
+  <g transform="translate(60, 394)">
+    <rect x="0" y="0" width="880" height="75" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="230" height="75" rx="8" fill="#d97706"/>
+    <text x="115" y="32" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4. Capa de Servicios</text>
+    <text x="115" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#fef3c7" text-anchor="middle">backend/src/services/</text>
+
+    <g transform="translate(250, 10)">
+      <rect x="0" y="0" width="615" height="55" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="15" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#b45309">Reglas de Dominio y Transaccionalidad ACID Pura:</text>
+      <text x="15" y="33" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Transacciones compuestas (BEGIN/COMMIT/ROLLBACK) al atender sesión + plan de estudio + recursos</text>
+      <text x="15" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Algoritmo determinístico anti-traslape, cálculo de promedios de estrellas y agregaciones analíticas</text>
+    </g>
+  </g>
+
+  <!-- Branching Arrows from Layer 4 to Layer 5 (Utils) and Layer 6 (DB) -->
+  <path d="M 320 469 L 320 495" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M 680 469 L 680 495" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Layer 5: Utilidades y Motores (Left) -->
+  <g transform="translate(60, 495)">
+    <rect x="0" y="0" width="425" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="425" height="30" rx="8" fill="#475569"/>
+    <text x="212" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">5. Motores y Utilidades (backend/src/utils/)</text>
+
+    <g transform="translate(15, 40)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">• Bcrypt &amp; Crypto Token Generator (Tokens 24h &amp; 2FA)</text>
+      <text x="0" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">• overlap.helpers.js (Función matemática pura anti-traslape)</text>
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">• pdfkit: Constancias oficiales &amp; Reportes en PDF</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">• exceljs: Exportación de matrices analíticas</text>
+    </g>
+  </g>
+
+  <!-- Layer 6: Persistencia y Pool PostgreSQL (Right) -->
+  <g transform="translate(515, 495)">
+    <rect x="0" y="0" width="425" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="425" height="30" rx="8" fill="#047857"/>
+    <text x="212" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">6. Persistencia y Configuración (backend/src/config/)</text>
+
+    <g transform="translate(15, 40)">
+      <text x="0" y="12" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#065f46">• pg.Pool (Pool de conexiones transaccionales concurrentes)</text>
+      <text x="0" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155">• Consultas preparadas y parametrizadas anti-SQLi ($1, $2...)</text>
+      <text x="0" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155">• mailer.js (Transporte Nodemailer conectado a Mailhog SMTP)</text>
+      <text x="0" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#334155">• Plantillas HTML responsivas con logotipo embebido (cid:logo)</text>
+    </g>
+  </g>
+
+  <!-- Bottom Arrow to Response -->
+  <path d="M 500 605 L 500 635" stroke="#059669" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Outgoing Response Pill -->
+  <g transform="translate(250, 635)">
+    <rect x="0" y="0" width="500" height="42" rx="21" fill="#dcfce7" stroke="#16a34a" stroke-width="2" filter="url(#shadow)"/>
+    <text x="250" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">📤 Respuesta HTTP al Cliente (JSON Formateado / Stream PDF / Excel)</text>
+  </g>
+</svg>
