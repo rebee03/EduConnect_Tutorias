@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 580" width="1060px" height="580px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1060" height="580" fill="#ffffff"/>
+
+  <!-- Title Bar -->
+  <rect x="30" y="20" width="1000" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="50" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Pipeline de Integración y Entrega Continua (CI/CD) — GitHub Actions</text>
+  <text x="750" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0284c7">.github/workflows/backend-ci-cd.yml</text>
+
+  <!-- Trigger Event Pill -->
+  <g transform="translate(30, 95)" filter="url(#shadow)">
+    <rect x="0" y="0" width="200" height="60" rx="30" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8"/>
+    <circle cx="35" cy="30" r="16" fill="#0f172a"/>
+    <text x="35" y="35" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Git</text>
+    <text x="120" y="27" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Push a 'main'</text>
+    <text x="120" y="44" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#64748b">on: [push, pr]</text>
+  </g>
+
+  <!-- Arrow Trigger to Stage 1 -->
+  <path d="M 230 125 L 265 125" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- 4 Main Stages Horizontal Layout -->
+
+  <!-- Stage 1: Build -->
+  <g transform="translate(265, 90)" filter="url(#shadow)">
+    <rect x="0" y="0" width="165" height="340" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="0" y="0" width="165" height="40" rx="8" fill="#3b82f6"/>
+    <text x="82" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1. ETAPA BUILD</text>
+
+    <g transform="translate(12, 55)" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <text x="0" y="15" font-weight="700" fill="#1e40af">• Checkout v4</text>
+      <text x="0" y="32" fill="#475569">Descarga de código</text>
+
+      <text x="0" y="60" font-weight="700" fill="#1e40af">• Docker Buildx</text>
+      <text x="0" y="77" fill="#475569">Configuración de builder</text>
+
+      <text x="0" y="105" font-weight="700" fill="#1e40af">• GHA Cache</text>
+      <text x="0" y="122" fill="#475569">Caché inteligente de capas</text>
+
+      <text x="0" y="150" font-weight="700" fill="#1e40af">• Build Imagen</text>
+      <text x="0" y="167" fill="#475569">educonnect-backend</text>
+      <text x="0" y="182" font-size="9.5" fill="#64748b">node:18-alpine</text>
+
+      <rect x="0" y="215" width="141" height="50" rx="5" fill="#ffffff" stroke="#bfdbfe"/>
+      <text x="70" y="234" font-size="10" font-weight="700" fill="#1e40af" text-anchor="middle">Salida:</text>
+      <text x="70" y="252" font-size="9.5" fill="#334155" text-anchor="middle">Imagen lista para test</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage 1 to Stage 2 -->
+  <path d="M 430 260 L 465 260" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2: Unit Test (Jest) -->
+  <g transform="translate(465, 90)" filter="url(#shadow)">
+    <rect x="0" y="0" width="175" height="340" rx="8" fill="#fdf4ff" stroke="#d946ef" stroke-width="1.8"/>
+    <rect x="0" y="0" width="175" height="40" rx="8" fill="#c026d3"/>
+    <text x="87" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2. ETAPA TESTS</text>
+
+    <g transform="translate(12, 55)" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <text x="0" y="15" font-weight="700" fill="#86198f">• Node.js 18 Setup</text>
+      <text x="0" y="32" fill="#475569">npm ci (dependencias)</text>
+
+      <text x="0" y="60" font-weight="700" fill="#86198f">• Jest Runner</text>
+      <text x="0" y="77" fill="#475569">npm test -- --ci</text>
+
+      <text x="0" y="105" font-weight="700" fill="#86198f">• 110 Tests Unitarios</text>
+      <text x="0" y="122" fill="#475569">10 suites completas</text>
+      <text x="0" y="137" font-size="9.5" fill="#64748b">Mocks db &amp; mailer</text>
+
+      <rect x="0" y="160" width="151" height="60" rx="5" fill="#fee2e2" stroke="#f87171"/>
+      <text x="75" y="178" font-size="9.5" font-weight="700" fill="#b91c1c" text-anchor="middle">⛔ TEST GATE:</text>
+      <text x="75" y="194" font-size="9" fill="#991b1b" text-anchor="middle">Si falla algún test,</text>
+      <text x="75" y="208" font-size="9" font-weight="700" fill="#b91c1c" text-anchor="middle">SE ABORTA EL RUN</text>
+
+      <rect x="0" y="230" width="151" height="35" rx="5" fill="#ffffff" stroke="#f0abfc"/>
+      <text x="75" y="252" font-size="10" font-weight="700" fill="#047857" text-anchor="middle">100% Tests Pass ✓</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage 2 to Stage 3 -->
+  <path d="M 640 260 L 675 260" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3: E2E (Cypress) -->
+  <g transform="translate(675, 90)" filter="url(#shadow)">
+    <rect x="0" y="0" width="165" height="340" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="0" y="0" width="165" height="40" rx="8" fill="#15803d"/>
+    <text x="82" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3. ETAPA E2E</text>
+
+    <g transform="translate(12, 55)" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <text x="0" y="15" font-weight="700" fill="#166534">• Condicional:</text>
+      <text x="0" y="32" font-size="10" fill="#475569">vars.RUN_E2E == 'true'</text>
+
+      <text x="0" y="60" font-weight="700" fill="#166534">• Stack Orquestado</text>
+      <text x="0" y="77" fill="#475569">docker compose up -d</text>
+
+      <text x="0" y="105" font-weight="700" fill="#166534">• Cypress 13 Headless</text>
+      <text x="0" y="122" fill="#475569">5 suites de prueba</text>
+      <text x="0" y="137" font-size="9.5" fill="#64748b">Smoke, Auth, Citas...</text>
+
+      <rect x="0" y="215" width="141" height="50" rx="5" fill="#ffffff" stroke="#bbf7d0"/>
+      <text x="70" y="234" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">Validación:</text>
+      <text x="70" y="252" font-size="9.5" fill="#334155" text-anchor="middle">Flujos de usuario UI</text>
+    </g>
+  </g>
+
+  <!-- Arrow Stage 3 to Stage 4 -->
+  <path d="M 840 260 L 875 260" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4: Deploy & Health Check -->
+  <g transform="translate(875, 90)" filter="url(#shadow)">
+    <rect x="0" y="0" width="155" height="340" rx="8" fill="#f8fafc" stroke="#0284c7" stroke-width="1.8"/>
+    <rect x="0" y="0" width="155" height="40" rx="8" fill="#0284c7"/>
+    <text x="77" y="25" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4. DEPLOY &amp; HEALTH</text>
+
+    <g transform="translate(10, 55)" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">
+      <text x="0" y="15" font-weight="700" fill="#0369a1">• Despliegue Docker</text>
+      <text x="0" y="32" font-size="9.5" fill="#475569">postgres, mailhog, be</text>
+
+      <text x="0" y="60" font-weight="700" fill="#0369a1">• Inyección Secrets</text>
+      <text x="0" y="77" font-size="9.5" fill="#475569">DB_PASS, JWT_SECRET</text>
+
+      <text x="0" y="105" font-weight="700" fill="#0369a1">• Polling de Salud</text>
+      <text x="0" y="122" font-size="9.5" fill="#475569">curl /api/health</text>
+      <text x="0" y="137" font-size="9" fill="#64748b">Esperado: HTTP 200</text>
+
+      <rect x="0" y="195" width="135" height="70" rx="5" fill="#dcfce7" stroke="#86efac"/>
+      <text x="67" y="216" font-size="10.5" font-weight="700" fill="#15803d" text-anchor="middle">🎉 ÉXITO</text>
+      <text x="67" y="234" font-size="9" fill="#166534" text-anchor="middle">Despliegue Verificado</text>
+      <text x="67" y="248" font-size="8.5" fill="#166534" text-anchor="middle">Backend Running</text>
+    </g>
+  </g>
+
+  <!-- Summary Footer Box -->
+  <g transform="translate(30, 460)">
+    <rect x="0" y="0" width="1000" height="95" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+    <text x="25" y="28" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Garantías de Calidad del Flujo de Integración Continua:</text>
+    <text x="25" y="50" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#0284c7">Cero regresiones:</tspan> Ningún cambio puede integrarse a la rama principal 'main' sin aprobar la totalidad de las 110 pruebas unitarias de Jest.</text>
+    <text x="25" y="68" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#334155">• <tspan font-weight="700" fill="#10b981">Comprobación de salud:</tspan> La verificación de Docker Compose garantiza que el contenedor levanta y responde HTTP 200 en /api/health antes de liberar.</text>
+    <text x="25" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#64748b">• <tspan font-weight="700">Trazabilidad:</tspan> Registro de auditoría completo y logs de ejecución disponibles en el historial de GitHub Actions del repositorio.</text>
+  </g>
+</svg>
