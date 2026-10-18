@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 520" width="860px" height="520px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowInclude" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowExtend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Header -->
+  <rect x="0" y="0" width="860" height="520" fill="#ffffff"/>
+  
+  <rect x="180" y="50" width="500" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="200" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">EduConnect — Plataforma de Gestión de Tutorías Académicas</text>
+<circle cx="85" cy="124" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="136" x2="85" y2="166" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="67" y1="148" x2="103" y2="148" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="166" x2="71" y2="192" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="166" x2="99" y2="192" stroke="#1e293b" stroke-width="2.5"/>
+<text x="85" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Estudiante</text>
+<circle cx="85" cy="324" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="336" x2="85" y2="366" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="67" y1="348" x2="103" y2="348" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="366" x2="71" y2="392" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="85" y1="366" x2="99" y2="392" stroke="#1e293b" stroke-width="2.5"/>
+<text x="85" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Tutor</text>
+<circle cx="775" cy="124" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="136" x2="775" y2="166" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="757" y1="148" x2="793" y2="148" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="166" x2="761" y2="192" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="166" x2="789" y2="192" stroke="#1e293b" stroke-width="2.5"/>
+<text x="775" y="210" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Administrador</text>
+<circle cx="775" cy="324" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="336" x2="775" y2="366" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="757" y1="348" x2="793" y2="348" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="366" x2="761" y2="392" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="775" y1="366" x2="789" y2="392" stroke="#1e293b" stroke-width="2.5"/>
+<text x="775" y="410" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Servidor SMTP / Correo</text>
+<line x1="115" y1="150" x2="250" y2="235" stroke="#475569" stroke-width="1.8"/>
+<line x1="115" y1="350" x2="250" y2="285" stroke="#475569" stroke-width="1.8"/>
+<line x1="745" y1="150" x2="610" y2="235" stroke="#475569" stroke-width="1.8"/>
+<line x1="745" y1="350" x2="610" y2="285" stroke="#475569" stroke-width="1.8"/>
+<ellipse cx="430" cy="260" rx="195" ry="80" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="430" y="241.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Gestionar Tutorías Académicas,</text>
+<text x="430" y="256.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Planes de Estudio Estructurados,</text>
+<text x="430" y="271.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Constancias Formales y Supervisión</text>
+<text x="430" y="286.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Administrativa Integral (2FA)</text>
+</svg>

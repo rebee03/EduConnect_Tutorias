@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" width="980px" height="580px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowInclude" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowExtend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Header -->
+  <rect x="0" y="0" width="980" height="580" fill="#ffffff"/>
+  
+  <rect x="190" y="40" width="610" height="500" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="210" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Módulo 3: Planes de Estudio, Constancias y Evaluación — Estudiante</text>
+<circle cx="90" cy="234" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="246" x2="90" y2="276" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="72" y1="258" x2="108" y2="258" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="276" x2="76" y2="302" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="276" x2="104" y2="302" stroke="#1e293b" stroke-width="2.5"/>
+<text x="90" y="320" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Estudiante</text>
+<circle cx="890" cy="434" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="446" x2="890" y2="476" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="872" y1="458" x2="908" y2="458" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="476" x2="876" y2="502" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="476" x2="904" y2="502" stroke="#1e293b" stroke-width="2.5"/>
+<text x="890" y="520" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Administración / Tribunal</text>
+<ellipse cx="350" cy="110" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="106.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU3-1: Visualización Plan de</text>
+<text x="350" y="121.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Estudio y Recursos Didácticos</text>
+<ellipse cx="350" cy="225" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="221.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU3-2: Generación y Descarga</text>
+<text x="350" y="236.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">de Constancia Oficial en PDF</text>
+<ellipse cx="350" cy="340" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="336.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU3-3: Calificación de la</text>
+<text x="350" y="351.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Tutoría (0 a 5 Estrellas)</text>
+<ellipse cx="350" cy="455" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="451.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU3-4: Reporte Disciplinario</text>
+<text x="350" y="466.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">de Tutor por el Estudiante</text>
+<ellipse cx="660" cy="110" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="106.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Acceder a Enlaces y</text>
+<text x="660" y="121.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Materiales Didácticos</text>
+<ellipse cx="660" cy="225" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="221.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Estampar Sello y Firma</text>
+<text x="660" y="236.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Digital del Tutor en PDF</text>
+<ellipse cx="660" cy="340" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="336.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Actualizar Promedio</text>
+<text x="660" y="351.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Global del Tutor en Vivo</text>
+<ellipse cx="660" cy="455" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="451.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Tipificar Denuncia (5 cat.)</text>
+<text x="660" y="466.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">y Enrutar a Administración</text>
+<line x1="120" y1="250" x2="225" y2="110" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="260" x2="225" y2="225" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="270" x2="225" y2="340" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="280" x2="225" y2="455" stroke="#475569" stroke-width="1.8"/>
+<line x1="860" y1="455" x2="770" y2="455" stroke="#475569" stroke-width="1.8"/>
+<line x1="550" y1="110" x2="475" y2="110" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowExtend)"/>
+<rect x="476.5" y="101.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="114.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;extend&gt;&gt;</text>
+<line x1="475" y1="225" x2="550" y2="225" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="216.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="229.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<line x1="475" y1="340" x2="550" y2="340" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="331.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="344.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<line x1="475" y1="455" x2="550" y2="455" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="446.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="459.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+</svg>
