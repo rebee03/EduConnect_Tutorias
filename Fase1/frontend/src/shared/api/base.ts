@@ -4,7 +4,7 @@ import { setupInterceptors } from './interceptors';
 /**
  * URL base de la API obtenida desde las variables de entorno de Vite.
  */
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:4000/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://3.140.210.62:4000/api';
 
 /**
  * Instancia central de Axios para realizar peticiones HTTP a la API.

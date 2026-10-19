@@ -119,7 +119,7 @@ export interface AnalisisRegistros {
   };
 }
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:4000/api';
+const API_URL = import.meta.env.VITE_API_URL || 'http://3.140.210.62:4000/api';
 
 const getAuthHeaders = () => ({
   'Content-Type': 'application/json',

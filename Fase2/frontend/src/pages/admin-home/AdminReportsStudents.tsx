@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Download, Filter } from 'lucide-react';
+import { Search, Filter } from 'lucide-react';
 import { adminApi } from '../../shared/api/admin.api';
 import type { ReporteEstudiante } from '../../shared/api/admin.api';
 

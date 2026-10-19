@@ -51,7 +51,7 @@ Debe mostrar las tablas `usuarios`, `tutores`, `administradores`, `horarios_tuto
 Todo correo enviado por el sistema (aprobación, rechazo, baja, cancelación, acuse de registro) se puede consultar en la bandeja web de Mailhog:
 
 ```
-http://127.0.0.1:8025
+http://3.140.210.62:8025
 ```
 
 ### Detener los servicios

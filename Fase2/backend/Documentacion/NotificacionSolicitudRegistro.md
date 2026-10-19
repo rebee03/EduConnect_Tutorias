@@ -104,7 +104,7 @@ docker compose up -d
 1. Registrar un estudiante:
 
    ```
-   POST http://127.0.0.1:4000/api/auth/register/estudiante
+   POST http://3.140.210.62:4000/api/auth/register/estudiante
    Content-Type: multipart/form-data
 
    nombre=Ana  apellido=Prueba  carnet_id=202099999
@@ -112,7 +112,7 @@ docker compose up -d
    telefono=55551234
    ```
 
-2. Revisar la bandeja en <http://127.0.0.1:8025> — debe llegar el correo a
+2. Revisar la bandeja en <http://3.140.210.62:8025> — debe llegar el correo a
    `ana.prueba@estudiante.edu` con el asunto de acuse y el estado `pendiente`.
 3. Repetir con `POST /api/auth/register/tutor` (foto obligatoria) → mismo correo.
 4. Apagar Mailhog (`docker compose stop mailhog`) y registrar otro usuario → el
