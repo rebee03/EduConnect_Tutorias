@@ -221,7 +221,7 @@ export const StudentSessions = ({ onVerPlan, onCalificacionRealizada }: StudentS
                         {/* Foto real del tutor o avatar con iniciales con estilo del login (#1c4477) */}
                         {sesion.tutor.foto_url ? (
                           <img
-                            src={`http://127.0.0.1:4000/${sesion.tutor.foto_url}`}
+                            src={`http://3.140.210.62:4000/${sesion.tutor.foto_url}`}
                             alt={`${sesion.tutor.nombre} ${sesion.tutor.apellido}`}
                             className="w-12 h-12 rounded-full object-cover border-2 border-[#1c4477] shadow-xs shrink-0 ring-2 ring-[#1c4477]/20"
                           />

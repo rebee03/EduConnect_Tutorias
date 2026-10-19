@@ -1,5 +1,5 @@
 ### 1. Solicitar token
-POST http://127.0.0.1:4000/api/auth/solicitar-token
+POST http://3.140.210.62:4000/api/auth/solicitar-token
 Content-Type: application/json
 
 {
@@ -8,7 +8,7 @@ Content-Type: application/json
 
 ### 2. Iniciar sesión como Estudiante (Ana Martínez)
 # @name loginEstudiante
-POST http://127.0.0.1:4000/api/auth/login
+POST http://3.140.210.62:4000/api/auth/login
 Content-Type: application/json
 
 {
@@ -17,11 +17,11 @@ Content-Type: application/json
 }
 
 ### 3. Obtener sesiones del estudiante (incluye objeto calificacion)
-GET http://127.0.0.1:4000/api/student/sesiones
+GET http://3.140.210.62:4000/api/student/sesiones
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 
 ### 4. Calificar una sesión atendida (Éxito - 0 a 5 estrellas y comentario opcional)
-POST http://127.0.0.1:4000/api/student/sesiones/5/calificar
+POST http://3.140.210.62:4000/api/student/sesiones/5/calificar
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 Content-Type: application/json
 
@@ -31,7 +31,7 @@ Content-Type: application/json
 }
 
 ### 5. Intento de calificar sesión pendiente (Debe fallar con 400)
-POST http://127.0.0.1:4000/api/student/sesiones/25/calificar
+POST http://3.140.210.62:4000/api/student/sesiones/25/calificar
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 Content-Type: application/json
 
@@ -41,7 +41,7 @@ Content-Type: application/json
 }
 
 ### 6. Intento de calificar sesión cancelada (Debe fallar con 400)
-POST http://127.0.0.1:4000/api/student/sesiones/9/calificar
+POST http://3.140.210.62:4000/api/student/sesiones/9/calificar
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 Content-Type: application/json
 
@@ -51,12 +51,12 @@ Content-Type: application/json
 }
 
 ### 7. Consultar catálogo de tutores (muestra promedio y total de calificaciones)
-GET http://127.0.0.1:4000/api/users/tutores
+GET http://3.140.210.62:4000/api/users/tutores
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 
 ### 8. Iniciar sesión como Tutor (Carlos Gómez)
 # @name loginTutor
-POST http://127.0.0.1:4000/api/auth/login
+POST http://3.140.210.62:4000/api/auth/login
 Content-Type: application/json
 
 {
@@ -65,15 +65,15 @@ Content-Type: application/json
 }
 
 ### 9. Obtener estadísticas globales del tutor
-GET http://127.0.0.1:4000/api/tutor/estadisticas
+GET http://3.140.210.62:4000/api/tutor/estadisticas
 Authorization: Bearer {{loginTutor.response.body.token}}
 
 ### 10. Obtener historial de sesiones del tutor con calificaciones
-GET http://127.0.0.1:4000/api/tutor/sesiones/historial
+GET http://3.140.210.62:4000/api/tutor/sesiones/historial
 Authorization: Bearer {{loginTutor.response.body.token}}
 
 ### 11. Reportar a un tutor por conducta o desempeño (Estudiante - Sesión Atendida)
-POST http://127.0.0.1:4000/api/student/sesiones/5/reportar
+POST http://3.140.210.62:4000/api/student/sesiones/5/reportar
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 Content-Type: application/json
 
@@ -83,7 +83,7 @@ Content-Type: application/json
 }
 
 ### 12. Intento de reportar sesión pendiente (Debe fallar con 400)
-POST http://127.0.0.1:4000/api/student/sesiones/25/reportar
+POST http://3.140.210.62:4000/api/student/sesiones/25/reportar
 Authorization: Bearer {{loginEstudiante.response.body.token}}
 Content-Type: application/json
 
@@ -94,7 +94,7 @@ Content-Type: application/json
 
 ### 13. Iniciar sesión como Administrador (1er factor)
 # @name loginAdmin
-POST http://127.0.0.1:4000/api/auth/login
+POST http://3.140.210.62:4000/api/auth/login
 Content-Type: application/json
 
 {
@@ -103,11 +103,11 @@ Content-Type: application/json
 }
 
 ### 14. Administrador: Consultar listado de denuncias/reportes de tutores
-GET http://127.0.0.1:4000/api/admin/reportes-tutores?estado=pendiente
+GET http://3.140.210.62:4000/api/admin/reportes-tutores?estado=pendiente
 Authorization: Bearer {{loginAdmin.response.body.token}}
 
 ### 15. Administrador: Resolver reporte y dar de baja al tutor
-PATCH http://127.0.0.1:4000/api/admin/reportes-tutores/1/resolver
+PATCH http://3.140.210.62:4000/api/admin/reportes-tutores/1/resolver
 Authorization: Bearer {{loginAdmin.response.body.token}}
 Content-Type: application/json
 
