@@ -171,13 +171,13 @@ En este sprint se seleccionaron todas las historias de usuario con prioridad alt
 ### Estado del Tablero
 
 #### Estado inicial
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint1_Daily1.png)
+![alt text](./capturas-tablero-f2/Sprint1_Daily1.png)
 
 #### Estado Intermedio
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint1_Daily3.png)
+![alt text](./capturas-tablero-f2/Sprint1_Daily3.png)
 
 #### Estado Final
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint1_Daily6.png)
+![alt text](./capturas-tablero-f2/Sprint1_Daily6.png)
 
 ## Fase 2 - Sprint 2 (01/10/2026 — 08/10/2026)
 
@@ -198,10 +198,10 @@ En este sprint se abordaron las historias de usuario restantes del sistema, corr
 ### Estado del Tablero
 
 #### Estado inicial
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint2_Daily1.png)
+![alt text](./capturas-tablero-f2/Sprint2_Daily1.png)
 
 #### Estado intermedio
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint2_Daily4.png)
+![alt text](./capturas-tablero-f2/Sprint2_Daily4.png)
 
 #### Estado final
-![alt text](/docs/scrumban/capturas-tablero-f2/Sprint2_Daily6.png)
+![alt text](./capturas-tablero-f2/Sprint2_Daily6.png)
