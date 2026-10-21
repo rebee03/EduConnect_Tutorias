@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 680" width="1060px" height="680px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="115%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1060" height="680" fill="#ffffff"/>
+
+  <!-- Top Title Bar -->
+  <rect x="25" y="20" width="1010" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="45" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0f172a">Arquitectura Global del Sistema — EduConnect (Fase 2)</text>
+  <text x="760" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0369a1">Multicapa Desacoplada (SPA + REST API)</text>
+
+  <!-- Left: Actors -->
+  <g transform="translate(25, 95)">
+    <rect x="0" y="0" width="130" height="420" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="65" y="30" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">Actores</text>
+
+    <!-- Student Actor -->
+    <g transform="translate(25, 50)">
+      <circle cx="40" cy="22" r="14" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+      <path d="M 24 54 C 24 40, 56 40, 56 54" fill="#0284c7"/>
+      <text x="40" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">Estudiante</text>
+    </g>
+
+    <!-- Tutor Actor -->
+    <g transform="translate(25, 175)">
+      <circle cx="40" cy="22" r="14" fill="#f3e8ff" stroke="#7c3aed" stroke-width="2"/>
+      <path d="M 24 54 C 24 40, 56 40, 56 54" fill="#7c3aed"/>
+      <text x="40" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">Tutor</text>
+    </g>
+
+    <!-- Admin Actor -->
+    <g transform="translate(25, 300)">
+      <circle cx="40" cy="22" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <path d="M 24 54 C 24 40, 56 40, 56 54" fill="#dc2626"/>
+      <text x="40" y="74" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle">Administrador</text>
+    </g>
+  </g>
+
+  <!-- Arrow Actors -> Frontend -->
+  <path d="M 155 240 L 195 240" stroke="#0284c7" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="175" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#0369a1" text-anchor="middle">HTTP:5173</text>
+
+  <!-- Middle Left: Frontend SPA (React + Vite) -->
+  <g transform="translate(195, 95)">
+    <rect x="0" y="0" width="220" height="420" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="220" height="38" rx="8" fill="#0284c7"/>
+    <text x="110" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Frontend SPA (React 18 + TS)</text>
+    
+    <g transform="translate(12, 50)">
+      <rect x="0" y="0" width="196" height="50" rx="5" fill="#ffffff" stroke="#bae6fd"/>
+      <text x="10" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Feature-Sliced Design</text>
+      <text x="10" y="38" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">app / pages / widgets / features</text>
+
+      <rect x="0" y="60" width="196" height="58" rx="5" fill="#ffffff" stroke="#bae6fd"/>
+      <text x="10" y="80" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Vistas y Portales por Rol</text>
+      <text x="10" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Portal Estudiante / Tutor</text>
+      <text x="10" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Panel Admin &amp; Visor PDF Embebido</text>
+
+      <rect x="0" y="128" width="196" height="58" rx="5" fill="#ffffff" stroke="#bae6fd"/>
+      <text x="10" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Estilos &amp; Componentes</text>
+      <text x="10" y="164" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Tailwind CSS &amp; Lucide Icons</text>
+      <text x="10" y="178" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• StarRating, PdfUpload, Modales</text>
+
+      <rect x="0" y="196" width="196" height="58" rx="5" fill="#ffffff" stroke="#bae6fd"/>
+      <text x="10" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0369a1">Cliente HTTP Axios</text>
+      <text x="10" y="232" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Interceptor JWT Bearer</text>
+      <text x="10" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#475569">• Manejo centralizado de errores</text>
+
+      <rect x="0" y="264" width="196" height="42" rx="5" fill="#e0f2fe" stroke="#38bdf8"/>
+      <text x="10" y="282" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#0369a1">Servidor Local Vite</text>
+      <text x="10" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b">Puerto 5173 (Docker Container)</text>
+    </g>
+  </g>
+
+  <!-- Arrow Frontend -> Backend -->
+  <path d="M 415 280 L 465 280" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+  <text x="440" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#0369a1" text-anchor="middle">REST / JSON</text>
+  <text x="440" y="298" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b" text-anchor="middle">JWT Bearer</text>
+
+  <!-- Middle Right: Backend Layered Application (Node.js + Express) -->
+  <g transform="translate(465, 95)">
+    <rect x="0" y="0" width="265" height="420" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="265" height="38" rx="8" fill="#334155"/>
+    <text x="132" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Backend API (Node.js 18 + Express)</text>
+
+    <g transform="translate(12, 50)">
+      <!-- Routes -->
+      <rect x="0" y="0" width="241" height="48" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="10" y="20" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">1. Rutas REST (/api/*)</text>
+      <text x="10" y="36" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">auth, student, tutor, admin, reportes</text>
+
+      <!-- Middlewares -->
+      <rect x="0" y="56" width="241" height="48" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="10" y="76" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">2. Middlewares de Seguridad</text>
+      <text x="10" y="92" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">auth.middleware (JWT), role.middleware, Multer</text>
+
+      <!-- Controllers -->
+      <rect x="0" y="112" width="241" height="48" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="10" y="132" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">3. Controladores HTTP</text>
+      <text x="10" y="148" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">Validación payloads, códigos de respuesta semánticos</text>
+
+      <!-- Services -->
+      <rect x="0" y="168" width="241" height="54" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="10" y="188" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">4. Capa de Servicios &amp; Negocio</text>
+      <text x="10" y="204" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">• Transaccionalidad atómica (BEGIN/COMMIT)</text>
+      <text x="10" y="216" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">• Algoritmo anti-traslape horarios</text>
+
+      <!-- Utils & Export -->
+      <rect x="0" y="230" width="241" height="54" rx="5" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="10" y="250" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0f172a">5. Motores y Utilidades</text>
+      <text x="10" y="266" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">• pdfkit: Constancias oficiales &amp; Reportes</text>
+      <text x="10" y="278" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#475569">• exceljs: Exportación de métricas</text>
+
+      <!-- Server Port info -->
+      <rect x="0" y="292" width="241" height="40" rx="5" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <text x="10" y="310" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#334155">Puerto 4000 (Host/Contenedor)</text>
+      <text x="10" y="324" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#64748b">Health Check en /api/health</text>
+    </g>
+  </g>
+
+  <!-- Connectors Backend -> Services -->
+  <path d="M 730 180 L 775 180" stroke="#475569" stroke-width="2" marker-end="url(#arrowHead)"/>
+  <path d="M 730 290 L 775 290" stroke="#475569" stroke-width="2" marker-end="url(#arrowHead)"/>
+  <path d="M 730 400 L 775 400" stroke="#475569" stroke-width="2" marker-end="url(#arrowHead)"/>
+
+  <!-- Right: Persistencia & Servicios Docker -->
+  <g transform="translate(775, 95)">
+    <rect x="0" y="0" width="260" height="420" rx="8" fill="#f8fafc" stroke="#10b981" stroke-width="1.8" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="260" height="38" rx="8" fill="#047857"/>
+    <text x="130" y="24" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Persistencia &amp; Servicios (Docker)</text>
+
+    <!-- PostgreSQL -->
+    <g transform="translate(12, 50)">
+      <rect x="0" y="0" width="236" height="98" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+      <text x="12" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#065f46">PostgreSQL 15/16 (Puerto 5432)</text>
+      <text x="12" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Esquema 3FN con 11 tablas relacionales</text>
+      <text x="12" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Índices de rendimiento (búsquedas y citas)</text>
+      <text x="12" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Inicialización: schema.sql &amp; seed.sql</text>
+      <text x="12" y="85" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="600" fill="#047857">Volumen persistente: postgres_data</text>
+    </g>
+
+    <!-- Filesystem /uploads -->
+    <g transform="translate(12, 160)">
+      <rect x="0" y="0" width="236" height="92" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+      <text x="12" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#065f46">Volumen de Archivos (/uploads)</text>
+      <text x="12" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• uploads/profiles: Fotos de perfil</text>
+      <text x="12" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Carnets y CVs en PDF (5MB máx)</text>
+      <text x="12" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• uploads/auth_files: Archivo 2FA admin</text>
+      <text x="12" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#64748b">Montado local en ./backend/uploads</text>
+    </g>
+
+    <!-- Mailhog -->
+    <g transform="translate(12, 265)">
+      <rect x="0" y="0" width="236" height="85" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1.2"/>
+      <text x="12" y="22" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#065f46">Mailhog (SMTP Desarrollo)</text>
+      <text x="12" y="40" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Puerto 1025: Protocolo SMTP local</text>
+      <text x="12" y="55" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#334155">• Puerto 8025: Interfaz Web para auditoría</text>
+      <text x="12" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#047857">Tokens de bienvenida, bajas y cancelaciones</text>
+    </g>
+  </g>
+
+  <!-- Bottom: Quality & DevOps -->
+  <g transform="translate(25, 535)">
+    <rect x="0" y="0" width="1010" height="120" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="25" y="26" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">Aseguramiento de Calidad y Ciclo DevOps (Automatización &amp; CI/CD):</text>
+
+    <!-- Jest Unit Tests -->
+    <rect x="25" y="40" width="300" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="40" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#c026d3">Jest (Backend Unit Testing)</text>
+    <text x="40" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• 10 suites con 110 tests automatizados</text>
+    <text x="40" y="93" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• Mocks de db (pg.Pool) y notificaciones</text>
+
+    <!-- Cypress E2E -->
+    <rect x="355" y="40" width="300" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="370" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#059669">Cypress 13 (Frontend E2E)</text>
+    <text x="370" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• 5 suites de validación en navegador real</text>
+    <text x="370" y="93" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• Smoke, 1FA/2FA, Historial, Atención y Admin</text>
+
+    <!-- GitHub Actions -->
+    <rect x="685" y="40" width="300" height="65" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="700" y="60" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0284c7">GitHub Actions (CI/CD Pipeline)</text>
+    <text x="700" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• Build con Docker Buildx y GHA Cache</text>
+    <text x="700" y="93" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#475569">• Test gate obligatorio + Sondeo a /api/health</text>
+  </g>
+</svg>

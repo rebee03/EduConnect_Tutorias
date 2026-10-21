@@ -3,7 +3,8 @@ import type { User } from '../../../entities/session/model/sessionSlice';
 
 export interface LoginCredentials {
   correo: string;
-  contrasena: string;
+  contrasena?: string;
+  token?: string;
 }
 
 export interface LoginSuccessResponse {

@@ -22,10 +22,10 @@ export const LoginPage = () => {
       {/* Columna Izquierda: Imagen (Oculta en móviles) */}
       <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-r from-blue-100 via-blue-50 to-white items-center justify-center p-12 relative overflow-hidden">
         <div className="w-full max-w-xl xl:max-w-2xl z-10">
-          <img 
-            src={tutorImage} 
-            alt="Ilustración de Tutor" 
-            className="w-full h-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-500 ease-in-out" 
+          <img
+            src={tutorImage}
+            alt="Ilustración de Tutor"
+            className="w-full h-auto object-contain drop-shadow-md hover:scale-105 transition-transform duration-500 ease-in-out"
           />
         </div>
       </div>
@@ -38,6 +38,7 @@ export const LoginPage = () => {
               src="/android-chrome-192x192.png"
               alt="EduConnect Logo"
               className="w-32 h-32 object-contain mb-2 drop-shadow-sm"
+              data-cy="educonnect-logo"
             />
             <p className="text-sm text-gray-600 font-medium">
               {step === 'login'

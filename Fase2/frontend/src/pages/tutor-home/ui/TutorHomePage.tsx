@@ -26,7 +26,7 @@ export const TutorHomePage = () => {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-8 relative">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Encabezado */}
         <div className="flex justify-between items-center mb-8 bg-white p-4 rounded-lg shadow-sm border border-gray-200">
           <h1 className="text-3xl font-extrabold text-gray-900 flex-1 whitespace-nowrap">
@@ -36,9 +36,9 @@ export const TutorHomePage = () => {
             {user && (
               <div className="flex items-center gap-2 text-gray-700 font-medium">
                 {user.foto_url ? (
-                  <img 
-                    src={`http://127.0.0.1:4000/${user.foto_url}`} 
-                    alt="Perfil" 
+                  <img
+                    src={`http://3.140.210.62:4000/${user.foto_url}`}
+                    alt="Perfil"
                     className="w-8 h-8 rounded-full object-cover border border-gray-200"
                   />
                 ) : (
@@ -47,38 +47,37 @@ export const TutorHomePage = () => {
                 <span>{user.nombre} {user.apellido}</span>
               </div>
             )}
-            <Button 
-              onClick={handleLogout} 
+            <Button
+              data-cy="btn-cerrar-sesion"
+              onClick={handleLogout}
               className="bg-red-600 hover:bg-red-700 text-white font-medium px-6 border-transparent transition-colors"
             >
               Cerrar Sesión
             </Button>
           </div>
         </div>
-        
+
         {/* Sistema de Pestañas (Tabs) */}
-        <div className="flex bg-gray-200 p-1 rounded-lg mb-6 max-w-lg mx-auto">
+        <div data-cy="tutor-tabs" className="flex bg-gray-200 p-1 rounded-lg mb-6 max-w-lg mx-auto">
           <button
+            data-cy="btn-sesiones-tutor"
             onClick={() => setActiveTab('sesiones')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
-              activeTab === 'sesiones' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
-            }`}
+            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${activeTab === 'sesiones' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              }`}
           >
             Mis Sesiones
           </button>
           <button
             onClick={() => setActiveTab('horarios')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
-              activeTab === 'horarios' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
-            }`}
+            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${activeTab === 'horarios' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              }`}
           >
             Configurar Horarios
           </button>
           <button
             onClick={() => setActiveTab('perfil')}
-            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${
-              activeTab === 'perfil' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
-            }`}
+            className={`flex-1 text-sm py-2 px-4 rounded-md font-medium transition-colors ${activeTab === 'perfil' ? 'bg-white text-blue-700 shadow-sm' : 'text-gray-600 hover:text-gray-900'
+              }`}
           >
             Mi Perfil
           </button>
@@ -88,7 +87,7 @@ export const TutorHomePage = () => {
         {activeTab === 'horarios' && <TutorSchedule />}
         {activeTab === 'sesiones' && <TutorSessions />}
         {activeTab === 'perfil' && <TutorProfile />}
-        
+
       </div>
     </div>
   );

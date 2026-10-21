@@ -1,0 +1,150 @@
+name: Backend CI/CD
+
+# El enunciado de la Fase 2 exige que el pipeline corra SOLO con push a main
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # ---------------------------------------------------------------
+  # 1. BUILD: genera la imagen Docker del backend
+  # ---------------------------------------------------------------
+  build:
+    name: Build imagen Docker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Construir imagen del backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./Fase2/backend
+          file: ./Fase2/backend/Dockerfile
+          push: false
+          tags: educonnect-backend:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------
+  # 2. TEST: pruebas unitarias (jest). Si fallan, no hay deploy
+  # ---------------------------------------------------------------
+  test:
+    name: Pruebas unitarias
+    runs-on: ubuntu-latest
+    needs: build
+    defaults:
+      run:
+        working-directory: Fase2/backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18            # igual que el Dockerfile (node:18-alpine)
+          cache: npm
+          cache-dependency-path: Fase2/backend/package-lock.json
+
+      - run: npm ci
+      - run: npm test -- --ci
+
+  # ---------------------------------------------------------------
+  # 2b. E2E (Cypress): apagado por defecto.
+  #     Se activa creando la variable de repositorio RUN_E2E = true
+  # ---------------------------------------------------------------
+  e2e:
+    name: Pruebas E2E (Cypress)
+    runs-on: ubuntu-latest
+    needs: test
+    if: ${{ vars.RUN_E2E == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar carpetas de uploads
+        working-directory: Fase2
+        run: mkdir -p backend/uploads/profiles backend/uploads/auth_files
+
+      - name: Crear archivo .env
+        working-directory: Fase2
+        run: |
+          cat > .env <<'EOF'
+          DB_USER=educonnect_user
+          DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+          DB_NAME=educonnect_db
+          JWT_SECRET=${{ secrets.JWT_SECRET }}
+          PORT=4000
+          SMTP_HOST=mailhog
+          SMTP_PORT=1025
+          EOF
+
+      - name: Levantar toda la aplicación
+        working-directory: Fase2
+        run: docker compose up -d --build
+
+      - name: Ejecutar Cypress
+        uses: cypress-io/github-action@v6
+        with:
+          working-directory: Fase2/frontend
+          wait-on: 'http://3.140.210.62:5173'
+          wait-on-timeout: 120
+          config: baseUrl=http://3.140.210.62:5173
+
+      - name: Guardar capturas si Cypress falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: Fase2/frontend/cypress/screenshots
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------
+  # 3. DEPLOY: el backend se ejecuta en el runner de GitHub
+  #    Corre solo si Test pasó y E2E pasó o está desactivado
+  # ---------------------------------------------------------------
+  deploy:
+    name: Deploy en el runner
+    runs-on: ubuntu-latest
+    needs: [test, e2e]
+    if: ${{ !cancelled() && needs.test.result == 'success' && (needs.e2e.result == 'success' || needs.e2e.result == 'skipped') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar carpetas de uploads
+        working-directory: Fase2
+        run: mkdir -p backend/uploads/profiles backend/uploads/auth_files
+
+      - name: Crear archivo .env
+        working-directory: Fase2
+        run: |
+          cat > .env <<'EOF'
+          DB_USER=educonnect_user
+          DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+          DB_NAME=educonnect_db
+          JWT_SECRET=${{ secrets.JWT_SECRET }}
+          PORT=4000
+          SMTP_HOST=mailhog
+          SMTP_PORT=1025
+          EOF
+
+      - name: Levantar backend, base de datos y mailhog
+        working-directory: Fase2
+        run: docker compose up -d --build postgres mailhog backend
+
+      - name: Verificar que el backend responde
+        working-directory: Fase2
+        run: |
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /tmp/health.txt -w "%{http_code}" http://localhost:4000/api/health || true)
+            echo "Intento $i: HTTP $code"
+            if [ "$code" = "200" ]; then
+              cat /tmp/health.txt; echo
+              echo "Backend desplegado correctamente"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "El backend no respondio a tiempo"
+          docker compose logs backend
+          exit 1
+          

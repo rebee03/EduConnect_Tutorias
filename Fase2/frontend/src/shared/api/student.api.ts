@@ -12,6 +12,52 @@ export interface TutorCatalogo {
   universidad_graduacion: string | null;
   genero: string | null;
   fecha_nacimiento: string | null;
+  calificacion_promedio?: number;
+  total_calificaciones?: number;
+}
+
+export interface CalificacionSesion {
+  id: number;
+  sesion_id?: number;
+  estrellas: number;
+  comentario: string | null;
+  fecha_creacion: string;
+}
+
+export type CategoriaReporte =
+  | 'Ética y profesionalismo'
+  | 'Negligencia académica'
+  | 'Abuso y conducta inapropiada'
+  | 'Falsificación de información'
+  | 'Incumplimiento de horario o asistencia';
+
+export interface ReporteSesion {
+  id: number;
+  categoria: string;
+  motivo_detalle: string;
+  estado: 'pendiente' | 'en_revision' | 'resuelto' | 'desestimado';
+  fecha_creacion: string;
+}
+
+export interface SesionEstudiante {
+  id: number;
+  fecha: string;
+  hora: string;
+  materia: string;
+  motivo: string;
+  estado: 'pendiente' | 'atendida' | 'cancelada_estudiante' | 'cancelada_tutor';
+  resumen: string | null;
+  tiene_plan: boolean;
+  tutor: {
+    nombre: string;
+    apellido: string;
+    correo: string;
+    foto_url?: string | null;
+    especialidad: string;
+    direccion_tutoria: string;
+  };
+  calificacion: CalificacionSesion | null;
+  reporte?: ReporteSesion | null;
 }
 
 export type TipoRecurso = 'Texto' | 'Video' | 'PDF' | 'Enlace';
@@ -73,7 +119,7 @@ export const studentApi = {
     return data;
   },
 
-  obtenerMisSesiones: async () => {
+  obtenerMisSesiones: async (): Promise<SesionEstudiante[]> => {
     const { data } = await apiClient.get('/student/sesiones');
     return data;
   },
@@ -82,6 +128,19 @@ export const studentApi = {
     const { data } = await apiClient.delete(`/student/sesiones/${sesionId}`, {
       data: { quien_cancela: 'estudiante' }
     });
+    return data;
+  },
+
+  calificarSesion: async (sesionId: number, payload: { estrellas: number; comentario?: string }) => {
+    const { data } = await apiClient.post(`/student/sesiones/${sesionId}/calificar`, payload);
+    return data;
+  },
+
+  reportarTutor: async (
+    sesionId: number,
+    payload: { categoria: string; motivo_detalle: string }
+  ) => {
+    const { data } = await apiClient.post(`/student/sesiones/${sesionId}/reportar`, payload);
     return data;
   },
 

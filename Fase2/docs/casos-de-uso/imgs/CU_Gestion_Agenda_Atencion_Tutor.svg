@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 680" width="980px" height="680px" style="background-color: #ffffff;">
+  <defs>
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000000" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowInclude" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrowExtend" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Header -->
+  <rect x="0" y="0" width="980" height="680" fill="#ffffff"/>
+  
+  <rect x="190" y="40" width="610" height="610" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="210" y="70" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Módulo 4: Gestión de Agenda y Atención — Tutor</text>
+<circle cx="90" cy="294" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="306" x2="90" y2="336" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="72" y1="318" x2="108" y2="318" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="336" x2="76" y2="362" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="90" y1="336" x2="104" y2="362" stroke="#1e293b" stroke-width="2.5"/>
+<text x="90" y="380" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Tutor</text>
+<circle cx="890" cy="404" r="12" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="416" x2="890" y2="446" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="872" y1="428" x2="908" y2="428" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="446" x2="876" y2="472" stroke="#1e293b" stroke-width="2.5"/>
+<line x1="890" y1="446" x2="904" y2="472" stroke="#1e293b" stroke-width="2.5"/>
+<text x="890" y="490" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0f172a" text-anchor="middle">Estudiante (Notificado)</text>
+<ellipse cx="350" cy="95" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="91.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-1: Configuración de Horarios</text>
+<text x="350" y="106.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">y Disponibilidad Semanal</text>
+<ellipse cx="350" cy="200" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="196.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-2: Gestión de Sesiones</text>
+<text x="350" y="211.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Pendientes y Agenda</text>
+<ellipse cx="350" cy="305" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="301.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-3: Atención de Sesión y</text>
+<text x="350" y="316.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">Registro de Plan de Estudio</text>
+<ellipse cx="350" cy="410" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="406.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-4: Cancelación de Sesión</text>
+<text x="350" y="421.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">por Tutor con Justificación</text>
+<ellipse cx="350" cy="515" rx="125" ry="27" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="511.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-5: Consulta de Historial</text>
+<text x="350" y="526.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">y Métricas Individuales</text>
+<ellipse cx="350" cy="605" rx="125" ry="25" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="350" y="601.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">CU4-6: Gestión y Actualización</text>
+<text x="350" y="616.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0369a1" text-anchor="middle">de Perfil Profesional</text>
+<ellipse cx="660" cy="95" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="91.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Validar Rango Horario</text>
+<text x="660" y="106.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">y No Solapamiento</text>
+<ellipse cx="660" cy="305" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="301.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Transacción Atómica:</text>
+<text x="660" y="316.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Plan + Recursos Dinámicos</text>
+<ellipse cx="660" cy="410" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="406.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Despachar Notificación</text>
+<text x="660" y="421.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Cancelación por Correo</text>
+<ellipse cx="660" cy="515" rx="110" ry="26" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" filter="url(#dropShadow)"/>
+<text x="660" y="511.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Calcular Tasas de</text>
+<text x="660" y="526.0" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="500" fill="#14532d" text-anchor="middle">Asistencia y Desempeño</text>
+<line x1="120" y1="310" x2="225" y2="95" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="320" x2="225" y2="200" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="330" x2="225" y2="305" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="340" x2="225" y2="410" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="350" x2="225" y2="515" stroke="#475569" stroke-width="1.8"/>
+<line x1="120" y1="360" x2="225" y2="605" stroke="#475569" stroke-width="1.8"/>
+<line x1="860" y1="420" x2="770" y2="410" stroke="#475569" stroke-width="1.8"/>
+<line x1="475" y1="95" x2="550" y2="95" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="86.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="99.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<line x1="475" y1="305" x2="550" y2="305" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="296.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="309.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<line x1="475" y1="410" x2="550" y2="410" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="401.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="414.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+<line x1="475" y1="515" x2="550" y2="515" stroke="#64748b" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrowInclude)"/>
+<rect x="476.5" y="506.0" width="72" height="18" fill="#ffffff" fill-opacity="0.9" rx="3"/>
+<text x="512.5" y="519.0" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="bold" fill="#475569" text-anchor="middle">&lt;&lt;include&gt;&gt;</text>
+</svg>

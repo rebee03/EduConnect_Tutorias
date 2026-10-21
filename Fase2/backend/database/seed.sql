@@ -216,3 +216,111 @@ FROM plan, (VALUES
     ('Regla de la cadena explicada',   'Texto', 'Resumen escrito con ejemplos progresivos de funciones compuestas.'),
     ('Khan Academy - Regla de la cadena', 'Video', 'Videoclase de repaso con ejercicios guiados.')
 ) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'carlos.gomez@tutor.edu'
+      AND eu.correo = 'luis.ramirez@estudiante.edu'
+      AND s.motivo = 'Integrales definidas'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Dudas al aplicar el cambio de variable y determinar los nuevos límites de integración.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Integración por sustitución paso a paso', 'Texto', 'Guía en PDF con ejemplos resueltos de integrales definidas.'),
+    ('Canal Math2Me - Integrales Definidas',    'Video', 'Explicación detallada con 4 ejercicios clave.')
+) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'sofia.hernandez@tutor.edu'
+      AND eu.correo = 'luis.ramirez@estudiante.edu'
+      AND s.motivo = 'Estructuras de datos: listas enlazadas'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Manejo de punteros al insertar y eliminar nodos en listas enlazadas simples.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Visualizador de Listas Enlazadas (VisuAlgo)', 'Enlace', 'Animación interactiva de inserción y borrado de nodos.'),
+    ('Guía práctica de Listas en Java',            'PDF',    'Código fuente comentado con implementación completa.')
+) AS v(nombre, tipo, descripcion);
+
+WITH sesion_target AS (
+    SELECT s.id
+    FROM sesiones s
+    JOIN tutores  t  ON s.tutor_id = t.id
+    JOIN usuarios tu ON t.usuario_id = tu.id
+    JOIN usuarios eu ON s.estudiante_id = eu.id
+    WHERE tu.correo = 'laura.jimenez@tutor.edu'
+      AND eu.correo = 'maria.gonzalez@estudiante.edu'
+      AND s.motivo = 'Estequiometría'
+),
+plan AS (
+    INSERT INTO planes_estudio (sesion_id, dificultades)
+    SELECT id, 'Cálculo de reactivo limitante y rendimiento porcentual de una reacción química.'
+    FROM sesion_target
+    RETURNING id
+)
+INSERT INTO recursos_recomendados (plan_estudio_id, nombre, tipo, descripcion)
+SELECT plan.id, v.nombre, v.tipo, v.descripcion
+FROM plan, (VALUES
+    ('Reactivo Limitante Explicado', 'Video', 'Video explicativo con analogías cotidianas y problemas resueltos.'),
+    ('Tabla de Pesos Moleculares y Fórmulas', 'PDF', 'Documento de referencia rápida.')
+) AS v(nombre, tipo, descripcion);
+
+-- =====================================================================
+-- CALIFICACIONES DE SESIONES — FASE 2
+-- Calificaciones asociadas a sesiones en estado 'atendida'
+-- =====================================================================
+INSERT INTO calificaciones_sesion (sesion_id, estrellas, comentario, fecha_creacion)
+SELECT s.id, v.estrellas, v.comentario, NOW()
+FROM (VALUES
+    ('ana.martinez@estudiante.edu',   'carlos.gomez@tutor.edu', 'Repaso de derivadas', 5, 'Excelente dominio del tema y paciencia al resolver las derivadas.'),
+    ('luis.ramirez@estudiante.edu',   'carlos.gomez@tutor.edu', 'Integrales definidas', 4, 'Buena sesión, quedaron claros los conceptos de integración por sustitución.'),
+    ('pedro.castillo@estudiante.edu', 'carlos.gomez@tutor.edu', 'Límites y continuidad', 5, 'Muy claro y conciso.'),
+    ('maria.gonzalez@estudiante.edu', 'laura.jimenez@tutor.edu', 'Estequiometría', 5, 'Muy recomendada la tutora.'),
+    ('andres.molina@estudiante.edu',  'roberto.diaz@tutor.edu', 'Grammar: past tenses', 4, 'Buena pronunciación y dinámicas entretenidas.')
+) AS v(est_correo, tut_correo, motivo, estrellas, comentario)
+JOIN usuarios eu ON eu.correo = v.est_correo
+JOIN usuarios tu ON tu.correo = v.tut_correo
+JOIN tutores  t  ON t.usuario_id = tu.id
+JOIN sesiones s  ON s.estudiante_id = eu.id AND s.tutor_id = t.id AND s.motivo = v.motivo AND s.estado = 'atendida';
+
+-- =====================================================================
+-- REPORTES / DENUNCIAS DE TUTORES — FASE 2
+-- Denuncias asociadas a sesiones en estado 'atendida'
+-- =====================================================================
+INSERT INTO reportes_tutores (sesion_id, estudiante_id, tutor_id, categoria, motivo_detalle, estado, fecha_creacion)
+SELECT s.id, eu.id, t.id, v.categoria, v.motivo_detalle, v.estado, NOW() - INTERVAL '1 day'
+FROM (VALUES
+    (
+        'maria.gonzalez@estudiante.edu',
+        'laura.jimenez@tutor.edu',
+        'Reacciones ácido-base',
+        'Incumplimiento de horario o asistencia',
+        'La tutora ingresó con más de 20 minutos de retraso a la videollamada y finalizó la sesión antes de tiempo sin cubrir los puntos acordados.',
+        'pendiente'
+    )
+) AS v(est_correo, tut_correo, motivo, categoria, motivo_detalle, estado)
+JOIN usuarios eu ON eu.correo = v.est_correo
+JOIN usuarios tu ON tu.correo = v.tut_correo
+JOIN tutores  t  ON t.usuario_id = tu.id
+JOIN sesiones s  ON s.estudiante_id = eu.id AND s.tutor_id = t.id AND s.motivo = v.motivo AND s.estado = 'atendida';

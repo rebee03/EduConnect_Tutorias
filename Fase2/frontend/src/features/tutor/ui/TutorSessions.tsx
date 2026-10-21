@@ -3,7 +3,10 @@ import { tutorApi } from '../../../shared/api/tutor.api';
 import { Button } from '../../../shared/ui/Button';
 import { Input } from '../../../shared/ui/Input';
 import { Select } from '../../../shared/ui/Select';
-import { Calendar, Clock, BookOpen, Loader2, CheckCircle, XCircle, AlertTriangle, User, Plus, Trash2 } from 'lucide-react';
+import { StarRating } from '../../../shared/ui/StarRating';
+import { ModalReportarEstudiante } from './ModalReportarEstudiante';
+import { ModalCalificarEstudiante } from './ModalCalificarEstudiante';
+import { Calendar, Clock, BookOpen, Loader2, CheckCircle, XCircle, AlertTriangle, User, Plus, Trash2, Flag, Star } from 'lucide-react';
 import { toast } from 'sonner';
 
 type RecursoForm = { nombre: string; tipo: string; descripcion: string };
@@ -26,6 +29,8 @@ export const TutorSessions = () => {
   const [sesionActiva, setSesionActiva] = useState<any>(null);
   const [modalAtender, setModalAtender] = useState(false);
   const [modalCancelar, setModalCancelar] = useState(false);
+  const [modalReportarEstudiante, setModalReportarEstudiante] = useState(false);
+  const [modalCalificarEstudiante, setModalCalificarEstudiante] = useState(false);
   const [resumen, setResumen] = useState('');
   const [dificultades, setDificultades] = useState('');
   const [recursos, setRecursos] = useState<RecursoForm[]>([recursoVacio()]);
@@ -142,21 +147,21 @@ export const TutorSessions = () => {
 
   return (
     <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-6">
-      
+
       <div className="flex border-b border-gray-200 mb-6">
         <button
+          data-cy="btn-sesiones-activas-tutor"
           onClick={() => setTab('activas')}
-          className={`pb-3 px-4 text-sm font-medium transition-colors ${
-            tab === 'activas' ? 'border-b-2 border-blue-600 text-blue-700' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className={`pb-3 px-4 text-sm font-medium transition-colors ${tab === 'activas' ? 'border-b-2 border-blue-600 text-blue-700' : 'text-gray-500 hover:text-gray-700'
+            }`}
         >
           Sesiones Activas
         </button>
         <button
+          data-cy="btn-historial-sesiones-tutor"
           onClick={() => setTab('historial')}
-          className={`pb-3 px-4 text-sm font-medium transition-colors ${
-            tab === 'historial' ? 'border-b-2 border-blue-600 text-blue-700' : 'text-gray-500 hover:text-gray-700'
-          }`}
+          className={`pb-3 px-4 text-sm font-medium transition-colors ${tab === 'historial' ? 'border-b-2 border-blue-600 text-blue-700' : 'text-gray-500 hover:text-gray-700'
+            }`}
         >
           Historial de Sesiones
         </button>
@@ -177,18 +182,17 @@ export const TutorSessions = () => {
                     <User className="h-4 w-4 text-blue-600" />
                     <span>Estudiante: {sesion.estudiante?.nombre} {sesion.estudiante?.apellido}</span>
                   </div>
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
-                    sesion.estado === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${sesion.estado === 'pendiente' ? 'bg-yellow-100 text-yellow-800' :
                     sesion.estado === 'atendida' ? 'bg-green-100 text-green-800' :
-                    'bg-red-100 text-red-800'
-                  }`}>
+                      'bg-red-100 text-red-800'
+                    }`}>
                     {sesion.estado.replace('_', ' ').toUpperCase()}
                   </span>
                 </div>
-                
+
                 <div className="grid grid-cols-2 gap-2 text-sm text-gray-600">
                   <div className="flex items-center gap-1.5"><Calendar className="h-4 w-4" /> {sesion.fecha.split('T')[0]}</div>
-                  <div className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {sesion.hora.substring(0,5)}</div>
+                  <div className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {sesion.hora.substring(0, 5)}</div>
                   <div className="flex items-center gap-1.5 col-span-2"><BookOpen className="h-4 w-4" /> {sesion.materia}</div>
                 </div>
                 <p className="text-sm text-gray-700 bg-white p-2 rounded border border-gray-100 mt-2">
@@ -199,16 +203,52 @@ export const TutorSessions = () => {
                     <strong>Tus Observaciones:</strong> {sesion.resumen}
                   </div>
                 )}
+                {sesion.reporte_estudiante && (
+                  <div className="mt-2 flex items-center gap-2 text-sm bg-rose-50 p-2.5 rounded border border-rose-100 text-rose-800">
+                    <Flag className="h-4 w-4 shrink-0" />
+                    <span>Reporte enviado ({sesion.reporte_estudiante.categoria}) — estado: {sesion.reporte_estudiante.estado.replace('_', ' ')}</span>
+                  </div>
+                )}
+                {sesion.calificacion_estudiante && (
+                  <div className="mt-2 flex items-center gap-2 text-sm bg-amber-50 p-2.5 rounded border border-amber-100">
+                    <span className="font-medium text-amber-800">Calificación del estudiante:</span>
+                    <StarRating value={sesion.calificacion_estudiante.estrellas} readonly size="sm" />
+                  </div>
+                )}
               </div>
-              
+
               {tab === 'activas' && (
                 <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
-                  <Button onClick={() => abrirModalAtender(sesion)} className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2">
+                  <Button data-cy="btn-atender-sesion" onClick={() => abrirModalAtender(sesion)} className="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2">
                     <CheckCircle className="h-4 w-4" /> Atender
                   </Button>
                   <Button variant="danger" onClick={() => { setSesionActiva(sesion); setModalCancelar(true); }} className="flex-1 sm:flex-none flex items-center justify-center gap-2">
                     <XCircle className="h-4 w-4" /> Cancelar
                   </Button>
+                </div>
+              )}
+
+              {tab === 'historial' && sesion.estado === 'atendida' && (!sesion.reporte_estudiante || !sesion.calificacion_estudiante) && (
+                <div className="flex sm:flex-col gap-2 justify-center border-t sm:border-t-0 sm:border-l border-gray-200 pt-4 sm:pt-0 sm:pl-4">
+                  {!sesion.calificacion_estudiante && (
+                    <Button
+                      data-cy="btn-calificar-estudiante"
+                      onClick={() => { setSesionActiva(sesion); setModalCalificarEstudiante(true); }}
+                      className="flex-1 sm:flex-none !bg-amber-500 hover:!bg-amber-600 text-white border-transparent flex items-center justify-center gap-2"
+                    >
+                      <Star className="h-4 w-4" /> Calificar Estudiante
+                    </Button>
+                  )}
+                  {!sesion.reporte_estudiante && (
+                    <Button
+                      data-cy="btn-reportar-estudiante"
+                      variant="danger"
+                      onClick={() => { setSesionActiva(sesion); setModalReportarEstudiante(true); }}
+                      className="flex-1 sm:flex-none flex items-center justify-center gap-2"
+                    >
+                      <Flag className="h-4 w-4" /> Reportar Estudiante
+                    </Button>
+                  )}
                 </div>
               )}
             </div>
@@ -227,6 +267,7 @@ export const TutorSessions = () => {
             </label>
             <p className="text-xs text-gray-500 mb-2">Observaciones generales de la sesión.</p>
             <textarea
+              data-cy="input-resumen-atender"
               className="w-full border border-gray-300 rounded-md p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none"
               rows={3}
               value={resumen}
@@ -239,6 +280,7 @@ export const TutorSessions = () => {
             </label>
             <p className="text-xs text-gray-500 mb-2">Temas o conceptos donde el estudiante mostró más dificultad.</p>
             <textarea
+              data-cy="input-dificultades-atender"
               className="w-full border border-gray-300 rounded-md p-3 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none resize-none"
               rows={3}
               value={dificultades}
@@ -265,6 +307,7 @@ export const TutorSessions = () => {
                 <div key={index} className="border border-gray-200 rounded-md p-3 bg-gray-50/50">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <Input
+                      data-cy="input-recurso-nombre"
                       label="Nombre"
                       placeholder="Ej. Guía de recursión"
                       value={recurso.nombre}
@@ -272,6 +315,7 @@ export const TutorSessions = () => {
                       disabled={isProcessing}
                     />
                     <Select
+                      data-cy="select-recurso-tipo"
                       label="Tipo"
                       options={TIPOS_RECURSO}
                       value={recurso.tipo}
@@ -282,6 +326,7 @@ export const TutorSessions = () => {
                   <div className="mt-2 flex items-end gap-2">
                     <div className="flex-1">
                       <Input
+                        data-cy="input-recurso-descripcion"
                         label="Descripción de uso"
                         placeholder="Ej. Repasar el caso base antes de la siguiente sesión"
                         value={recurso.descripcion}
@@ -305,7 +350,7 @@ export const TutorSessions = () => {
 
             <div className="flex gap-3 mt-6 justify-end">
               <Button variant="danger" onClick={() => setModalAtender(false)} disabled={isProcessing}>Volver</Button>
-              <Button onClick={confirmarAtencion} isLoading={isProcessing} className="bg-blue-600 hover:bg-blue-700">Guardar</Button>
+              <Button data-cy="btn-guardar-atencion" onClick={confirmarAtencion} isLoading={isProcessing} className="bg-blue-600 hover:bg-blue-700">Guardar</Button>
             </div>
           </div>
         </div>
@@ -327,6 +372,24 @@ export const TutorSessions = () => {
             </div>
           </div>
         </div>
+      )}
+
+      {sesionActiva && (
+        <ModalReportarEstudiante
+          sesion={sesionActiva}
+          isOpen={modalReportarEstudiante}
+          onClose={() => setModalReportarEstudiante(false)}
+          onSuccess={cargarSesiones}
+        />
+      )}
+
+      {sesionActiva && (
+        <ModalCalificarEstudiante
+          sesion={sesionActiva}
+          isOpen={modalCalificarEstudiante}
+          onClose={() => setModalCalificarEstudiante(false)}
+          onSuccess={cargarSesiones}
+        />
       )}
     </div>
   );
