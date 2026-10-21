@@ -30,6 +30,7 @@ El propósito de esta especificación es proveer una visión formal y exhaustiva
 3. El **modelo de seguridad y autenticación multifactorial** (1FA, tokens criptográficos temporales y 2FA con archivos de seguridad).
 4. La **organización modular del frontend** basada en *Feature-Sliced Design* (FSD) y del backend bajo una *Arquitectura en Capas* (*Layered Architecture*).
 5. La **estrategia de aseguramiento de calidad (QA)** mediante pruebas unitarias en Jest, pruebas End-to-End (E2E) con Cypress y el pipeline automatizado de CI/CD en GitHub Actions.
+6. La **arquitectura de despliegue en la nube (AWS)** y la topología de infraestructura: alojamiento del frontend estático en **AWS S3**, servidor de cómputo para el backend en **AWS EC2** y persistencia relacional mediante **Base de Datos Local en Contenedor Docker (Opción B)**.
 
 ---
 
@@ -313,7 +314,97 @@ La suite E2E automatiza flujos completos de usuario en navegadores reales:
 
 ---
 
-## 10. Matriz de Trazabilidad entre Requerimientos y Componentes Arquitectónicos
+## 10. Arquitectura de Despliegue en la Nube (AWS) y Pipeline CI/CD
+
+El sistema EduConnect implementa un esquema de distribución y despliegue desacoplado en la nube de **Amazon Web Services (AWS)**, articulado con el pipeline automatizado de **GitHub Actions**.
+
+![Arquitectura de Despliegue en la Nube y Pipeline CI/CD (AWS)](imgs/10_arquitectura_despliegue_aws.svg)
+
+### 10.1. Flujo Integral del Ciclo de Vida y Pipeline CI/CD
+
+El flujo operativo desde la codificación hasta la ejecución productiva se organiza en las siguientes etapas secuenciales:
+
+1. **Desarrollo y Control de Versiones (GitHub Repository):**
+   - El equipo de desarrollo trabaja en ramas de características (*feature branches*) utilizando Docker Compose en sus estaciones locales para pruebas preliminares.
+   - Las modificaciones se integran mediante Pull Requests auditados hacia la rama protegida `main` del repositorio central en GitHub (`Kevin-alvarez1/AYD1_2S_G5`).
+2. **Construcción y Empaquetado (2. BUILD):**
+   - El workflow automatizado `.github/workflows/backend-ci-cd.yml` se dispara ante eventos `push` sobre `main`.
+   - Genera los artefactos de producción del frontend mediante `npm run build` con Vite (optimizando bundles JavaScript, CSS y assets en `dist/`) y construye la imagen Docker del backend (`node:18-alpine`) aprovechando la memoria caché de capas de GitHub Actions (`cache-from: type=gha`).
+3. **Control de Calidad Automatizado (3. TEST):**
+   - Ejecución de la suite completa de **110 pruebas unitarias con Jest** (`npm test -- --ci`) sobre los 10 servicios críticos.
+   - Si alguna prueba unitaria no se aprueba, el pipeline bloquea de forma inmediata el despliegue (*Quality Gate* estricto).
+   - Opcionalmente, ejecuta pruebas de extremo a extremo (E2E) con Cypress en modo headless cuando la variable de repositorio `RUN_E2E` se encuentra activa.
+4. **Liberación y Despliegue (4. DEPLOY / 5. Deploy Artifacts):**
+   - Una vez superado el control de calidad, los artefactos validados se distribuyen automáticamente a la infraestructura en la nube de AWS.
+
+---
+
+### 10.2. Servicios de Alojamiento en la Nube (AWS Cloud Provider)
+
+#### A. Frontend Hosting en AWS S3
+- **Tecnología:** Amazon Simple Storage Service (**AWS S3**).
+- **Rol en la Arquitectura:** Hosting estático para Single Page Application (SPA).
+- **Características de Operación:**
+  - El bundle compilado de React 18 + TypeScript (`dist/`) se aloja en un bucket de S3 configurado con *Static Website Hosting*.
+  - S3 distribuye archivos estáticos (`index.html`, bundles JS/CSS, fuentes e íconos) con altísima disponibilidad, baja latencia y sin incurrir en costos de servidores web dedicados para el cliente.
+  - El enrutamiento de la SPA es resuelto en el navegador del cliente mediante React Router, redirigiendo todas las peticiones no encontradas al documento raíz `index.html`.
+
+#### B. Backend Hosting en AWS EC2
+- **Tecnología:** Amazon Elastic Compute Cloud (**AWS EC2**).
+- **Rol en la Arquitectura:** Servidor virtual de ejecución de contenedores y servicios RESTful.
+- **Características de Operación:**
+  - Instancia virtual con sistema operativo Ubuntu Linux accesible en la dirección IP pública: `http://3.140.210.62:4000`.
+  - Aloja y ejecuta el contenedor Docker `educonnect_backend`, basado en Node.js 18 y Express, exponiendo los endpoints semánticos `/api/*`.
+  - Aloja de forma complementaria el contenedor `educonnect_mailhog` para la recepción de correos transaccionales por protocolo SMTP (puerto 1025) y su inspección administrativa vía interfaz web (puerto 8025).
+
+#### C. Comunicación entre Capas (6. HTTP REST API)
+- El cliente web alojado en **AWS S3** interactúa con el servidor backend en **AWS EC2** exclusivamente a través de peticiones asíncronas HTTP (`REST / JSON`).
+- La configuración del cliente HTTP Axios (`VITE_API_BASE_URL=http://3.140.210.62:4000/api`) intercepta cada llamada para anexar dinámicamente la cabecera `Authorization: Bearer <token>`, manteniendo el desacoplamiento total entre la capa de presentación y la capa lógica de negocio.
+
+---
+
+### 10.3. Base de Datos en la Arquitectura (DATABASE — Opción B)
+
+El diseño de arquitectura contempló dos alternativas para la persistencia de datos (evaluadas como **Opción A** y **Opción B**, consolidándose en el diagrama el componente definitivo **DATABASE** con la **Opción B** adoptada):
+
+```
+DATABASE:
+└── [Opción B] LOCAL DATABASE: Contenedor Docker en el Servidor Backend (EC2)          --> [✓ SELECCIONADA Y UTILIZADA]
+    (La alternativa de servicio gestionado AWS RDS fue descartada por costos y conforme a RR-007)
+```
+
+#### Verificación Técnica de la Opción Utilizada en el Proyecto:
+
+Tras revisar la configuración del repositorio (`docker-compose.yml`, `backend/src/config/db.js` y el historial de aprovisionamiento en AWS), se constata que en este proyecto **se utilizó la Opción B: Local Database (Docker Container on Backend Server)**:
+
+1. **Contenedorización en el Servidor EC2:** La base de datos relacional PostgreSQL (versión `16-alpine`) opera dentro del contenedor Docker `educonnect_postgres`, orquestado mediante Docker Compose directamente sobre la misma máquina virtual AWS EC2 (`3.140.210.62`).
+2. **Configuración de Conexión en Backend:**
+   ```javascript
+   // backend/src/config/db.js
+   const pool = new Pool({
+     host: process.env.DB_HOST || '3.140.210.62',
+     port: process.env.DB_PORT || 5432,
+     user: process.env.DB_USER || 'educonnect_user',
+     password: process.env.DB_PASSWORD || 'educonnect_pass',
+     database: process.env.DB_NAME || 'educonnect_db',
+   });
+   ```
+   En la red interna de Docker Compose, el backend se enlaza al hostname del servicio `postgres` en el puerto `5432`, mientras que para acceso externo o administración se mapea el puerto en la IP pública de la instancia EC2 (`3.140.210.62:5432`).
+3. **Persistencia de Datos y Scripts de Arranque:** Se emplea el volumen persistente `postgres_data` mapeado al directorio `/var/lib/postgresql/data` del contenedor, provisionando automáticamente las 11 tablas relacionales y registros iniciales mediante el montaje en `/docker-entrypoint-initdb.d` de los scripts `schema.sql` y `seed.sql`.
+
+#### Justificación Comparativa de la Decisión Arquitectónica:
+
+| Criterio Técnico | Opción A: Base de Datos Gestionada (AWS RDS) | Opción B: Base de Datos Local en Docker sobre EC2 (Seleccionada) |
+| :--- | :--- | :--- |
+| **Costo de Infraestructura** | Incurre en facturación recurrente mensual por horas de instancia RDS, almacenamiento EBS provisionado e I/O. | **Costo Cero Adicional**: Aprovecha íntegramente la capacidad de cómputo y disco de la instancia EC2 existente. |
+| **Cumplimiento de Restricciones** | Vulneraría la directiva de contención de costos y simplicidad de servicios externos prescrita en el requerimiento `RR-007`. | **Cumple rigurosamente con `RR-007`**, manteniendo un entorno autocontenido y altamente reproducible. |
+| **Latencia de Red** | Introduce saltos adicionales de red a través de VPC/subredes entre EC2 y el clúster RDS. | **Latencia Mínima (Ultra-baja)**: Comunicación por socket local / red *bridge* interna de Docker entre contenedores. |
+| **Automatización y Despliegue** | Requiere configuración externa de grupos de seguridad, parametrizaciones de RDS y migraciones manuales. | **Aprovisionamiento Automático (IaC)**: Docker Compose monta e inicializa `schema.sql` y `seed.sql` sin intervención humana. |
+| **Simetría Dev / Prod** | Discrepancia entre el entorno de desarrollo local (Docker) y el entorno en la nube (AWS RDS). | **100% Simétrico**: El mismo archivo `docker-compose.yml` gobierna tanto el desarrollo local como el despliegue en EC2. |
+
+---
+
+## 11. Matriz de Trazabilidad entre Requerimientos y Componentes Arquitectónicos
 
 La siguiente tabla ilustra la correspondencia directa entre los módulos funcionales, las capas de arquitectura y el modelo de datos relacional:
 
@@ -329,9 +420,11 @@ La siguiente tabla ilustra la correspondencia directa entre los módulos funcion
 
 ---
 
-## 11. Conclusiones y Decisiones de Diseño
+## 12. Conclusiones y Decisiones de Diseño
 
 1. **Alineación con Estándares de la Industria**: La adopción de una arquitectura desacoplada (*Frontend SPA* + *Backend RESTful API*) facilitó el desarrollo concurrente entre los distintos roles del equipo y la independencia de despliegue mediante contenedores Docker.
 2. **Normalización y Flexibilidad del Modelo de Datos**: El esquema en Tercera Forma Normal (3FN) con extensión de usuarios (`tutores` y `administradores`) garantizó integridad referencial absoluta, evitando campos nulos redundantes y sentando bases sólidas para auditorías académicas.
 3. **Mantenibilidad mediante FSD y Capas**: La separación estricta en el frontend (*Feature-Sliced Design*) y en el backend (*Layered Architecture*) permitió aislar la lógica de dominio de las interfaces de transporte, viabilizando una cobertura del 100% en las 110 pruebas unitarias con Jest.
 4. **Seguridad Robusta**: La combinación de algoritmos de hashing seguros (`bcrypt`), tokens temporales criptográficos por correo, segundo factor de autenticación basado en archivos y sanitización rigurosa de documentos PDF protege eficazmente la integridad institucional de la plataforma.
+5. **Eficiencia en Infraestructura Cloud (AWS)**: La combinación de **AWS S3** para la distribución estática de la SPA, **AWS EC2** para el cómputo del backend y una **Base de Datos Local en Contenedor Docker (Opción B)** maximizó el rendimiento y la cohesión operativa, manteniendo costos nulos de servicios gestionados externos sin comprometer la persistencia ni la escalabilidad requerida.
+
