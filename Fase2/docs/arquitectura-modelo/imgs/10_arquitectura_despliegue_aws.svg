@@ -262,7 +262,7 @@
       <!-- Details -->
       <rect x="12" y="82" width="231" height="56" rx="4" fill="#f0f9ff" stroke="#bae6fd"/>
       <text x="20" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#0369a1">• Docker: Node.js 18 + Express API</text>
-      <text x="20" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e40af">• Host IP: http://3.140.210.62:4000</text>
+      <text x="20" y="112" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill="#1e40af">• Host IP: http://3.147.239.181:4000</text>
       <text x="20" y="126" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" fill="#475569">• Mailhog SMTP (1025 / 8025) integrado</text>
     </g>
 
@@ -315,7 +315,7 @@
           
           <!-- Row 2: Location -->
           <text x="0" y="25" font-weight="700" fill="#065f46">• Servidor Host (Cómputo):</text>
-          <text x="165" y="25" fill="#1e293b">Instancia AWS EC2 (3.140.210.62:5432) · Red interna Docker</text>
+          <text x="165" y="25" fill="#1e293b">Instancia AWS EC2 (3.147.239.181:5432) · Red interna Docker</text>
           
           <!-- Row 3: Persistence -->
           <text x="0" y="50" font-weight="700" fill="#065f46">• Volumen Persistente:</text>

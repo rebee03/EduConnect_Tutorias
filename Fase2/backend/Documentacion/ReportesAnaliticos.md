@@ -139,7 +139,7 @@ transmitirse y falla la generación, el error solo queda en el log del servidor.
 
 ```bash
 docker compose up -d postgres
-# backend con node index.js (DB_HOST=3.140.210.62 DB_PORT=5433 ...)
+# backend con node index.js (DB_HOST=3.147.239.181 DB_PORT=5433 ...)
 ```
 
 1. Login admin `admin@educonnect.edu` / `Admin1234!` → `tempToken`.

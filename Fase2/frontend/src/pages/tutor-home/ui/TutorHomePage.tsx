@@ -37,7 +37,7 @@ export const TutorHomePage = () => {
               <div className="flex items-center gap-2 text-gray-700 font-medium">
                 {user.foto_url ? (
                   <img
-                    src={`http://3.140.210.62:4000/${user.foto_url}`}
+                    src={`http://3.147.239.181:4000/${user.foto_url}`}
                     alt="Perfil"
                     className="w-8 h-8 rounded-full object-cover border border-gray-200"
                   />

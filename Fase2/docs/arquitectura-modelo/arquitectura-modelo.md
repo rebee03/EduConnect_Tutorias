@@ -353,13 +353,13 @@ El flujo operativo desde la codificación hasta la ejecución productiva se orga
 - **Tecnología:** Amazon Elastic Compute Cloud (**AWS EC2**).
 - **Rol en la Arquitectura:** Servidor virtual de ejecución de contenedores y servicios RESTful.
 - **Características de Operación:**
-  - Instancia virtual con sistema operativo Ubuntu Linux accesible en la dirección IP pública: `http://3.140.210.62:4000`.
+  - Instancia virtual con sistema operativo Ubuntu Linux accesible en la dirección IP pública: `http://3.147.239.181:4000`.
   - Aloja y ejecuta el contenedor Docker `educonnect_backend`, basado en Node.js 18 y Express, exponiendo los endpoints semánticos `/api/*`.
   - Aloja de forma complementaria el contenedor `educonnect_mailhog` para la recepción de correos transaccionales por protocolo SMTP (puerto 1025) y su inspección administrativa vía interfaz web (puerto 8025).
 
 #### C. Comunicación entre Capas (6. HTTP REST API)
 - El cliente web alojado en **AWS S3** interactúa con el servidor backend en **AWS EC2** exclusivamente a través de peticiones asíncronas HTTP (`REST / JSON`).
-- La configuración del cliente HTTP Axios (`VITE_API_BASE_URL=http://3.140.210.62:4000/api`) intercepta cada llamada para anexar dinámicamente la cabecera `Authorization: Bearer <token>`, manteniendo el desacoplamiento total entre la capa de presentación y la capa lógica de negocio.
+- La configuración del cliente HTTP Axios (`VITE_API_BASE_URL=http://3.147.239.181:4000/api`) intercepta cada llamada para anexar dinámicamente la cabecera `Authorization: Bearer <token>`, manteniendo el desacoplamiento total entre la capa de presentación y la capa lógica de negocio.
 
 ---
 
@@ -377,19 +377,19 @@ DATABASE:
 
 Tras revisar la configuración del repositorio (`docker-compose.yml`, `backend/src/config/db.js` y el historial de aprovisionamiento en AWS), se constata que en este proyecto **se utilizó la Opción B: Local Database (Docker Container on Backend Server)**:
 
-1. **Contenedorización en el Servidor EC2:** La base de datos relacional PostgreSQL (versión `16-alpine`) opera dentro del contenedor Docker `educonnect_postgres`, orquestado mediante Docker Compose directamente sobre la misma máquina virtual AWS EC2 (`3.140.210.62`).
+1. **Contenedorización en el Servidor EC2:** La base de datos relacional PostgreSQL (versión `16-alpine`) opera dentro del contenedor Docker `educonnect_postgres`, orquestado mediante Docker Compose directamente sobre la misma máquina virtual AWS EC2 (`3.147.239.181`).
 2. **Configuración de Conexión en Backend:**
    ```javascript
    // backend/src/config/db.js
    const pool = new Pool({
-     host: process.env.DB_HOST || '3.140.210.62',
+     host: process.env.DB_HOST || '3.147.239.181',
      port: process.env.DB_PORT || 5432,
      user: process.env.DB_USER || 'educonnect_user',
      password: process.env.DB_PASSWORD || 'educonnect_pass',
      database: process.env.DB_NAME || 'educonnect_db',
    });
    ```
-   En la red interna de Docker Compose, el backend se enlaza al hostname del servicio `postgres` en el puerto `5432`, mientras que para acceso externo o administración se mapea el puerto en la IP pública de la instancia EC2 (`3.140.210.62:5432`).
+   En la red interna de Docker Compose, el backend se enlaza al hostname del servicio `postgres` en el puerto `5432`, mientras que para acceso externo o administración se mapea el puerto en la IP pública de la instancia EC2 (`3.147.239.181:5432`).
 3. **Persistencia de Datos y Scripts de Arranque:** Se emplea el volumen persistente `postgres_data` mapeado al directorio `/var/lib/postgresql/data` del contenedor, provisionando automáticamente las 11 tablas relacionales y registros iniciales mediante el montaje en `/docker-entrypoint-initdb.d` de los scripts `schema.sql` y `seed.sql`.
 
 #### Justificación Comparativa de la Decisión Arquitectónica:
