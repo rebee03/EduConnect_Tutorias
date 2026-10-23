@@ -8,6 +8,6 @@ export default defineConfig({
     react()
   ],
   define: {
-    'import.meta.env.VITE_API_URL': JSON.stringify('http://3.147.239.181:5173')
+    'import.meta.env.VITE_API_URL': JSON.stringify('http://3.147.239.181:4000')
   }
 })
