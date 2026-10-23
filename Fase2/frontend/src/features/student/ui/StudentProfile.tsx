@@ -94,7 +94,7 @@ export const StudentProfile = () => {
           {formData.foto_url ? (
             <div className="h-16 w-16 rounded-full overflow-hidden border-2 border-white/50 bg-white">
               <img 
-                src={`http://loc3.140.210.62alhost:4000/${formData.foto_url}`} 
+                src={`http://loc3.147.239.181alhost:4000/${formData.foto_url}`} 
                 alt="Perfil" 
                 className="w-full h-full object-cover"
               />

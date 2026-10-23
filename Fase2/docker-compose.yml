@@ -21,7 +21,7 @@ services:
       retries: 5
 
   # Servidor de correo de desarrollo (Mailhog)
-  # SMTP en el puerto 1025 · interfaz web para revisar los correos en http://3.140.210.62:8025
+  # SMTP en el puerto 1025 · interfaz web para revisar los correos en http://3.147.239.181:8025
   mailhog:
     image: mailhog/mailhog:latest
     container_name: educonnect_mailhog
@@ -60,7 +60,7 @@ services:
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_BASE_URL=http://3.140.210.62:4000/api
+      - VITE_API_BASE_URL=http://3.147.239.181:4000/api
     depends_on:
       - backend
     # Mapear volúmenes para tener Hot-Reloading al editar archivos localmente

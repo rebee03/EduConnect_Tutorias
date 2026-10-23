@@ -234,7 +234,7 @@ export const StudentHomePage = () => {
               <div className="flex items-center gap-2 text-gray-700 font-medium">
                 {user.foto_url ? (
                   <img
-                    src={`http://3.140.210.62:4000/${user.foto_url}`}
+                    src={`http://3.147.239.181:4000/${user.foto_url}`}
                     alt="Perfil"
                     className="w-8 h-8 rounded-full object-cover border border-gray-200"
                   />
@@ -360,7 +360,7 @@ export const StudentHomePage = () => {
                   <div key={tutor.id} className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow flex flex-col">
                     <div className="h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
                       {tutor.foto_url ? (
-                        <img src={`http://3.140.210.62:4000/${tutor.foto_url}`} alt={tutor.nombre} className="w-full h-full object-cover" />
+                        <img src={`http://3.147.239.181:4000/${tutor.foto_url}`} alt={tutor.nombre} className="w-full h-full object-cover" />
                       ) : (
                         <User className="h-16 w-16 text-gray-400" />
                       )}
